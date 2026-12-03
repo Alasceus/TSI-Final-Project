@@ -1,0 +1,244 @@
+name: Bug report
+description: Report a bug found while testing — in the system we test (SUT bug) or in our own tests (test bug).
+title: "AREA – "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fields marked with a red * are required. Field guide: `docs/DELIVERABLE/5-bug-management/README.md`.
+        **Title format:** `AREA – what goes wrong`, e.g. `RECIPE EDIT – Saving with 2+ tags shows "Recipe already exists"`.
+        GitHub records the bug ID (issue number), tester, date, assignee, and history automatically.
+
+  - type: markdown
+    attributes:
+      value: "## Classification"
+
+  - type: dropdown
+    id: bug-type
+    attributes:
+      label: Bug type
+      description: Rule out a test bug first — is the script, the test data, or the expected result wrong?
+      options:
+        - SUT bug — in the system we test
+        - Test bug — in our own test script, data, or expected result
+        - Not sure yet
+    validations:
+      required: true
+
+  - type: dropdown
+    id: test-object
+    attributes:
+      label: Test object
+      options:
+        - Frontend
+        - Backend
+        - API
+    validations:
+      required: true
+
+  - type: dropdown
+    id: test-level
+    attributes:
+      label: Test level
+      options:
+        - Unit
+        - Integration
+        - System
+        - Acceptance
+    validations:
+      required: true
+
+  - type: input
+    id: feature-area
+    attributes:
+      label: Feature / area
+      placeholder: e.g. Recipes › Edit
+    validations:
+      required: true
+
+  - type: input
+    id: found-by
+    attributes:
+      label: Found by
+      description: The test case ID, or the exploratory test charter, that revealed the bug.
+      placeholder: 'e.g. TC-API-012, or "Exploratory: recipe tags"'
+
+  - type: markdown
+    attributes:
+      value: "## Bug description"
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two sentences — what goes wrong and how it affects the user.
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: URL / endpoint
+      placeholder: e.g. /g/home/r/pasta/edit   or   PATCH /api/recipes/{slug}
+
+  - type: input
+    id: sut-version
+    attributes:
+      label: SUT version
+      description: The exact version tested, and how it was run.
+      placeholder: e.g. v3.32.0 (Docker image)   or   commit abc1234 (local)
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, browser and version, test tool and version, database.
+      placeholder: |
+        OS: Windows 11
+        Browser: Chrome 131
+        Tool: Playwright 1.49 / pytest 8.3 / Postman 11
+        Database: SQLite
+    validations:
+      required: true
+
+  - type: textarea
+    id: preconditions
+    attributes:
+      label: Preconditions / test data
+      description: What must be true before step 1 — account and role, existing data, settings.
+
+  - type: markdown
+    attributes:
+      value: "## Additional notes"
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered, precise, only the steps that matter.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reproducibility
+    attributes:
+      label: Reproducibility
+      description: Try at least 3 times.
+      options:
+        - Always (3 of 3 tries)
+        - Often (2 of 3 tries)
+        - Sometimes (1 of 3 tries)
+        - Once — could not make it happen again
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Result – Should (expected)
+      description: What should happen, and where that expectation comes from (docs, API spec, UI text, requirement).
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Result – Is (actual)
+      description: What actually happens. Copy error messages exactly.
+    validations:
+      required: true
+
+  - type: textarea
+    id: isolation
+    attributes:
+      label: Isolation
+      description: What you changed to narrow it down (data, browser, role, database, version), and what happened.
+
+  - type: dropdown
+    id: regression
+    attributes:
+      label: Regression?
+      description: Did this work in an earlier version? If yes, name the version under Isolation.
+      options:
+        - Unknown
+        - "No — it never worked"
+        - "Yes — it worked in an earlier version"
+
+  - type: input
+    id: workaround
+    attributes:
+      label: Workaround
+      description: Is there another way to get the same result? (This decides Severity 2 vs 3.)
+
+  - type: textarea
+    id: other-areas
+    attributes:
+      label: Other areas possibly affected
+      description: Other places where the same problem might appear.
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Drag screenshots or videos here, or paste logs and links to test reports. Evidence must come from a real run.
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: "## Administrative"
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity — impact on the system
+      description: Scale from decision D-004. Be conservative.
+      options:
+        - "S1 – Critical: loss of data, hardware damage, or a safety/security issue"
+        - "S2 – Major: loss of functionality, no workaround"
+        - "S3 – Moderate: loss of functionality, with a workaround"
+        - "S4 – Minor: partial loss of functionality"
+        - "S5 – Trivial: cosmetic"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority — importance to users and the business
+      description: Scale from decision D-004. Be conservative.
+      options:
+        - "P1 – Urgent: complete loss of system value"
+        - "P2 – High: unacceptable loss of system value"
+        - "P3 – Medium: possibly acceptable reduction in value"
+        - "P4 – Low: acceptable reduction in value"
+        - "P5 – Very low: negligible reduction in value"
+    validations:
+      required: true
+
+  - type: input
+    id: rpn
+    attributes:
+      label: RPN (Severity × Priority)
+      description: 1 = most dangerous, 25 = trivial. Bands — 1–4 High, 5–12 Medium, 13–25 Low.
+      placeholder: e.g. 2 × 2 = 4
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched our Issues for duplicates.
+          required: true
+        - label: I tried to reproduce it at least 3 times (rate given above).
+          required: true
+        - label: The wording is neutral — facts about the behavior, no blame.
+          required: true
+        - label: A teammate has read this report (recommended).
