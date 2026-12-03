@@ -1,0 +1,9 @@
+# Private course material (not published)
+course/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Tool folders (node_modules/, .venv/, test reports) get added here when the tools are set up.
