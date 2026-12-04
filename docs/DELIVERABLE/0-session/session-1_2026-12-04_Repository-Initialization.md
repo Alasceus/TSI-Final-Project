@@ -101,7 +101,7 @@ laid out the options and trade-offs for each setup choice. From Jason's decision
 the testing principles summary, templates, and guides, then checked them (configuration validation, link checks) and
 committed them in stages. It made no decisions on its own; every choice was confirmed by Jason.
 
-**Jason Cornelio Effendi.** Jason led the session. He set the goal, the folder structure, and the way of working;
+**Jason Cornelio Effendi / @Alasceus.** Jason led the session. He set the goal, the folder structure, and the way of working;
 answered each set of options and made every decision; supplied the bug report reference; reviewed and corrected the
 drafts (the workflow wording, what belongs in the decisions log, file naming); and decided what was
 pushed. He edited this report before it was committed.
