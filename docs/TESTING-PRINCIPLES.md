@@ -1,50 +1,50 @@
-# Testing Principles — takeaways for this project
+# Testing Principles: takeaways for this project
 
 > **What this is:** the testing ideas from the TSI lectures (Sessions 1–13) that directly shape how we work, written in
 > our own words, with corrections where the lectures are outdated. Use this instead of re-reading the slides.
->
-> **Reference, not rulebook.** The professor values practical, industry-standard practice. Where the slides are dated,
-> this file says so and gives the modern version (ISTQB CTFL v4.0, ISO/IEC/IEEE 29119).
->
-> **When sources disagree:** professor's word > `docs/SOAL.md` > `docs/DECISIONS.md` > this file > lecture slides.
->
+> **Use as Reference, not rulebook.** We value practical, industry-standard practice. Where the slides are dated,
+> this file says so and gives the modern version (ISTQB CTFL v4.0, ISO/IEC/IEEE 29119), or also refer to other internet sources.
+> with disclosure of source and implication when giving suggestions.
+> **When sources disagree:** professor's word (when available or if any, stated by the user > `docs/SOAL.md` > `docs/DECISIONS.md` this file. Lecture slides aren't available in the shared repository.
 > `S#` = lecture session number. **→** lines say what it means for our project.
 
 ## 1. Core vocabulary
 
-- **Error (mistake)** — a human action that produces a wrong result. **Defect (bug, fault)** — the flaw it leaves in a
-  work product. **Failure** — the system visibly doing the wrong thing when it runs. (S1)
-- **Verification** — was it built to spec? **Validation** — is it fit for its real use? (S1)
-- **Test basis** — what tests are derived from (docs, API spec, UI text, user stories). **Test object** — what is
-  tested. **Test condition** — something worth checking. **Test case** — preconditions, inputs, actions, expected
-  results, postconditions. **Testware** — everything produced for testing: cases, scripts, data, reports. (S3, S5)
-- **Test environment** — the hardware, software, tools, and data needed to run tests. (S5)
-- **Confirmation testing (re-testing)** — re-run a failed test after a fix, exactly as the bug report describes.
-  **Regression testing** — re-run passed tests to catch side effects of a change. (S5)
-- **Debugging is not testing** — testing finds failures; debugging finds and removes their cause. (S1)
+- **Error (mistake)**:  a human action that produces a wrong result. **Defect (bug, fault)**:the flaw it leaves in a
+  work product. **Failure**: the system visibly doing the wrong thing when it runs, e.g outtage/incompatibility/resource/bottleneck. (S1)
+- **Verification** : was it built to spec? **Validation**: is it fit for its real use? (S1)
+- **Test basis**: what tests are derived from (docs, API spec, UI text, user stories). **Test object**: what is
+  tested. **Test condition**: something worth checking. **Test case**: preconditions, inputs, actions, expected
+  results, postconditions. **Testware**: everything produced for testing: cases, scripts, data, reports. (S3, S5)
+- **Test environment**: the hardware, software, tools, and data needed to run tests. (S5)
+- **Confirmation testing (re-testing)**: re-run a failed test after a fix, exactly as the bug report describes.
+  **Regression testing**:re-run passed tests to catch side effects of a change. (S5)
+- **Debugging is not testing**: testing finds failures; debugging finds and removes their cause. (S1)
 
 → We *observe a failure* and *report the defect*. Use these words the same way in every deliverable and bug report.
 
 ## 2. Seven testing principles (S1; CTFL v4.0 names in brackets)
 
 1. Testing shows defects are present, not that they are absent.
-2. Exhaustive testing is impossible — prioritize by risk.
+2. Exhaustive testing is impossible: prioritize by risk.
 3. Early testing saves time and money ("shift left").
-4. Defects cluster together — test the hot spots harder.
-5. Pesticide paradox [tests wear out] — refresh test cases over time.
+4. Defects cluster together: test the hot spots harder.
+5. Pesticide paradox [tests wear out]: refresh test cases over time.
 6. Testing is context dependent.
-7. Absence-of-errors fallacy [absence-of-defects fallacy] — a bug-free system can still be useless.
+7. Absence-of-errors fallacy [absence-of-defects fallacy]: a bug-free system can still be useless.
 
 → Principles 2 and 4 justify risk-based prioritization (Deliverable 2). Principle 5 justifies updating regression
 suites. Principle 7 justifies validation (acceptance-style) scenarios.
 
 ## 3. Test process and traceability (S3)
 
-Seven activities: **planning** · **monitoring & control** · **analysis** ("what to test") · **design** ("how to test") ·
-**implementation** (scripts, data, environment) · **execution** (run, compare, log, report defects) · **completion**
-(close out, report, lessons learned).
+Seven activities: **planning** - **monitoring & control** - **analysis** ("what to test") - **design** ("how to test") ·
+**implementation** (scripts, data, environment) - **execution** (run, compare, log, report defects) - **completion**
+(close out, report, lessons learned). 
 
-- **Traceability** — every test case links back to its test basis item and forward to its script, result, and bugs.
+> Note: Monitoring & Control, exclusively, is a continuous process in real development, meaning it isn't a sequential step in itself, but constant monitoring of progress, statuses, milestones, and the controlling the test progress by "levers" and actionable adjustment when necessary. It can directly done or impact any other major activities, like analysis, design, implementation, execution, or completion.
+
+- **Traceability**: every test case links back to its test basis item and forward to its script, result, and bugs.
   Keep it both ways.
 - During execution, **record versions**: SUT version/commit, tool versions, environment.
 - **High-level test case** (no concrete values; close to a *test scenario*) vs **low-level test case** (concrete data).
@@ -52,20 +52,18 @@ Seven activities: **planning** · **monitoring & control** · **analysis** ("wha
 → Deliverable 1 ≈ analysis + high-level design; Deliverable 2 ≈ design techniques; Deliverable 4 ≈ implementation,
 execution, completion. Keep a traceability matrix: basis item → condition → test case → script → result → bug.
 
-## 4. Test levels (S2, S5) — core of Deliverable 1
+## 4. Test levels (S2, S5): core of Deliverable 1
 
-For **each level**, state: objectives · test basis · test object · typical defects and failures · approach and
-responsibilities · environment. (S5)
+For **each level**, state: Objectives - Test Basis -  Test Object - Typical Defects and Failures - Approach and Responsibilities - Environment. (S5)
 
 | Level | Tests… | Typical test basis | Typical defects |
 |---|---|---|---|
-| **Unit** (component) | single functions, classes, modules in isolation | code, module design | wrong logic, data-flow problems |
-| **Integration** | interfaces and interactions between components or systems (incl. API and database) | architecture, interface/API specs, sequence diagrams | interface mismatch, wrong data format, timing, communication failures |
-| **System** | the whole system end to end, functional and non-functional | requirements, user stories, use cases, manuals | can't complete end-to-end tasks, wrong behavior, not as documented |
-| **Acceptance** | fitness for users and the business (validation) | business processes, user needs | workflows don't meet user needs, wrong business rules |
+| **Unit** (component) | Single functions, classes, modules in isolation | Code, module design | Wrong logic, data-flow problems |
+| **Integration** | Interfaces and interactions between components or systems (incl. API and database) | Architecture, interface/API specs, sequence diagrams | Interface mismatch, wrong data format, timing, communication failures |
+| **System** | The whole system end to end, functional and non-functional | Requirements, user stories, use cases, manuals | Can't complete end-to-end tasks, wrong behavior, not as documented |
+| **Acceptance** | Fitness for users and the business (validation) | Business processes, user needs | Workflows don't meet user needs, wrong business rules |
 
-- V-model pairs (S2): user requirements ↔ acceptance · system requirements ↔ system · architecture ↔ integration ·
-  module design ↔ unit.
+  - V-model pairs (S2):1) User requirements ↔ acceptance test, 2) System requirements ↔ system test, 3) Architecture Design ↔ Integration test, 4) Module design ↔ unit test.
 - CTFL v4.0 splits integration into **component integration** and **system integration** (five levels).
 
 → SOAL requires unit, integration, and system testing for a **frontend, backend, and API**. The rubric says "every test
@@ -76,17 +74,17 @@ object (exact reading: `docs/BACKLOG.md`).
 
 ## 5. Test types (S5)
 
-- **Functional** — *what* the system does. **Non-functional** — *how well*: performance, usability, security,
+- **Functional**: *what* the system does. **Non-functional**: *how well*: performance, usability, security,
   reliability… (CTFL v4.0 uses the ISO/IEC 25010 quality characteristics.)
-- **Black-box** — based on specs and behavior. **White-box** — based on internal structure, measured by coverage.
-- **Change-related** — confirmation and regression testing. (CTFL v4.0 treats these as their own topic, not a type.)
+- **Black-box**: based on specs and behavior. Doesn't look at codes. Only the user-facing interface and output only, like a black-box. **White-box / Glass-box**: based on internal structure, measured by coverage, looks at code directly. Like looking at a transparent aquarium.
+- **Change-related**: confirmation and regression testing. (CTFL v4.0 treats these as their own topic, not a type.)
 - Any type can appear at any level.
 
 → In Deliverable 1, say which types apply at each level and why.
 
 ## 6. Static testing and reviews (S4)
 
-- **Static testing** — checking work products without running code (reviews, static analysis). It finds defects, not
+- **Static testing**: checking work products without running code (reviews, static analysis). It finds defects, not
   failures.
 - Review types, least to most formal: **informal review** → **walkthrough** → **technical review** → **inspection**.
 - Review steps: plan → kick off → review individually → discuss findings → fix and report.
@@ -95,20 +93,19 @@ object (exact reading: `docs/BACKLOG.md`).
 → Our pull-request reviews are real static testing: a teammate reviews test cases and bug reports before they merge.
 Linters and type checkers on code count as static analysis.
 
-## 7. Test techniques (S6) — core of Deliverable 2
+## 7. Test techniques (S6): core of Deliverable 2
 
 - **Black-box (specification-based):**
-  - **Equivalence partitioning (EP)** — split inputs into groups that behave the same; test one value per group,
+  - **Equivalence partitioning (EP)**: split inputs into groups that behave the same; test one value per group,
     including invalid groups.
-  - **Boundary value analysis (BVA)** — test the edges of each group: min, max, and just outside. (CTFL v4.0 has
+  - **Boundary value analysis (BVA)**:  test the edges of each group: min, max, and just outside. (CTFL v4.0 has
     2-value and 3-value BVA.)
-  - **Decision table** — combinations of conditions → actions; one test per rule.
-  - **State transition** — states, events, transitions; cover all states, valid transitions, and invalid ones.
-  - **Use case** — run user scenarios end to end. (CTFL v4.0 replaced it with collaboration-based approaches: user
+  - **Decision table**:  combinations of conditions (if-else) and their output → actions; one test per rule.
+  - **State transition**: states, events, transitions; cover all states, valid transitions, and invalid ones.
+  - **Use case**: run user scenarios end to end. (CTFL v4.0 replaced it with collaboration-based approaches: user
     stories, acceptance criteria, ATDD.)
 - **White-box (structure-based):** **statement coverage** and **branch (decision) coverage**, measured with coverage tools.
-- **Experience-based:** **error guessing** (where bugs usually hide) · **exploratory testing** (design and run at once,
-  guided by a **test charter**) · **checklist-based testing**.
+- **Experience-based:** **1) error guessing** (testers tests where bugs usually hide or common patterns, deduction), 2) **exploratory testing** (design and run at once, guided by a **test charter**), 3) **checklist-based testing**.
 - **Choosing a technique** depends on: type of system · complexity · regulations · customer/contract requirements ·
   risk level and type · test objectives. (S6)
 
@@ -120,19 +117,19 @@ partition and boundary assumptions so others can challenge them.
 - **Test plan** parts (S7): objectives · scope (in and out) · test items · resources and roles · environment · schedule ·
   risks and mitigation. CTFL v4.0 / ISO 29119-3 add: stakeholders, communication, test approach (levels, types,
   techniques, entry/exit criteria, metrics), test data needs.
-- **Entry criteria** (Definition of Ready) — what must be true to start. **Exit criteria** (Definition of Done) — what
+- **Entry criteria** (Definition of Ready):  what must be true to start. **Exit criteria** (Definition of Done):  what
   must be true to finish: planned tests run, pass rate, coverage, open defects by severity. (S7)
 - **Tag tests** (level, test object, priority, smoke/regression) so suites can be grouped. (S7)
 - **Risk** = likelihood × impact. **Product risk** hurts quality; **project risk** hurts the project (e.g. late SUT
-  setup). Responses: mitigate · contingency · transfer · ignore (today usually called "accept"). **Risk-based testing** — riskiest areas first and
+  setup). Responses: mitigate · contingency · transfer · ignore (today usually called "accept"). **Risk-based testing**: riskiest areas first and
   deepest. (S9)
-- **Independence** — reviewing each other's work gives some independence from the author. (S7)
+- **Independence**: reviewing each other's work gives some independence from the author. (S7)
 - Estimation: the slides show expert-based vs metrics-based; CTFL v4.0 lists ratio-based, extrapolation, Wideband
   Delphi, three-point estimation.
 
 → Write measurable entry/exit criteria per level. Tags map to pytest markers, Playwright tags, and Postman folders.
 
-## 9. Automation (S8, S10) — core of Deliverables 3 and 4
+## 9. Automation (S8, S10): core of Deliverables 3 and 4
 
 - **What to automate** (S8): repetitive tests · tests with many data inputs · critical business tests · deterministic
   (clear pass/fail) tests · laborious tests. Keep exploratory and usability checks manual.
@@ -153,7 +150,7 @@ partition and boundary assumptions so others can challenge them.
 
 ## 10. Monitoring, reporting, and evidence (S9)
 
-- **Test monitoring** — compare progress with the plan. **Test control** — act when it drifts.
+- **Test monitoring**: Compare progress with the plan. **Test control**: act when it drifts.
 - Useful metrics: test cases planned / run / passed / failed / blocked · defects found / fixed / open by severity ·
   coverage (requirements, risks, code) · progress against milestones.
 - Per-test record (S9): test ID · suite/case · status (Pass / Fail / Warn / Skip) · configuration · bug ID (+ RPN) ·
@@ -161,12 +158,12 @@ partition and boundary assumptions so others can challenge them.
 - **Test progress report** (during testing) vs **test completion report** (at the end; the slides call it "test summary
   report"). Contents: what was tested · what happened · deviations from plan · status against exit criteria · blockers ·
   metrics · residual risks · reusable testware.
-- **Configuration management** — version test items and testware; link every result to an exact SUT version.
+- **Configuration management**: version test items and testware; link every result to an exact SUT version.
 
 → Deliverable 4's report follows these contents. Pin one SUT version for the whole team. Keep curated evidence in the
 deliverable folder.
 
-## 11. Bug management (S9, S11) — core of Deliverable 5 (Criterion 4)
+## 11. Bug management (S9, S11): core of Deliverable 5 (Criterion 4)
 
 - **Anomaly → bug?** An unexpected result may come from a **system bug** (developer error) *or* a **test bug** (tester
   error: bad script, data, or expectation). Rule out the second before reporting. (S11)
@@ -180,40 +177,40 @@ deliverable folder.
   steps, isolation · expected vs actual · priority · state · conclusions · other areas affected · change history ·
   references (test case, spec).
 - **Lifecycle** (S9): Reported → Opened → Assigned → Fixed → Closed, plus Rejected, Deferred, Reopened.
-- **Root cause** — sort bugs into categories to improve the process, not to blame a person. (S11)
-- **The four bug-tracking issues** (S11, "Managing Bug Tracking"; to confirm with the professor — `docs/BACKLOG.md`):
-  1. **Politics and misuse of bug data** — bug data can embarrass people and be misused.
-  2. **Don't fail to build trust** — quality reports, an open mind, conservative severity and priority.
-  3. **Don't be a backseat driver** — testers report, track, retest, and summarize; *whether, when, and how* a bug is
+- **Root cause**: sort bugs into categories to improve the process, not to blame a person. (S11)
+- **The four bug-tracking issues** (S11, "Managing Bug Tracking"; to confirm with the professor: `docs/BACKLOG.md`):
+  1. **Politics and misuse of bug data**: bug data can embarrass people and be misused in real world social environments.
+  2. **Don't fail to build trust**: quality reports, an open mind, conservative severity and priority.
+  3. **Don't be a backseat driver**: testers report, track, retest, and summarize; *whether, when, and how* a bug is
      fixed is someone else's call.
-  4. **Don't make individuals look bad** — no reports that rank or blame people.
+  4. **Don't make individuals look bad**: no reports that rank or blame people.
 - **Sticky wickets** (S11): bug or feature? · irreproducible bugs · deferring trivia vs creating test escapes.
 
 → Criterion 4 wants each issue explained with a **real case from our own tracker**, so track honestly from day one,
 including our own test bugs. We test the SUT but don't develop it: SUT bugs are tracked (and maybe reported upstream);
 test bugs are fixed by us.
 
-## 12. System implementation and pilot rollout (S12, S13) — Deliverable 6 (Criterion 5)
+## 12. System implementation and pilot rollout (S12, S13): Deliverable 6 (Criterion 5)
 
 - **System implementation** = moving a system from development and testing into real operation. (S13)
 - Three approaches in the slides (S13): **direct cutover** (switch at once; fast, risky) · **parallel** (old and new run
   together; safe, costly) · **phased** (module by module or site by site; learn as you go).
-- **Pilot** — not defined in the slides. Commonly: release to one small group or site first, test it in real use, fix,
+- **Pilot**: not defined in the slides. Commonly: release to one small group or site first, test it in real use, fix,
   then expand. Users and user-surrogates often take part in alpha, beta, pilot, or acceptance testing. (S12)
 - Supporting points (S13): clean data before migrating it · scripted plus exploratory ("monkey") testing, with test
   reports · train everyone · go live in phases with a fallback · the final report compares planned vs actual, including
   test plans and results · post-implementation review.
 - Modern equivalents: canary releases, blue-green deployments, feature flags.
 
-→ Deliverable 6 is a real-world case study (scope to confirm — `docs/BACKLOG.md`). Link its testing process to its
+→ Deliverable 6 is a real-world case study (scope to confirm: `docs/BACKLOG.md`). Link its testing process to its
 rollout approach.
 
 ## 13. Outdated in the slides → what we use
 
 | Slides say | Use instead | Why |
 |---|---|---|
-| "Test summary report" | "Test completion report" (mention both) | Renamed in CTFL v4.0 |
-| Four test levels | Note v4.0's five (component integration, system integration) | v4.0 split integration |
+| "Test summary report" | "Test completion report" (mention both, might use both) | Renamed in CTFL v4.0 |
+| Four test levels | Unit/Module, Integration, System, Acceptance Tests | Easier to remember, more familiar and recognizable |
 | "Decision testing" | Branch testing / branch coverage | v4.0 term |
 | Use case testing as a core technique | Keep, but note v4.0's collaboration-based approach | v4.0 change |
 | Protractor | Playwright (or Cypress / Selenium) | Protractor reached end of life in 2023 |
