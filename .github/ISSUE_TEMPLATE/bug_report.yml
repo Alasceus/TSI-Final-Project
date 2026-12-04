@@ -199,7 +199,7 @@ body:
     id: severity
     attributes:
       label: Severity — impact on the system
-      description: Scale from decision D-004. Be conservative.
+      description: Scale from the team's severity and priority decision (D-004 in docs/DECISIONS.md). Be conservative.
       options:
         - "S1 – Critical: loss of data, hardware damage, or a safety/security issue"
         - "S2 – Major: loss of functionality, no workaround"
@@ -213,7 +213,7 @@ body:
     id: priority
     attributes:
       label: Priority — importance to users and the business
-      description: Scale from decision D-004. Be conservative.
+      description: Scale from the team's severity and priority decision (D-004 in docs/DECISIONS.md). Be conservative.
       options:
         - "P1 – Urgent: complete loss of system value"
         - "P2 – High: unacceptable loss of system value"

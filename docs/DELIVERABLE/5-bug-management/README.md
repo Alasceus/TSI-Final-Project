@@ -6,15 +6,17 @@
 
 An analysis of **our own bug tracking / bug management process** against the four bug-tracking issues discussed in
 class, each explained with a **real case** from our tracker ([`docs/SOAL.md`](../../SOAL.md), Sections 3 and 5.4).
-Which four issues: [`docs/BACKLOG.md`](../../BACKLOG.md) B-002.
+Which four issues is still to be confirmed with the professor (backlog item B-002 in
+[`docs/BACKLOG.md`](../../BACKLOG.md)).
 
 ## How we track bugs
 
-- Bugs are GitHub Issues in our team repository, filed with the bug report form (decisions D-001, D-003):
+- Bugs are GitHub Issues in our team repository, filed with the bug report form (decisions D-001 "bug tracking"
+  and D-003 "bug report template" in [`docs/DECISIONS.md`](../../DECISIONS.md)):
   **Issues → New issue → Bug report**. The form lives in
   [`.github/ISSUE_TEMPLATE/bug_report.yml`](../../../.github/ISSUE_TEMPLATE/bug_report.yml).
 - Every bug Issue is listed in [`bug-log.md`](bug-log.md).
-- Severity, priority, and RPN follow decision D-004.
+- Severity, priority, and RPN follow decision D-004 (severity and priority scale).
 
 ## Bug report form — field guide
 
@@ -49,8 +51,8 @@ The summary is often the only part people read, so make it specific (Session 11)
 | Other areas possibly affected | Other places the problem might appear | "Generalize" step (Sessions 9, 11) |
 | Evidence * | Screenshots, video, logs, report links — from a real run | Proof (Usersnap, SOAL) |
 | **Administrative** | | |
-| Severity * | S1 Critical … S5 Trivial | Impact on the system (Session 11, D-004) |
-| Priority * | P1 Urgent … P5 Very low | Importance to users and the business (Session 11, D-004) |
+| Severity * | S1 Critical … S5 Trivial | Impact on the system (Session 11; scale decision D-004) |
+| Priority * | P1 Urgent … P5 Very low | Importance to users and the business (Session 11; scale decision D-004) |
 | RPN | Severity × Priority, e.g. 2 × 2 = 4 | One number to sort by risk (Session 11) |
 | Before submitting * | Duplicates searched · reproduced · neutral wording · teammate read it | Quality reports build trust (Session 11) |
 

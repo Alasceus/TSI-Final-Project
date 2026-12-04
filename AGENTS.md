@@ -15,10 +15,10 @@ The SUT is not chosen yet — check `docs/DECISIONS.md` and `docs/BACKLOG.md` fo
 
 | Path | What it is |
 |---|---|
-| `docs/SOAL.md` | Project brief: deliverables, due sessions, rubric, AI-use rules, extra requirements (Section 7) |
+| `docs/SOAL.md` | Project brief: deliverables, due sessions, rubric, AI-use rules, extra requirements (Section 7). **Read-only for agents** |
 | `docs/DECISIONS.md` | Significant project decisions. **Binding** for everyone |
 | `docs/BACKLOG.md` | Open questions (including ones to ask the professor) and deferred work |
-| `docs/TESTING-PRINCIPLES.md` | Testing takeaways from the lectures plus modern practice. Use it for testing concepts |
+| `docs/TESTING-PRINCIPLES.md` | Testing takeaways from the lectures plus modern practice. Use it for testing concepts. **Read-only for agents** |
 | `docs/MEMBERS.md` | Team members and their initials |
 | `docs/DELIVERABLE/` | One folder per deliverable, each with a `README.md`. The top `README.md` is the map |
 | `docs/DELIVERABLE/0-session/` | Session reports (progress, contributors) |
@@ -48,7 +48,9 @@ The SUT is not chosen yet — check `docs/DECISIONS.md` and `docs/BACKLOG.md` fo
 8. **Stay in scope.** Do the plan — nothing else, nothing more. Found something else worth doing? Report it, and add it
    to `docs/BACKLOG.md` only if the user agrees.
 9. **Never touch the AI Use Declaration** (`docs/DELIVERABLE/DECLARATION.md` or its .docx). A member handles it.
-10. **Mirror rule.** If you change a rule in this file, make the same change in `CLAUDE.md` in the same commit, and the
+10. **Never edit `docs/SOAL.md` or `docs/TESTING-PRINCIPLES.md`.** Read them; only members change them. If something in
+    them looks wrong or out of date, tell the user.
+11. **Mirror rule.** If you change a rule in this file, make the same change in `CLAUDE.md` in the same commit, and the
     other way round. Sections 3, 4, 5 and 6 must say the same thing in both files; only tool-specific notes differ
     (OpenCode notes here in section 8; Claude Code notes in `CLAUDE.md`).
 
@@ -120,7 +122,10 @@ session. Write it (skill `session-report`) only if they say yes.
 - **Commit messages:** `type: short summary` (same types), imperative, 72 characters max,
   e.g. `test: add boundary cases for recipe servings`. No AI trailers.
 - **IDs:** decisions `D-###`, backlog items `B-###`, bugs = GitHub Issue number (`#12`).
-  The test-case ID format comes with the test-case template (see `docs/BACKLOG.md`).
+  The test-case ID format comes with the test-case template (still open in `docs/BACKLOG.md`).
+- **Explain every code or ID in plain words.** Whenever you mention one — decision, backlog item, issue number, test
+  case ID — say what it is right next to it, e.g. *backlog item B-004 (choose the SUT)* or *decision D-002 (branch +
+  pull request)*. Never leave a bare ID: readers don't carry a dictionary.
 - **Dates:** `YYYY-MM-DD`.
 - **Member initials:** from `docs/MEMBERS.md`. If they're missing, ask.
 - **New file names:** lowercase-with-dashes (e.g. `bug-log.md`), except `README.md` and the existing uppercase docs.

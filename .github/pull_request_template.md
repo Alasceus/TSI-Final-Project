@@ -4,7 +4,8 @@
 
 ## Why
 
-<!-- Link the task: issue (#12), decision (D-00X), backlog item (B-00X), or deliverable (e.g. Deliverable 1). -->
+<!-- Link the task in plain words, e.g. "issue #12 (recipe tags bug)", "decision D-002 (branch + pull request)",
+     "backlog item B-004 (choose the SUT)", or "Deliverable 1 (test levels and scenarios)". -->
 
 ## How it was checked
 

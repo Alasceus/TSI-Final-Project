@@ -8,7 +8,7 @@ description: Help a member write, review, or triage a bug report for our GitHub 
 **Sources of truth**
 - Fields: `.github/ISSUE_TEMPLATE/bug_report.yml` — read it every time; it may have changed.
 - Plain field guide: `docs/DELIVERABLE/5-bug-management/README.md`.
-- Severity / priority / RPN scale: `docs/DECISIONS.md` D-004.
+- Severity / priority / RPN scale: decision D-004 (severity and priority scale) in `docs/DECISIONS.md`.
 - Bug list: `docs/DELIVERABLE/5-bug-management/bug-log.md`.
 
 ## 1. Is it really a bug? (Session 11)
@@ -36,7 +36,7 @@ description: Help a member write, review, or triage a bug report for our GitHub 
 - Fill in every field from the YAML, in the same order, using the **member's** facts. Never invent steps, versions,
   results, or evidence — ask, or write "unknown".
 - Title: `AREA – what goes wrong`.
-- Severity, priority, and RPN from D-004. Be conservative (it builds trust).
+- Severity, priority, and RPN from decision D-004 (severity and priority scale). Be conservative (it builds trust).
 - Give the draft as `Field: value` pairs so the member can paste them into the form. **The member submits the Issue.**
   Don't create Issues yourself unless the member explicitly asks and your tools allow it.
 
@@ -50,4 +50,5 @@ description: Help a member write, review, or triage a bug report for our GitHub 
 
 - Never name or blame a person as the cause; describe the behavior.
 - Never fabricate evidence or results.
-- Don't report to the SUT's own repository unless the team has decided to (`docs/BACKLOG.md` B-008).
+- Don't report to the SUT's own repository unless the team has decided to (still open: backlog item B-008, "report
+  new SUT bugs upstream?", in `docs/BACKLOG.md`).

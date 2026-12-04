@@ -8,8 +8,8 @@ A full analysis and example test scenarios covering **each test level** and the 
 project ([`docs/SOAL.md`](../../SOAL.md), Sections 3 and 5.1).
 
 Extra requirements (SOAL Section 7): test objects include the **frontend**, **backend/service**, and **API**; **unit,
-integration, and system** levels are all tested; each member writes at least 5 test cases per test object (exact
-reading: [`docs/BACKLOG.md`](../../BACKLOG.md) B-003).
+integration, and system** levels are all tested; each member writes at least 5 test cases for each test object
+across the test levels.
 
 ## Contents
 

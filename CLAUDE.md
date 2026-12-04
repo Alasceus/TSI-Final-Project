@@ -12,8 +12,8 @@ design, automation, bug management, and reports. Brief and rubric: `docs/SOAL.md
 
 ## 2. Where things live
 
-`docs/SOAL.md` brief · `docs/DECISIONS.md` binding decisions · `docs/BACKLOG.md` open questions and deferred work ·
-`docs/TESTING-PRINCIPLES.md` testing takeaways · `docs/MEMBERS.md` members and initials · `docs/DELIVERABLE/` one folder
+`docs/SOAL.md` brief (read-only) · `docs/DECISIONS.md` binding decisions · `docs/BACKLOG.md` open questions and
+deferred work · `docs/TESTING-PRINCIPLES.md` testing takeaways (read-only) · `docs/MEMBERS.md` members and initials · `docs/DELIVERABLE/` one folder
 per deliverable (`README.md` in each; `0-session/` session reports; `5-bug-management/` bug guide + `bug-log.md`;
 `DECLARATION.md` members only) · `src/` test code · `GUIDE.md` human guides · `.github/` bug form + PR template ·
 `.claude/skills/` skills · `.claude/settings.json` (attribution off, push asks first) · `opencode.json`.
@@ -29,9 +29,10 @@ per deliverable (`README.md` in each; `0-session/` session reports; `5-bug-manag
 7. Decisions in `docs/DECISIONS.md` bind. On conflict: stop, name the ID, ask whether to change it or clarify its scope.
 8. Stay in scope. Report other findings; add to `docs/BACKLOG.md` only if the user agrees.
 9. Never touch the AI Use Declaration (`docs/DELIVERABLE/DECLARATION.md` or its .docx).
-10. Mirror rule: a rule change here must be made in `AGENTS.md` in the same commit, and the other way round. Only
-    tool-specific notes differ (rule 11, plan mode, AskUserQuestion here; OpenCode notes in `AGENTS.md`).
-11. **No subagents** (Agent tool) without the user's explicit permission in this conversation. Work with your own tools.
+10. Never edit `docs/SOAL.md` or `docs/TESTING-PRINCIPLES.md`. Only members change them; report anything that looks off.
+11. Mirror rule: a rule change here must be made in `AGENTS.md` in the same commit, and the other way round. Only
+    tool-specific notes differ (rule 12, plan mode, AskUserQuestion, section 8 here; OpenCode notes in `AGENTS.md`).
+12. **No subagents** (Agent tool) without the user's explicit permission in this conversation. Work with your own tools.
 
 ## 4. Workflow — three phases
 
@@ -81,7 +82,8 @@ report and close the session. Write it (`/session-report`) only if the user says
 
 Branches `<type>/<initials>-<topic>` (types `test`, `docs`, `fix`, `chore`) · commits `type: short summary`, imperative,
 ≤72 chars, no AI trailers · IDs `D-###` decisions, `B-###` backlog, bugs = GitHub Issue `#N`, test-case IDs come with
-the test-case template · dates `YYYY-MM-DD` · initials from `docs/MEMBERS.md` (ask if missing) · new files
+the test-case template · **explain every code or ID in plain words** next to it (e.g. *backlog item B-004 (choose the
+SUT)*), never a bare ID · dates `YYYY-MM-DD` · initials from `docs/MEMBERS.md` (ask if missing) · new files
 lowercase-with-dashes except `README.md` and existing uppercase docs · English, plain.
 
 ## 7. Which skill or doc for which task

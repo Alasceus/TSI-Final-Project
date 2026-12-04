@@ -42,12 +42,14 @@ Plain guides for the team. (AI agents have their own rules in `AGENTS.md` and `C
    cd TSI-FinalProject
    ```
 
-4. SUT setup comes after the SUT is chosen (`docs/BACKLOG.md` B-004, B-005).
+4. SUT setup comes after the SUT is chosen (still open in `docs/BACKLOG.md`: choosing the SUT, and how its code is
+   brought in).
 5. Using an AI agent? Nothing to configure — its settings are already in the repo.
 
 ## 3. Daily workflow: branch → pull request → review → merge
 
-Every task gets its own branch, a pull request, and one teammate's review before it merges (decision D-002).
+Every task gets its own branch, a pull request, and one teammate's review before it merges (decision D-002, the
+collaboration flow, in `docs/DECISIONS.md`).
 **Never work directly on `main`.**
 
 1. Start from the latest `main`:

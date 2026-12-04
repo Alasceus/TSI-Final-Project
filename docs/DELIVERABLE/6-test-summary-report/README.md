@@ -6,7 +6,7 @@
 
 `docs/SOAL.md` (Sections 3 and 5.5) asks for a summary of a **real-world case study** of a project implementing a
 **pilot rollout** through its testing process. This folder is named "test summary report" until the professor
-confirms the scope ([`docs/BACKLOG.md`](../../BACKLOG.md) B-001).
+confirms the scope (backlog item B-001, "folder 6 scope", in [`docs/BACKLOG.md`](../../BACKLOG.md)).
 
 ## Contents
 
