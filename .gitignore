@@ -4,6 +4,9 @@ course/
 # Personal Claude Code handoff note (local only)
 .claude/handoff.md
 
+# The SUT's own source code (Mealie, AGPL-3.0): each member clones it locally; never committed
+sut/mealie/
+
 # OS junk
 Thumbs.db
 desktop.ini

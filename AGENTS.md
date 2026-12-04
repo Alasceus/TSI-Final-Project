@@ -25,7 +25,10 @@ The SUT is not chosen yet — check `docs/DECISIONS.md` and `docs/BACKLOG.md` fo
 | `docs/DELIVERABLE/5-bug-management/` | Bug form guide and `bug-log.md` |
 | `docs/DELIVERABLE/DECLARATION.md` | AI Use Declaration. **Members only — never touch it** |
 | `src/` | Test code. Layout is decided after the SUT is chosen |
+| `sut/` | Provisional: how to run the SUT candidate Mealie locally (`compose.yaml`, `seed_sample_data.py`) |
+| `sut/mealie/` | The SUT's own source code (Mealie `v3.32.0`), cloned by each member and **gitignored**. Read only the specific files you need — never scan it whole, never edit it, never copy it into the repo |
 | `docs/guide/GUIDE.md` | Guides for humans: GitHub workflow, setup, working with agents |
+| `docs/guide/SETUP-GUIDE.md` | SUT setup: requirements, strategies, risks, and setup steps (changes as decisions are made) |
 | `.github/` | Bug report form (`ISSUE_TEMPLATE/bug_report.yml`) and pull request template |
 | `.claude/skills/` | Skills (step-by-step procedures) for agents — see section 7 |
 | `opencode.json`, `.claude/settings.json` | Tool settings: OpenCode starts in Plan; `git push` asks first; attribution off |

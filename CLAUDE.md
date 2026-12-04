@@ -15,7 +15,10 @@ design, automation, bug management, and reports. Brief and rubric: `docs/SOAL.md
 `docs/SOAL.md` brief (read-only) · `docs/DECISIONS.md` binding decisions · `docs/BACKLOG.md` open questions and
 deferred work · `docs/TESTING-PRINCIPLES.md` testing takeaways (read-only) · `docs/MEMBERS.md` members and initials · `docs/DELIVERABLE/` one folder
 per deliverable (`README.md` in each; `0-session/` session reports; `5-bug-management/` bug guide + `bug-log.md`;
-`DECLARATION.md` members only) · `src/` test code · `docs/guide/GUIDE.md` human guides · `.github/` bug form + PR template ·
+`DECLARATION.md` members only) · `src/` test code · `sut/` provisional Mealie run files (`compose.yaml`,
+`seed_sample_data.py`) · `sut/mealie/` the SUT's source, gitignored: read only the files you need, never scan it whole,
+edit it, or copy it into the repo · `docs/guide/GUIDE.md` human guides · `docs/guide/SETUP-GUIDE.md` SUT setup ·
+`.github/` bug form + PR template ·
 `.claude/skills/` skills · `.claude/settings.json` (attribution off, push asks first) · `opencode.json`.
 
 ## 3. Rules that always apply
