@@ -46,7 +46,7 @@ Significant, project-level decisions. **They bind everyone** — members and AI 
 - **Alternatives considered:** Everyone commits to `main` (frequent conflicts, no review). One long-lived branch per
   member (branches drift apart; painful merges).
 - **Scope:** All changes once the GitHub repository exists. The first setup commits went straight to `main` before
-  the remote existed. Steps and branch names: `GUIDE.md`.
+  the remote existed. Steps and branch names: `docs/guide/GUIDE.md`.
 
 ### D-003 — Bug report template v0
 

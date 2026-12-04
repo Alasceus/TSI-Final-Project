@@ -136,9 +136,9 @@ Stuck? Ask your agent to help — it won't push without asking you.
 1. First rule out a **test bug**: is the script, the test data, or the expected result wrong?
 2. Reproduce it 3 times and note the rate (e.g. 3/3).
 3. On GitHub: **Issues → New issue → Bug report**, and fill in the form. Field guide:
-   [`docs/DELIVERABLE/5-bug-management/README.md`](docs/DELIVERABLE/5-bug-management/README.md).
+   [`docs/DELIVERABLE/5-bug-management/README.md`](../DELIVERABLE/5-bug-management/README.md).
 4. Ask a teammate to read it before or right after you submit.
-5. Add a row to [`bug-log.md`](docs/DELIVERABLE/5-bug-management/bug-log.md) (or ask your agent to).
+5. Add a row to [`bug-log.md`](../DELIVERABLE/5-bug-management/bug-log.md) (or ask your agent to).
 
 Your agent can help you draft it (skill `bug-report`), but you submit it.
 
@@ -166,8 +166,8 @@ Tips:
 
 ## 8. Other docs
 
-- [`docs/SOAL.md`](docs/SOAL.md) — the brief
-- [`docs/DECISIONS.md`](docs/DECISIONS.md) — what we decided
-- [`docs/BACKLOG.md`](docs/BACKLOG.md) — open questions and to-dos
-- [`docs/TESTING-PRINCIPLES.md`](docs/TESTING-PRINCIPLES.md) — testing concepts
-- [`docs/DELIVERABLE/README.md`](docs/DELIVERABLE/README.md) — deliverables map
+- [`docs/SOAL.md`](../SOAL.md) — the brief
+- [`docs/DECISIONS.md`](../DECISIONS.md) — what we decided
+- [`docs/BACKLOG.md`](../BACKLOG.md) — open questions and to-dos
+- [`docs/TESTING-PRINCIPLES.md`](../TESTING-PRINCIPLES.md) — testing concepts
+- [`docs/DELIVERABLE/README.md`](../DELIVERABLE/README.md) — deliverables map

@@ -1,0 +1,23 @@
+# Mealie, the SUT candidate, pinned to one version for the whole team.
+# Provisional: see docs/guide/SETUP-GUIDE.md. Start: `docker compose up -d` in this folder.
+name: tsi-mealie
+services:
+  mealie:
+    image: ghcr.io/mealie-recipes/mealie:v3.32.0
+    container_name: tsi-mealie
+    restart: "no"               # starts only when you start it
+    ports:
+      - "127.0.0.1:9925:9000"   # reachable from this computer only (the default login is public knowledge)
+    deploy:
+      resources:
+        limits:
+          memory: 1000M         # recommended in Mealie's install docs
+    volumes:
+      - mealie-data:/app/data/  # Mealie's database and images live in this Docker volume
+    environment:
+      ALLOW_SIGNUP: "false"
+      TZ: Asia/Jakarta
+      BASE_URL: http://localhost:9925
+
+volumes:
+  mealie-data:

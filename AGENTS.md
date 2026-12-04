@@ -25,7 +25,10 @@ The SUT is not chosen yet — check `docs/DECISIONS.md` and `docs/BACKLOG.md` fo
 | `docs/DELIVERABLE/5-bug-management/` | Bug form guide and `bug-log.md` |
 | `docs/DELIVERABLE/DECLARATION.md` | AI Use Declaration. **Members only — never touch it** |
 | `src/` | Test code. Layout is decided after the SUT is chosen |
-| `GUIDE.md` | Guides for humans: GitHub workflow, setup, working with agents |
+| `sut/` | Provisional: how to run the SUT candidate Mealie locally (`compose.yaml`, `seed_sample_data.py`) |
+| `sut/mealie/` | The SUT's own source code (Mealie `v3.32.0`), cloned by each member and **gitignored**. Read only the specific files you need — never scan it whole, never edit it, never copy it into the repo |
+| `docs/guide/GUIDE.md` | Guides for humans: GitHub workflow, setup, working with agents |
+| `docs/guide/SETUP-GUIDE.md` | SUT setup: requirements, strategies, risks, and setup steps (changes as decisions are made) |
 | `.github/` | Bug report form (`ISSUE_TEMPLATE/bug_report.yml`) and pull request template |
 | `.claude/skills/` | Skills (step-by-step procedures) for agents — see section 7 |
 | `opencode.json`, `.claude/settings.json` | Tool settings: OpenCode starts in Plan; `git push` asks first; attribution off |
@@ -36,7 +39,7 @@ The SUT is not chosen yet — check `docs/DECISIONS.md` and `docs/BACKLOG.md` fo
 2. **No changes before approval.** Do not create, edit, move, delete, or commit files until the user approves the plan
    in this conversation. Questions and explanations need no plan.
 3. **Push when asked ONLY.** Never push by default. Never force-push. Once the GitHub remote exists, work on a branch,
-   never directly on `main` (see `GUIDE.md`).
+   never directly on `main` (see `docs/guide/GUIDE.md`).
 4. **Attribution off.** Never add `Co-Authored-By:`, "Generated with …", or any AI signature to commits, pull requests,
    issues, or files.
 5. **Never fabricate.** Test results, screenshots, logs, reports, metrics, and bug reproductions must come from actually
@@ -84,7 +87,7 @@ Commit in stages: one big run can be segmented into different milestones; commit
 the next one. Check each stage works (run it, or re-read it against the plan) before you commit it.
 Push when asked ONLY, never by default. Attribution stays off.
 Check (not change) the documents the work might impact — for example the `README.md` indexes in `docs/DELIVERABLE/`,
-`docs/BACKLOG.md`, `GUIDE.md` — and list what may need updating.
+`docs/BACKLOG.md`, `docs/guide/GUIDE.md` — and list what may need updating.
 Everything is reported back after each run/sprint: what was done (with commit hashes), how you checked it (real output),
 anything that went differently from the plan, documents that may need updating, and what comes next.
 
@@ -139,7 +142,7 @@ session. Write it (skill `session-report`) only if they say yes.
 | Recording or changing a decision | skill `decision-log` |
 | At the Ending of a session | skill `session-report` |
 | Explaining a testing concept, designing tests, choosing techniques or tools | `docs/TESTING-PRINCIPLES.md` |
-| Doing anything with git or GitHub (branches, pull requests, conflicts) | `GUIDE.md` |
+| Doing anything with git or GitHub (branches, pull requests, conflicts) | `docs/guide/GUIDE.md` |
 | Checking what the project requires or how it is graded | `docs/SOAL.md` |
 
 Load the skill **before** starting that task. Don't wait for it to load on its own.
