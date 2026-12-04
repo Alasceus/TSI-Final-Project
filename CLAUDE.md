@@ -15,7 +15,7 @@ design, automation, bug management, and reports. Brief and rubric: `docs/SOAL.md
 `docs/SOAL.md` brief (read-only) · `docs/DECISIONS.md` binding decisions · `docs/BACKLOG.md` open questions and
 deferred work · `docs/TESTING-PRINCIPLES.md` testing takeaways (read-only) · `docs/MEMBERS.md` members and initials · `docs/DELIVERABLE/` one folder
 per deliverable (`README.md` in each; `0-session/` session reports; `5-bug-management/` bug guide + `bug-log.md`;
-`DECLARATION.md` members only) · `src/` test code · `GUIDE.md` human guides · `.github/` bug form + PR template ·
+`DECLARATION.md` members only) · `src/` test code · `docs/guide/GUIDE.md` human guides · `.github/` bug form + PR template ·
 `.claude/skills/` skills · `.claude/settings.json` (attribution off, push asks first) · `opencode.json`.
 
 ## 3. Rules that always apply
@@ -89,7 +89,7 @@ lowercase-with-dashes except `README.md` and existing uppercase docs · English,
 ## 7. Which skill or doc for which task
 
 Bug report → `/bug-report` · decision → `/decision-log` · Ending → `/session-report` · testing concepts, test design,
-techniques, tools → `docs/TESTING-PRINCIPLES.md` · git/GitHub → `GUIDE.md` · requirements and grading → `docs/SOAL.md`.
+techniques, tools → `docs/TESTING-PRINCIPLES.md` · git/GitHub → `docs/guide/GUIDE.md` · requirements and grading → `docs/SOAL.md`.
 Load the skill before starting the task.
 
 ## 8. Handoff for compaction (Claude Code only)

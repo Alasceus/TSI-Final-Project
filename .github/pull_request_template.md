@@ -14,7 +14,7 @@
 ## Checklist
 
 - [ ] Only what this task needed (no unrelated changes)
-- [ ] Affected docs checked (deliverable READMEs, `docs/BACKLOG.md`, bug log, `GUIDE.md`) — updated, or listed in the notes below
+- [ ] Affected docs checked (deliverable READMEs, `docs/BACKLOG.md`, bug log, `docs/guide/GUIDE.md`) — updated, or listed in the notes below
 - [ ] Follows `docs/DECISIONS.md`
 - [ ] Results and evidence come from real runs (nothing made up)
 - [ ] No AI attribution in commits or files
