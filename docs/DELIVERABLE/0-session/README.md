@@ -1,11 +1,16 @@
 # Session reports
 
-One report per **group work session** — a work period that can span several days and include several members.
+One report per **group work session**. A work period that can span several days and include several members.
 Each report says what was done, by whom, what was decided, and what comes next. Reports are drafted at the end of a
 session when the team agrees (agents use the skill `session-report`) and edited by a member before they're committed.
 
-File name: `session-<n>_<YYYY-MM-DD>_<Title-With-Capitals>.md` — e.g. `session-1_2026-12-04_Repository-Initialization.md`.
-Contributors are listed inside the report, not in the file name.
+File name: `session-<n>_<YYYY-MM-DD>_<Title-With-Capitals>.md`,e.g. `session-1_2026-12-04_Repository-Initialization.md`.
+Contributors are listed **inside the report**, not in the file name.
 
-| Session | Date | Title | Contributors | Report |
+This README serves for easier navigation for **everyone**, to see *what each file in this folder is* 
+
+Rule: every file in this folder must be indexed in this table below: 
+
+## INDEX table
+| Session | Date | Title | Contributors | Report File Name  |
 |---|---|---|---|---|
