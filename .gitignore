@@ -1,6 +1,9 @@
 # Private course material (not published)
 course/
 
+# Personal Claude Code handoff note (local only)
+.claude/handoff.md
+
 # OS junk
 Thumbs.db
 desktop.ini

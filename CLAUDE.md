@@ -91,3 +91,13 @@ lowercase-with-dashes except `README.md` and existing uppercase docs · English,
 Bug report → `/bug-report` · decision → `/decision-log` · Ending → `/session-report` · testing concepts, test design,
 techniques, tools → `docs/TESTING-PRINCIPLES.md` · git/GitHub → `GUIDE.md` · requirements and grading → `docs/SOAL.md`.
 Load the skill before starting the task.
+
+## 8. Handoff for compaction (Claude Code only)
+
+- Keep **one** local file, `.claude/handoff.md` (gitignored, never committed). Overwrite it each time; never keep more
+  than one.
+- Write it at the end of each auto-mode run, and whenever the user says the context is getting full.
+- Put in only what the repo can't tell the next context: the next task, the user's latest instructions and
+  preferences, things agreed but not yet recorded, what was deferred, unfinished threads. Don't restate what the repo
+  already shows — after compaction you gather context again anyway.
+- After a compaction, the user prompts the realignment: read the handoff, then do Phase 1 as usual.
