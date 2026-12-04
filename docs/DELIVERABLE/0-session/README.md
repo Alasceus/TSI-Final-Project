@@ -1,9 +1,11 @@
 # Session reports
 
-One report per work session: what was done, by whom, and what comes next. Reports are written at the end of a
-session, when the team agrees (agents use the skill `session-report`).
+One report per **group work session** — a work period that can span several days and include several members.
+Each report says what was done, by whom, what was decided, and what comes next. Reports are drafted at the end of a
+session when the team agrees (agents use the skill `session-report`) and edited by a member before they're committed.
 
-File name: `YYYY-MM-DD_<initials>_<topic>.md`
+File name: `session-<n>_<YYYY-MM-DD>_<Title-With-Capitals>.md` — e.g. `session-1_2026-12-04_Repository-Initialization.md`.
+Contributors are listed inside the report, not in the file name.
 
-| Date | Topic | Contributors | Report |
-|---|---|---|---|
+| Session | Date | Title | Contributors | Report |
+|---|---|---|---|---|

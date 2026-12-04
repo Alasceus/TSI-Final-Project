@@ -1,64 +1,68 @@
 ---
 name: session-report
-description: Write the session report in docs/DELIVERABLE/0-session at the Ending of a work session, only after the user says yes. Use when the work looks finished and the session may close, or when the user asks for a session report, summary, or log.
+description: Draft or update the session report in docs/DELIVERABLE/0-session at the Ending, only after the user says yes. Use when the work looks finished and the session may close, or when the user asks for a session report, summary, or log.
 ---
 
 # Session report
 
 Used at the **Ending** (after Phase 3): the work looks finished and the session might close.
 
+**A session is a group work period** — it can span several days and several chats, and include several members.
+It is not one chat. The report summarizes the whole session.
+
 ## 1. Ask first
 
-Ask the user something like: "Looks like we're done for this session. Should I write the session report and close
-the session?" Continue only if they say yes. If not, stop here.
+Ask the user whether to write the session report. Also ask: **new session, or update the current session's report?**
+Continue only if they say yes.
 
 ## 2. Gather the facts (don't guess)
 
-- **Date** (today, `YYYY-MM-DD`) and **who worked** (names/initials from `docs/MEMBERS.md`; ask if unsure).
-- **Agent used** (e.g. Claude Code, OpenCode + model).
-- **Goal** of the session, and **what was actually done**.
-- **Commits** from this session: check `git log --oneline`. Use real hashes only.
-- **Decisions** added to `docs/DECISIONS.md` and **items** added to `docs/BACKLOG.md` (by ID).
-- **Open items** and **next steps**.
+- **Dates** of the session, and **contributors** (name and GitHub handle — ask if unsure; `docs/MEMBERS.md` may help).
+- **Tools used** (e.g. Claude Code, OpenCode + model).
+- **Goal**, and **what was actually done**. Check `git log --oneline`; use real commit hashes only.
+- **Decisions** recorded in `docs/DECISIONS.md`, plus who decided or contributed what and what was discussed.
+- **External sources** used (research, documents, standards, templates).
+- **Open items** (including backlog questions) and **next steps**.
 
-## 3. Write the report
+## 3. File name
 
-File: `docs/DELIVERABLE/0-session/YYYY-MM-DD_<initials>_<topic>.md`
-- `<topic>` = 2–4 words, lowercase-with-dashes (e.g. `test-levels-analysis`).
-- Several contributors → join initials with `-` (e.g. `jc-ab`).
+`docs/DELIVERABLE/0-session/session-<n>_<YYYY-MM-DD>_<Title-With-Capitals>.md`
+- `<n>` = next session number (look at the existing reports).
+- `<YYYY-MM-DD>` = first day of the session.
+- `<Title-With-Capitals>` = short title, words joined by `-`, capitals kept (e.g. `Repository-Initialization`).
+- **No names in the file name** — contributors go in the header.
 
-Keep it short. Skip any section that would be empty.
+## 4. Structure
+
+Keep it short and plain. Explain every code or ID in plain words.
 
 ```markdown
-# Session — <topic in plain words>
+# Session <n> — <Title in plain words>
 
-**Date:** YYYY-MM-DD · **Contributors:** <names> · **Agent:** <tool + model>
+- **Date:** YYYY-MM-DD (or YYYY-MM-DD to YYYY-MM-DD)
+- **Contributors:** <Full Name / @github-handle>, …
+- **Tools used:** <tool + model>
+- **Session summary:** <one sentence>
 
-## Goal
-<one or two sentences>
-
-## What was done
-- <change> (commit `abc1234`)
-
-## Decisions and backlog
-- <D-00X / B-00X: one line each>
-
-## Open items / next steps
-- <item>
-
-**AI tools used:** <optional, one line>
+## 1. Goal
+## 2. What was done
+## 3. Decisions made
+<!-- Decision-log entries, plus who decided or contributed what and what was discussed.
+     Leave out unimportant or private details. -->
+## 4. External sources used
+## 5. Open items
+## 6. Next steps
+## 7. AI tools used
+<!-- One paragraph on the AI agent's role; one paragraph on each member's role. -->
 ```
 
-## 4. Update the index
+## 5. Hand it to the user
 
-Add one row to the table in `docs/DELIVERABLE/0-session/README.md`:
-`| YYYY-MM-DD | <topic> | <contributors> | [report](<file name>) |`
-
-## 5. Commit
-
-`docs: add session report <topic>`. No AI trailers. Do not push unless the user asks.
+The agent **drafts**; the member edits before anything is committed. Leave the file uncommitted unless the user says
+otherwise. When it's final, add a row to the table in `docs/DELIVERABLE/0-session/README.md`, then commit with
+`docs: add session <n> report`. No AI trailers. Do not push unless the user asks.
 
 ## Never
 
 - Never touch `docs/DELIVERABLE/DECLARATION.md`.
-- Never invent work, commits, or results that didn't happen in this session.
+- Never invent work, commits, or results that didn't happen.
