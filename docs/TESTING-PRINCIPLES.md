@@ -69,7 +69,7 @@ For **each level**, state: Objectives - Test Basis -  Test Object - Typical Defe
 → SOAL requires unit, integration, and system testing for a **frontend, backend, and API**. The rubric says "every test
 level", so include at least example **acceptance** scenarios too. A typical mapping (the team's final choice goes in
 `docs/DECISIONS.md`): backend → unit + integration (API with database); API → integration + system (end-to-end API
-flows); frontend → unit (components) + system (end-to-end UI flows). Each member writes at least 5 test cases per test
+flows); frontend → unit (components) + system (end-to-end UI flows). Each member writes at least 5 test cases/scenarios per test
 object (exact reading: `docs/BACKLOG.md`).
 
 ## 5. Test types (S5)
