@@ -219,7 +219,7 @@ rollout approach.
 | Jenkins / CircleCI only | GitHub Actions | Default for GitHub repos |
 | Expert vs metrics estimation only | Add three-point, Wideband Delphi | v4.0 |
 | No test pyramid | Test pyramid + testing quadrants | v4.0 |
-| 1× → 16× defect-cost chart | Illustrative only; don't cite the numbers as fact | Weak evidence |
+| 1× → 16× defect-cost chart | true, but Illustrative only; don't cite the numbers as fact | Weak evidence |
 
 ## 14. Sources
 
