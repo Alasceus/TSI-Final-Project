@@ -14,3 +14,5 @@ Rule: every file in this folder must be indexed in this table below:
 ## INDEX table
 | Session | Date | Title | Contributors | Report File Name  |
 |---|---|---|---|---|
+| 1 | 2026-12-04 | Repository Initialization | Jason Cornelio Effendi / @Alasceus | [`session-1_2026-12-04_Repository-Initialization.md`](session-1_2026-12-04_Repository-Initialization.md) |
+| 2 | 2026-12-04 | SUT Compatibility Review and Smoke Test | Jason Cornelio Effendi / @Alasceus | [`session-2_2026-12-04_SUT-Compatibility-Review-and-Smoke-Test.md`](session-2_2026-12-04_SUT-Compatibility-Review-and-Smoke-Test.md) |
