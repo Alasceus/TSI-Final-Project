@@ -195,10 +195,16 @@ You need Git (see `docs/guide/GUIDE.md` §2) and Python 3 (any recent version, f
 git clone https://github.com/Alasceus/TSI-Final-Project.git
 cd TSI-Final-Project
 git clone --depth 1 --branch v3.32.0 https://github.com/mealie-recipes/mealie.git sut/mealie
+git -C sut/mealie sparse-checkout set --no-cone '*' '!AGENTS.md' '!CLAUDE.md' '!.claude/**' '!.mcp.json'
 ```
 
+- **Why the last line:** Mealie ships instructions for *its own* developers' AI agents (`AGENTS.md`, `CLAUDE.md`,
+  a skill, an MCP config). AI agents like Claude Code load such files as soon as they read Mealie's code, so they
+  would mix Mealie's rules into ours. This line tells git to leave those 4 files out of your copy; Mealie's app and
+  tests don't use them. Check: `sut/mealie` has no `AGENTS.md` or `CLAUDE.md`.
 - `sut/mealie/` is gitignored: it stays on your computer and is never committed.
 - Opening the repo folder in VS Code shows Mealie's code under `sut/mealie/` (greyed out because it's ignored).
+- VS Code's Source Control may list `sut/mealie` as a second repository. It's Mealie's own: never commit there.
 
 ### 6.4 Start Mealie and load the sample data
 
