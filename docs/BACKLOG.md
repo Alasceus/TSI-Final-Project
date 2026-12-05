@@ -25,9 +25,9 @@ D-005, SUT choice"). When you mention an item elsewhere, say what it is next to 
 
 | ID | Item | Status |
 |---|---|---|
-| B-009 | Test case and test scenario templates — when Deliverable 1 work starts. | Open |
+| B-009 | Test case and test scenario templates: when Deliverable 1 work starts. | Open |
 | B-010 | `src/` folder layout, after the SUT and tools are chosen. Revisit CODEOWNERS then (decision D-002). | Open |
-| B-011 | Root `README.md` — after the SUT is chosen. | Open |
+| B-011 | Root `README.md`: after the SUT is chosen. | Open |
 | B-012 | Fill in `docs/MEMBERS.md`. | Done (2026-12-05) |
 | B-013 | Refine the bug lifecycle for our context (SUT bugs vs test bugs) during bug management work. | Open |
 | B-014 | Add tool folders (`node_modules/`, `.venv/`, test reports) to `.gitignore` when the tools are set up. | Open |

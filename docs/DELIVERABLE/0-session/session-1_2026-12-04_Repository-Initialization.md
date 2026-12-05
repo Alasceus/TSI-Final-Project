@@ -1,4 +1,4 @@
-# Session 1 — Repository Initialization
+# Session 1: Repository Initialization
 
 - **Date:** 2026-12-04
 - **Contributors:** Jason Cornelio Effendi / @Alasceus

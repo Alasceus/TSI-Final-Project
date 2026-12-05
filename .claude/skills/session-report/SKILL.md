@@ -7,7 +7,7 @@ description: Draft or update the session report in docs/DELIVERABLE/0-session at
 
 Used at the **Ending** (after Phase 3): the work looks finished and the session might close.
 
-**A session is a group work period** — it can span several days and several chats, and include several members.
+**A session is a group work period**: it can span several days and several chats, and include several members.
 It is not one chat. The report summarizes the whole session.
 
 ## 1. Ask first
@@ -17,7 +17,7 @@ Continue only if they say yes.
 
 ## 2. Gather the facts (don't guess)
 
-- **Dates** of the session, and **contributors** (name and GitHub handle — ask if unsure; `docs/MEMBERS.md` may help).
+- **Dates** of the session, and **contributors** (name and GitHub handle, ask if unsure; `docs/MEMBERS.md` may help).
 - **Tools used** (e.g. Claude Code, OpenCode + model).
 - **Goal**, and **what was actually done**. Check `git log --oneline`; use real commit hashes only.
 - **Decisions** recorded in `docs/DECISIONS.md`, plus who decided or contributed what and what was discussed.
@@ -30,14 +30,14 @@ Continue only if they say yes.
 - `<n>` = next session number (look at the existing reports).
 - `<YYYY-MM-DD>` = first day of the session.
 - `<Title-With-Capitals>` = short title, words joined by `-`, capitals kept (e.g. `Repository-Initialization`).
-- **No names in the file name** — contributors go in the header.
+- **No names in the file name**: contributors go in the header.
 
 ## 4. Structure
 
 Keep it short and plain. Explain every code or ID in plain words.
 
 ```markdown
-# Session <n> — <Title in plain words>
+# Session <n>: <Title in plain words>
 
 - **Date:** YYYY-MM-DD (or YYYY-MM-DD to YYYY-MM-DD)
 - **Contributors:** <Full Name / @github-handle>, …

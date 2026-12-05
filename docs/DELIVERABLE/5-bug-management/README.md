@@ -1,6 +1,6 @@
 # 5. Bug Management Analysis
 
-**Due:** Session 11 · **Graded under:** Criterion 4 (20%) · **Status:** Not started
+**Due:** Session 11, **Graded under:** Criterion 4 (20%), **Status:** Not started
 
 ## What this deliverable asks
 
@@ -49,5 +49,5 @@ category, upstream reference, conclusion. The RPN (severity x priority) goes in 
 
 ## Contents
 
-- [`bug-log.md`](bug-log.md) — all bug Issues in one table
+- [`bug-log.md`](bug-log.md): all bug Issues in one table
 - _Analysis: nothing yet._

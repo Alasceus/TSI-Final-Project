@@ -1,8 +1,8 @@
 # Decisions
 
-Significant, project-level decisions. **They bind everyone** — members and AI agents alike.
+Significant, project-level decisions. **Decisions bind everyone**, both members and AI Agents
 
-- **What goes here:** choices that change how the project is done or graded — the SUT, tools, test approach, bug
+- **What goes here:** choices that change how the project is done or graded: the SUT, tools, test approach, bug
   process, templates, collaboration. Small or setup-only choices don't.
 - **Changing a decision:**
   - **Adjusting it** (same topic, details change): edit the entry in place and add a `Revised:` line with the date,
@@ -24,7 +24,7 @@ Significant, project-level decisions. **They bind everyone** — members and AI 
 
 ---
 
-### D-001 — Bug tracking in our GitHub Issues + bug log
+### D-001: Bug tracking in our GitHub Issues + bug log
 
 - **Date:** 2026-12-04
 - **Status:** Accepted
@@ -32,8 +32,8 @@ Significant, project-level decisions. **They bind everyone** — members and AI 
 - **Decision:** Bugs are reported as Issues in **our team repository** (not in the SUT's repository), using the bug
   report form. `docs/DELIVERABLE/5-bug-management/bug-log.md` lists every bug Issue, so the deliverable folder shows
   them all.
-- **Why:** A real tracker records timestamps, assignees, comments, and state history — the "real cases" Criterion 4
-  asks for — and it matches how teams work.
+- **Why:** A real tracker records timestamps, assignees, comments, and state history, the "real cases" Criterion 4
+  asks for, and it matches how teams work.
 - **Alternatives considered:** Markdown files only, one per bug (history typed by hand, no assignment or
   notifications). Issues only (the deliverable folder wouldn't show the bugs).
 - **Scope:** Every bug we find: **SUT bugs** (in the system we test) and **test bugs** (in our own test scripts).
@@ -91,7 +91,7 @@ Significant, project-level decisions. **They bind everyone** — members and AI 
 - **Scope:** All bug reports. It can change again after the professor's feedback. Field-by-field guide:
   `docs/DELIVERABLE/5-bug-management/README.md`.
 
-### D-004 — Severity and priority scale (1–5 with names, RPN)
+### D-004: Severity and priority scale (1–5 with names, RPN)
 
 - **Date:** 2026-12-04
 - **Status:** Accepted
@@ -99,15 +99,15 @@ Significant, project-level decisions. **They bind everyone** — members and AI 
 - **Decision:** Severity and priority are each rated 1–5, with a name. **RPN = severity × priority**
   (1 = most dangerous, 25 = trivial).
 
-  | Level | Severity — impact on the system | Priority — importance to users and the business |
+  | Level | Severity: impact on the system | Priority: importance to users and the business |
   |---|---|---|
-  | 1 | **Critical** — loss of data, hardware damage, or a safety issue (we include security issues) | **Urgent** — complete loss of system value |
-  | 2 | **Major** — loss of functionality, no workaround | **High** — unacceptable loss of system value |
-  | 3 | **Moderate** — loss of functionality, with a workaround | **Medium** — possibly acceptable reduction in value |
-  | 4 | **Minor** — partial loss of functionality | **Low** — acceptable reduction in value |
-  | 5 | **Trivial** — cosmetic | **Very low** — negligible reduction in value |
+  | 1 | **Critical**: loss of data, hardware damage, or a safety issue (we include security issues) | **Urgent**: complete loss of system value |
+  | 2 | **Major**: loss of functionality, no workaround | **High**: unacceptable loss of system value |
+  | 3 | **Moderate**: loss of functionality, with a workaround | **Medium**: possibly acceptable reduction in value |
+  | 4 | **Minor**: partial loss of functionality | **Low**: acceptable reduction in value |
+  | 5 | **Trivial**: cosmetic | **Very low**: negligible reduction in value |
 
-  RPN bands (our convention): **1–4 High risk** · **5–12 Medium** · **13–25 Low**.
+  RPN bands (our convention): **1–4 High risk**, **5–12 Medium**, **13–25 Low**.
 - **Why:** The professor has used both numbered (RPN) and named (Critical, Major…) scales. This combines them and
   keeps the lecture's definitions (Session 11).
 - **Alternatives considered:** Names only (no RPN). Numbers only (harder to read at a glance).

@@ -1,6 +1,6 @@
 # 1. Test Levels and Types: Analysis and Scenarios
 
-**Due:** Session 5 · **Graded under:** Criterion 1 (20%) · **Status:** Not started
+**Due:** Session 5, **Graded under:** Criterion 1 (20%), **Status:** Not started
 
 ## What this deliverable asks
 

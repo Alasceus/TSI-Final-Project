@@ -14,7 +14,7 @@ The group's work for each graded deliverable of the ISYS6338 *Testing and System
 
 **Also here**
 
-- [0-session](0-session/) — session reports: progress and contributors for each work session (not graded).
-- `DECLARATION.md` — AI Use Declaration, prepared by the team.
+- [0-session](0-session/): session reports, with progress and contributors for each work session (not graded).
+- `DECLARATION.md`: AI Use Declaration, prepared by the team.
 
-**Status values:** Not started · In progress · Submitted · Revised after feedback.
+**Status values:** Not started, In progress, Submitted, Revised after feedback.

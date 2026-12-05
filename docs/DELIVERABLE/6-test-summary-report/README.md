@@ -1,6 +1,6 @@
 # 6. Pilot Rollout Case Study (scope to confirm)
 
-**Due:** Session 13 · **Graded under:** Criterion 5 (20%) · **Status:** Not started
+**Due:** Session 13, **Graded under:** Criterion 5 (20%), **Status:** Not started
 
 ## What this deliverable asks
 

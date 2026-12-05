@@ -24,14 +24,14 @@ Not decisions for this log: agent setup, tool settings, wording, small reversibl
 Append at the end of `docs/DECISIONS.md`, using the next free number.
 
 ```markdown
-### D-00X — <short title>
+### D-00X: <short title>
 
 - **Date:** YYYY-MM-DD
 - **Status:** Accepted
 - **Decided by:** <names or initials>
 - **Decision:** <one or two sentences>
 - **Why:** <main reasons>
-- **Alternatives considered:** <option — why not chosen>
+- **Alternatives considered:** <option: why not chosen>
 - **Scope:** <what it covers and doesn't cover; what it affects>
 ```
 

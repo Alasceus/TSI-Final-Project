@@ -1,4 +1,4 @@
-# Guide — how we work
+# Guide: how we work
 
 Plain guides for the team. (AI agents have their own rules in `AGENTS.md` and `CLAUDE.md`.)
 
@@ -20,7 +20,7 @@ Plain guides for the team. (AI agents have their own rules in `AGENTS.md` and `C
 | `docs/BACKLOG.md` | Open questions (some for the professor) and to-dos |
 | `docs/TESTING-PRINCIPLES.md` | Testing concepts from the lectures, in plain words |
 | `docs/MEMBERS.md` | Team members |
-| `docs/DELIVERABLE/` | One folder per deliverable — this is what the professor reviews |
+| `docs/DELIVERABLE/` | One folder per deliverable: this is what the professor reviews |
 | `src/` | Test code |
 | `.github/` | Bug report form and pull request template (used by the GitHub website) |
 | `AGENTS.md`, `CLAUDE.md` | Rules for AI agents (OpenCode reads `AGENTS.md`, Claude Code reads `CLAUDE.md`) |
@@ -43,7 +43,7 @@ Plain guides for the team. (AI agents have their own rules in `AGENTS.md` and `C
    ```
 
 4. Set up the SUT (Mealie) on your computer: follow [`SETUP-GUIDE.md`](SETUP-GUIDE.md) from the top.
-5. Using an AI agent? Nothing to configure — its settings are already in the repo.
+5. Using an AI agent? Nothing to configure: its settings are already in the repo.
 
 ## 3. Daily workflow: branch → pull request → review → merge
 
@@ -165,7 +165,7 @@ A **conflict** happens when two branches changed the same lines. Git asks you to
    >>>>>>> main
    ```
 
-3. Keep yours, theirs, or both — then delete the marker lines.
+3. Keep yours, theirs, or both, then delete the marker lines.
    For logs and tables (`DECISIONS.md`, `BACKLOG.md`, `bug-log.md`, session index) you usually **keep both**.
    If two entries got the same ID (say, two `D-005`), renumber the later one.
 4. Finish:
@@ -176,7 +176,7 @@ A **conflict** happens when two branches changed the same lines. Git asks you to
    git push
    ```
 
-Stuck? Ask your agent to help — it won't push without asking you.
+Stuck? Ask your agent to help: it won't push without asking you.
 
 ## 6. Reporting a bug
 
@@ -193,11 +193,11 @@ Your agent can help you draft it (skill `bug-report`), but you submit it.
 
 Claude Code reads `CLAUDE.md`; OpenCode reads `AGENTS.md`. Both follow the same workflow:
 
-1. **Initialization, Explore, Alignment** — the agent reads the project and restates what it knows. Correct anything
+1. **Initialization, Explore, Alignment**: the agent reads the project and restates what it knows. Correct anything
    that's wrong.
-2. **Discuss, Plan, Design** — it asks questions and shows options; you decide. Then it writes a plan.
-3. **Build, Verify, Commit** — after you approve, it makes the changes, commits in stages, and reports back.
-4. **Ending** — it asks whether to write the session report.
+2. **Discuss, Plan, Design**: it asks questions and shows options; you decide. Then it writes a plan.
+3. **Build, Verify, Commit**: after you approve, it makes the changes, commits in stages, and reports back.
+4. **Ending**: it asks whether to write the session report.
 
 Tips:
 
@@ -214,8 +214,8 @@ Tips:
 
 ## 8. Other docs
 
-- [`docs/SOAL.md`](../SOAL.md) — the brief
-- [`docs/DECISIONS.md`](../DECISIONS.md) — what we decided
-- [`docs/BACKLOG.md`](../BACKLOG.md) — open questions and to-dos
-- [`docs/TESTING-PRINCIPLES.md`](../TESTING-PRINCIPLES.md) — testing concepts
-- [`docs/DELIVERABLE/README.md`](../DELIVERABLE/README.md) — deliverables map
+- [`docs/SOAL.md`](../SOAL.md): the brief
+- [`docs/DECISIONS.md`](../DECISIONS.md): what we decided
+- [`docs/BACKLOG.md`](../BACKLOG.md): open questions and to-dos
+- [`docs/TESTING-PRINCIPLES.md`](../TESTING-PRINCIPLES.md): testing concepts
+- [`docs/DELIVERABLE/README.md`](../DELIVERABLE/README.md): deliverables map

@@ -1,6 +1,6 @@
 # 2. Test Techniques: Analysis and Justification
 
-**Due:** Session 7 · **Graded under:** Criterion 2 (20%) · **Status:** Not started
+**Due:** Session 7, **Graded under:** Criterion 2 (20%), **Status:** Not started
 
 ## What this deliverable asks
 
