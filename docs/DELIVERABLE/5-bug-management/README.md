@@ -20,44 +20,32 @@ Which four issues is still to be confirmed with the professor (backlog item B-00
 
 ## Bug report form: Field Guide
 
-GitHub fills in the **bug ID** (Issue number), **tester** (author), **date**, **assignee**, and **history**
-(timeline) automatically. Fields marked * are required.
+Version 1 of the form (decision D-003, bug report form). GitHub fills in the **bug ID** (Issue number), **tester**
+(author), **date**, **assignee**, and **history** (timeline) by itself. Fields marked * are required.
 
-**Title**: `AREA – what goes wrong`, e.g. `RECIPE EDIT: Saving with 2+ tags shows "Recipe already exists"`.
-The summary is often the only part people read, so make it specific (Session 11).
+**Title:** `AREA: what goes wrong`, e.g. `RECIPE EDIT: Saving with 2+ tags shows "Recipe already exists"`.
+The title is often the only part people read, so make it specific (Session 11).
 
 | Field | What to write | Why it's there |
 |---|---|---|
-| **Classification** | | |
 | Bug type * | SUT bug, test bug, or not sure | A failure can come from the system *or* from our test (Session 11) |
 | Test object * | Frontend, Backend, or API | Our three test objects (SOAL Section 7) |
 | Test level * | Unit, Integration, System, or Acceptance | Where in the process it was found (Session 9) |
-| Feature / area * | e.g. Recipes › Edit | Groups bugs by area; defects cluster (Session 1) |
 | Found by | Test case ID or exploratory charter | Traceability back to the test (Session 9) |
-| **Bug description** | | |
 | Summary * | One or two sentences: what goes wrong, impact on the user | Tells readers why they should care (Usersnap, Session 11) |
-| URL / endpoint | Page URL or API endpoint | Where it happens (Usersnap) |
-| SUT version * | Exact version or commit, and how it was run | Bugs must be tied to a version (Sessions 3, 9) |
-| Environment * | OS, browser + version, tool + version, database | Rules out "works on my machine" (Usersnap, Session 11) |
-| Preconditions / test data | Account and role, existing data, settings | Lets others start from the same state (IEEE 829) |
-| **Additional notes** | | |
-| Steps to reproduce * | Numbered, precise, only what matters | So anyone can repeat it (Usersnap, Session 11) |
+| Steps to reproduce * | Step 0 = preconditions, then numbered steps. UI: page URL and clicks. API: method, endpoint, body. Unit: test file and name, or the command | So anyone can repeat it (Usersnap, Session 11; IEEE 829) |
+| Expected result * | What should happen, and where that comes from (docs, API docs, UI text, test case) | Settles "bug or feature?" (Sessions 9, 11) |
+| Actual result * | What happens; copy error messages and status codes exactly | The observed failure (Session 9) |
 | Reproducibility * | 3/3, 2/3, 1/3, or once | Report the rate for intermittent bugs (Session 11) |
-| Result – Should * | Expected result + where that expectation comes from | Settles "bug or feature?" (Usersnap, Sessions 9, 11) |
-| Result – Is * | Actual result; copy error messages exactly | The observed failure (Usersnap, Session 9) |
-| Isolation | What you varied and what changed | Shows the bug is real and what affects it (Session 11) |
-| Regression? | Worked in an earlier version? | Narrows down when it broke (Bugzilla, Session 11) |
-| Workaround | Another way to get the same result | Decides severity 2 vs 3 (Session 11) |
-| Other areas possibly affected | Other places the problem might appear | "Generalize" step (Sessions 9, 11) |
-| Evidence * | Screenshots, video, logs, report links — from a real run | Proof (Usersnap, SOAL) |
-| **Administrative** | | |
-| Severity * | S1 Critical … S5 Trivial | Impact on the system (Session 11; scale decision D-004) |
-| Priority * | P1 Urgent … P5 Very low | Importance to users and the business (Session 11; scale decision D-004) |
-| RPN | Severity × Priority, e.g. 2 × 2 = 4 | One number to sort by risk (Session 11) |
-| Before submitting * | Duplicates searched · reproduced · neutral wording · teammate read it | Quality reports build trust (Session 11) |
+| Evidence * | From a real run. UI: screenshot or video. API: request and response. Unit: failing test output | Proof (Usersnap, SOAL) |
+| Environment * | Pre-filled with Mealie `v3.32.0`; add your OS and browser or tool with version | Ties the bug to a version; rules out "works on my machine" (Sessions 3, 9, 11) |
+| Isolation and workaround | What you varied and what changed; another way to get the same result | Shows what affects the bug; the workaround decides severity 2 vs 3 (Session 11) |
+| Severity * | S1 Critical to S5 Trivial | Impact on the system (Session 11; scale decision D-004) |
+| Priority | P1 Urgent to P5 Very low; may be left for triage | Importance to users and the business (Session 11; scale decision D-004) |
+| Before submitting * | One box: duplicates searched, 3 tries, neutral wording | Quality reports build trust (Session 11) |
 
-**After triage** (Issue labels and comments, not the form): state, root-cause category, upstream reference,
-conclusion.
+**After triage** (Issue labels and comments, not the form): priority if it was left empty, state, root-cause
+category, upstream reference, conclusion. The RPN (severity x priority) goes in [`bug-log.md`](bug-log.md).
 
 ## Contents
 

@@ -17,7 +17,7 @@ Significant, project-level decisions. **They bind everyone** — members and AI 
 |---|---|---|
 | D-001 | Bug tracking in our GitHub Issues + bug log | Accepted |
 | D-002 | Collaboration: branch, pull request, enforced review | Accepted (revised 2026-12-05) |
-| D-003 | Bug report template v0 | Accepted |
+| D-003 | Bug report form v1 | Accepted (revised 2026-12-05) |
 | D-004 | Severity and priority scale (1–5 with names, RPN) | Accepted |
 | D-005 | SUT is Mealie v3.32.0 | Accepted |
 | D-006 | Full setup for all | Accepted |
@@ -62,20 +62,34 @@ Significant, project-level decisions. **They bind everyone** — members and AI 
 - **Scope:** All changes to `main`. Steps, branch names, the ruleset settings, and how to review:
   `docs/guide/GUIDE.md` sections 3 and 4.
 
-### D-003 — Bug report template v0
+### D-003: Bug report form v1
 
 - **Date:** 2026-12-04
 - **Status:** Accepted
 - **Decided by:** Alasceus
-- **Decision:** Bug reports use the GitHub form `.github/ISSUE_TEMPLATE/bug_report.yml`. It combines the Usersnap
-  template discussed in class with the lecture's bug report (summary, steps, isolation — Session 11; ISTQB report
-  fields — Session 9), IEEE 829 / ISO/IEC/IEEE 29119-3 incident reports, and common industry fields (Jira, Bugzilla).
-  Version 0: it can change after the professor's feedback.
-- **Why:** The professor gave no template. This keeps the familiar Usersnap layout and adds the fields the lectures
-  and Criterion 4 rely on: isolation, SUT version, test-case link, reproducibility, severity / priority / RPN.
-- **Alternatives considered:** Usersnap as-is (no isolation, RPN, test-case link, version, or state). Strict
-  ISO/IEC/IEEE 29119-3 (too heavy for a student team).
-- **Scope:** All bug reports. Field-by-field guide: `docs/DELIVERABLE/5-bug-management/README.md`.
+- **Revised:** 2026-12-05 by Jason Cornelio Effendi / @Alasceus. Was: version 0, with 24 fields (13 required), which
+  was long and didn't fit every kind of bug. Now: version 1, with 14 fields (11 required).
+- **Decision:** Bug reports use the GitHub form `.github/ISSUE_TEMPLATE/bug_report.yml`, version 1:
+  - **Required:** bug type, test object, test level, summary, steps to reproduce (step 0 = preconditions), expected
+    result (with its source), actual result, reproducibility, evidence, environment (pre-filled with the pinned
+    Mealie version), severity.
+  - **Optional:** found by (test case ID or charter), isolation and workaround, priority.
+  - **Hints** in the steps and evidence fields say what to paste for UI, API, and unit-test bugs, so one form fits
+    every kind.
+  - **Priority** can be left empty when filing and is set at triage at the latest. **RPN** is calculated in the bug
+    log, not typed in the form.
+  - The title format is `AREA: what goes wrong`.
+- **Why:** The professor gave no template. Version 0 combined the Usersnap template from class, the lecture's bug
+  report (summary, steps, isolation from Session 11; ISTQB report fields from Session 9), IEEE 829 / ISO/IEC/IEEE
+  29119-3 incident reports, and common industry fields (Jira, Bugzilla). Version 1 keeps that core and drops what was
+  always the same for us (the SUT version, pinned by D-005), rarely known (regression), repeated elsewhere (feature
+  area, URL, preconditions), or derived (RPN). Priority moves to triage because deciding how soon a bug is fixed isn't
+  only the tester's call ("don't be a backseat driver", `docs/TESTING-PRINCIPLES.md` §11).
+- **Alternatives considered:** Version 0 with fewer required fields (still long to read). Two forms, one for SUT bugs
+  and one for test bugs (fits each better, but two files and two guides). Usersnap as-is (no isolation, test-case
+  link, version, or state). Strict ISO/IEC/IEEE 29119-3 (too heavy for a student team).
+- **Scope:** All bug reports. It can change again after the professor's feedback. Field-by-field guide:
+  `docs/DELIVERABLE/5-bug-management/README.md`.
 
 ### D-004 — Severity and priority scale (1–5 with names, RPN)
 

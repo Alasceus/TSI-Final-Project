@@ -35,8 +35,9 @@ description: Help a member write, review, or triage a bug report for our GitHub 
 
 - Fill in every field from the YAML, in the same order, using the **member's** facts. Never invent steps, versions,
   results, or evidence — ask, or write "unknown".
-- Title: `AREA – what goes wrong`.
-- Severity, priority, and RPN from decision D-004 (severity and priority scale). Be conservative (it builds trust).
+- Title: `AREA: what goes wrong`.
+- Severity from decision D-004 (severity and priority scale). Be conservative (it builds trust). Priority is optional
+  in the form and set at triage at the latest. The RPN goes in `bug-log.md`, not in the form.
 - Give the draft as `Field: value` pairs so the member can paste them into the form. **The member submits the Issue.**
   Don't create Issues yourself unless the member explicitly asks and your tools allow it.
 
