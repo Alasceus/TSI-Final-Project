@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mealie map: what our SUT is made of</title>
+<style>
+:root{--bg:#fbfaf7;--panel:#ffffff;--text:#23221f;--muted:#6b6963;--line:#e3e0d8;--accent:#534ab7;--accent-bg:#eeedfe;--teal:#0f6e56;--teal-bg:#e1f5ee;--amber:#854f0b;--amber-bg:#faeeda;--red:#a32d2d;--red-bg:#fcebeb;--green:#3b6d11;--green-bg:#eaf3de;--code:#f1efe8}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1a18;--panel:#24231f;--text:#ecebe6;--muted:#a9a69d;--line:#3a3833;--accent:#afa9ec;--accent-bg:#2e2a5c;--teal:#5dcaa5;--teal-bg:#0b3a2e;--amber:#fac775;--amber-bg:#4a2f08;--red:#f09595;--red-bg:#4a1a1a;--green:#97c459;--green-bg:#22380d;--code:#2f2d29}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;overflow-y:auto;padding:20px 16px;border-right:1px solid var(--line);background:var(--panel)}
+nav h1{font-size:16px;margin:0 0 4px}
+nav p{font-size:12px;color:var(--muted);margin:0 0 16px}
+nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--text);text-decoration:none;font-size:14px}
+nav a:hover{background:var(--code)}
+nav a.on{background:var(--accent-bg);color:var(--accent);font-weight:600}
+main{margin-left:250px;padding:28px 40px 80px;max-width:1100px}
+section{padding-top:8px;margin-bottom:48px}
+h2{font-size:22px;border-bottom:1px solid var(--line);padding-bottom:6px}
+h3{font-size:17px;margin-top:28px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:13px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:600}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:10px;margin-right:4px;white-space:nowrap}
+.measured{background:var(--green-bg);color:var(--green)}
+.source{background:var(--accent-bg);color:var(--accent)}
+.untested{background:var(--amber-bg);color:var(--amber)}
+.out{background:var(--red-bg);color:var(--red)}
+.in{background:var(--teal-bg);color:var(--teal)}
+.note{border-left:4px solid var(--accent);background:var(--accent-bg);padding:10px 14px;border-radius:0;margin:14px 0}
+.warn{border-left:4px solid var(--amber);background:var(--amber-bg);padding:10px 14px;border-radius:0;margin:14px 0}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.step{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;font-size:14px}
+.step.ai{border-color:var(--amber);background:var(--amber-bg)}
+.arrow{color:var(--muted)}
+input[type=search]{width:100%;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-size:14px}
+svg text{font-family:system-ui,sans-serif}
+.svg-box{fill:var(--panel);stroke:var(--line)}
+.svg-fe{fill:var(--accent-bg);stroke:var(--accent)}
+.svg-be{fill:var(--teal-bg);stroke:var(--teal)}
+.svg-t{fill:var(--text);font-size:14px}
+.svg-s{fill:var(--muted);font-size:12px}
+.svg-fe-t{fill:var(--accent);font-size:14px;font-weight:600}
+.svg-be-t{fill:var(--teal);font-size:14px;font-weight:600}
+.svg-line{stroke:var(--muted);stroke-width:1.2;fill:none}
+@media (max-width:800px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}main{margin-left:0;padding:20px}}
+</style>
+</head>
+<body>
+<nav>
+  <h1>Mealie map</h1>
+  <p>Our SUT, Mealie <code>v3.32.0</code>. Draft, 2026-12-06.</p>
+  <a href="#big-picture">1. Big picture</a>
+  <a href="#features">2. Feature map</a>
+  <a href="#layers">3. Backend and frontend layers</a>
+  <a href="#data">4. Data model</a>
+  <a href="#pipelines">5. Pipelines</a>
+  <a href="#deps">6. Dependencies and outside services</a>
+  <a href="#testing">7. Testing map</a>
+  <a href="#glossary">8. Glossary</a>
+</nav>
+<main>
+
+<div class="note">
+  <strong>How to read this page.</strong> It describes how Mealie is built, so the group can plan tests with the same picture in mind.
+  Every fact carries a label: <span class="tag measured">measured</span> we ran it on JCE's laptop,
+  <span class="tag source">read from source</span> read from <code>sut/mealie</code> (path given),
+  <span class="tag untested">not tested</span> expected but not tried. No Mealie code is copied here.
+  The scope boundary in section 7 is a <strong>draft for the group</strong>, not a decision.
+</div>
+
+<section id="big-picture">
+<h2>1. Big picture</h2>
+<p>Mealie is a self-hosted recipe manager. It runs as <strong>one Docker container behind one port</strong>
+(<code>9925</code> on our laptops, <code>9000</code> inside the container). Inside it there are two halves that talk over HTTP,
+plus one database file.</p>
+
+<svg viewBox="0 0 680 520" width="100%" role="img" aria-label="Mealie architecture: browser and test tools call one container; the frontend layers call the backend layers over HTTP; the backend stores data in SQLite.">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
+  <g style="color:var(--muted)">
+  <rect class="svg-box" x="220" y="16" width="240" height="56" rx="8"/>
+  <text class="svg-t" x="340" y="40" text-anchor="middle" font-weight="600">Browser and test tools</text>
+  <text class="svg-s" x="340" y="58" text-anchor="middle">You, Playwright, Postman</text>
+  <rect x="40" y="110" width="600" height="320" rx="14" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
+  <text class="svg-s" x="340" y="410" text-anchor="middle">One Docker container (port 9925 outside, 9000 inside)</text>
+  <path class="svg-line" d="M300 72 L300 90 L190 90 L190 146" marker-end="url(#ar)"/>
+  <path class="svg-line" d="M380 72 L380 90 L490 90 L490 146" marker-end="url(#ar)"/>
+  <text class="svg-fe-t" x="190" y="134" text-anchor="middle">Frontend (Vue, Nuxt)</text>
+  <text class="svg-be-t" x="490" y="134" text-anchor="middle">Backend (Python, FastAPI)</text>
+  <rect class="svg-fe" x="70" y="150" width="240" height="44" rx="8"/><text class="svg-t" x="190" y="177" text-anchor="middle">Pages</text>
+  <rect class="svg-fe" x="70" y="206" width="240" height="44" rx="8"/><text class="svg-t" x="190" y="233" text-anchor="middle">Components</text>
+  <rect class="svg-fe" x="70" y="262" width="240" height="44" rx="8"/><text class="svg-t" x="190" y="289" text-anchor="middle">Composables (logic)</text>
+  <rect class="svg-fe" x="70" y="318" width="240" height="44" rx="8"/><text class="svg-t" x="190" y="345" text-anchor="middle">API client</text>
+  <rect class="svg-be" x="370" y="150" width="240" height="44" rx="8"/><text class="svg-t" x="490" y="177" text-anchor="middle">Routes</text>
+  <rect class="svg-be" x="370" y="206" width="240" height="44" rx="8"/><text class="svg-t" x="490" y="233" text-anchor="middle">Services</text>
+  <rect class="svg-be" x="370" y="262" width="240" height="44" rx="8"/><text class="svg-t" x="490" y="289" text-anchor="middle">Repositories</text>
+  <rect class="svg-be" x="370" y="318" width="240" height="44" rx="8"/><text class="svg-t" x="490" y="345" text-anchor="middle">Models (SQLAlchemy)</text>
+  <path class="svg-line" d="M310 340 L340 340 L340 172 L368 172" marker-end="url(#ar)"/>
+  <path class="svg-line" d="M490 362 L490 456" marker-end="url(#ar)"/>
+  <rect class="svg-box" x="370" y="458" width="240" height="44" rx="8"/><text class="svg-t" x="490" y="485" text-anchor="middle">SQLite file (data volume)</text>
+  </g>
+</svg>
+
+<ul>
+  <li><strong>Frontend (purple):</strong> the pages you click. Built with Vue and Nuxt, then compiled ahead of time into plain HTML, JavaScript and CSS files.
+    No Node server runs in production; the backend hands those files to your browser. <span class="tag source">frontend/nuxt.config.ts (ssr: false), docker/Dockerfile</span></li>
+  <li><strong>Backend (teal):</strong> the Python program behind every <code>/api/...</code> address. It checks requests, applies the rules, and reads and writes the database.</li>
+  <li><strong>Database:</strong> one SQLite file inside the container's data volume. Mealie can also use PostgreSQL; our setup doesn't. <span class="tag source">mealie/core/settings/settings.py (DB_ENGINE)</span></li>
+  <li><strong>Example, opening a recipe:</strong> the browser loads the page files, the page's API client calls <code>GET /api/recipes/{slug}</code>,
+    the backend route asks a service, the service asks a repository, the repository reads the tables, and the answer travels back as JSON.</li>
+</ul>
+</section>
+
+<section id="features">
+<h2>2. Feature map</h2>
+<p>Each user-facing feature, where it lives in the frontend, its API group and number of operations, and what holds its data.
+An <strong>operation</strong> is one action on one address, for example <code>GET /api/recipes</code> (list) or <code>POST /api/recipes</code> (create).
+Mealie has <strong>288 operations on 200 addresses</strong>: 128 GET, 85 POST, 39 PUT, 33 DELETE, 3 PATCH.
+<span class="tag measured">counted from Mealie's OpenAPI description</span> Browse them all at <code>http://localhost:9925/docs</code> while Mealie runs.</p>
+<input type="search" id="feat-filter" placeholder="Filter features, e.g. shopping, AI, admin">
+<table id="feat-table">
+<thead><tr><th>Feature</th><th>What users do</th><th>Frontend pages</th><th>API groups (operations)</th><th>Data and backend</th></tr></thead>
+<tbody>
+<tr><td><strong>Recipes</strong></td><td>Create, edit, view, search, rate, comment, export, add images; recipe timeline</td><td><code>g/[group]/r/[slug]</code>, <code>recipes/finder</code>, <code>recipes/timeline</code></td><td>Recipe: CRUD 25, Bulk Actions 8, Comments 6, Timeline 6, Images and Assets 5, Exports 3, Shared 2, Ingredient Parser 2 (<strong>57</strong>)</td><td>Recipe tables (ingredients, steps, notes, nutrition, assets, comments, timeline). Owned by a group, created by a user</td></tr>
+<tr><td><strong>Recipe import</strong></td><td>Import from a URL, pasted HTML/JSON, a photo, a list of URLs, or a zip</td><td><code>r/create/url</code>, <code>html</code>, <code>image</code>, <code>bulk</code>, <code>zip</code>, <code>ai</code>, <code>debug</code></td><td>Part of Recipe: CRUD</td><td><code>mealie/services/scraper</code>; see the import pipeline in section 5</td></tr>
+<tr><td><strong>Organizers</strong></td><td>Categories, tags and tools to sort recipes</td><td><code>group/data/categories</code>, <code>tags</code>, <code>tools</code></td><td>Organizer: Categories 8, Tags 8, Tools 8 (<strong>24</strong>)</td><td>Per group</td></tr>
+<tr><td><strong>Foods, units, labels</strong></td><td>The ingredient database: foods ("flour"), units ("cup"), shopping labels ("Bakery"), starter data</td><td><code>group/data/foods</code>, <code>units</code>, <code>labels</code></td><td>Recipes: Foods 7, Units 6; Groups: Multi Purpose Labels 7, Seeders 2 (<strong>22</strong>)</td><td>Per group; starter data from <code>mealie/repos/seed/resources</code></td></tr>
+<tr><td><strong>Meal planner</strong></td><td>Plan meals by day, with rules that pick recipes automatically</td><td><code>household/mealplan/planner</code>, <code>settings</code></td><td>Households: Meal Plans 12, Meal Plan Rules 5 (<strong>17</strong>)</td><td>Per household</td></tr>
+<tr><td><strong>Shopping lists</strong></td><td>Lists with items; add a recipe's ingredients in one go; check items off</td><td><code>shopping-lists</code>, <code>shopping-lists/[id]</code></td><td>Households: Shopping Lists 9, Shopping List Items 8 (<strong>17</strong>)</td><td>Stored with group and creating user; a scheduled task deletes old checked items</td></tr>
+<tr><td><strong>Cookbooks</strong></td><td>Saved recipe collections based on filters</td><td><code>g/[group]/cookbooks</code></td><td>Households: Cookbooks 7</td><td>Per household</td></tr>
+<tr><td><strong>Households and members</strong></td><td>Manage your household, invite members, household settings</td><td><code>household</code>, <code>household/members</code>, <code>group</code></td><td>Households: Self Service 7, Invitations 3; Groups: Self Service 6, Households 2 (<strong>18</strong>)</td><td>Group, household and user tables</td></tr>
+<tr><td><strong>Users and login</strong></td><td>Log in, register, reset password, profile, API tokens, favorites, ratings</td><td><code>login</code>, <code>register</code>, <code>forgot-password</code>, <code>user/profile</code></td><td>Users: Authentication 8, CRUD 6, Ratings 5, Passwords 2, Tokens 2, Images 1, Registration 1 (<strong>25</strong>)</td><td><code>mealie/core/security</code>: password, LDAP or OIDC login (section 5)</td></tr>
+<tr><td><strong>Notifications, webhooks, recipe actions</strong></td><td>Send events to chat apps or other systems; custom recipe buttons</td><td><code>household/notifiers</code>, <code>webhooks</code>, <code>group/data/recipe-actions</code></td><td>Households: Webhooks 7, Event Notifications 6, Recipe Actions 6 (<strong>19</strong>)</td><td>Event bus (<code>mealie/services/event_bus_service</code>), Apprise, a scheduled webhook task</td></tr>
+<tr><td><strong>Data migrations and reports</strong></td><td>Import from other recipe apps (Tandoor, Paprika, Nextcloud, Chowdown, Copy Me That, Plan to Eat, Recipe Keeper, My Recipe Box, Cook'n, old Mealie)</td><td><code>group/migrations</code>, <code>group/reports</code></td><td>Groups: Migrations 1, Reports 3 (<strong>4</strong>)</td><td><code>mealie/services/migrations</code></td></tr>
+<tr><td><strong>AI providers and prompts</strong></td><td>Connect an AI service; tune the prompts it uses</td><td><code>admin/debug/ai-providers</code></td><td>Groups: AI Providers 6, AI Prompts 3, AI Provider Settings 2; Admin: AI Providers 4, AI Prompts 3 (<strong>18</strong>)</td><td><code>mealie/services/openai</code> (section 6)</td></tr>
+<tr><td><strong>Explore and sharing</strong></td><td>Public browsing of a group's recipes; public recipe links</td><td><code>g/[group]/shared/r/[id]</code></td><td>Explore 17, Shared: Recipes 4 (<strong>21</strong>)</td><td>Visibility settings; share tokens purged by a scheduled task</td></tr>
+<tr><td><strong>Admin</strong></td><td>Manage users, groups, households; backups; maintenance; email test; debug</td><td><code>admin/*</code></td><td>Admin: Manage Users 7, Backups 6, Manage Groups 5, Manage Households 5, Maintenance 5, About 3, Email 2, Debug 1 (<strong>34</strong>)</td><td><code>mealie/services/backups_v2</code></td></tr>
+<tr><td><strong>App info</strong></td><td>Version, settings the frontend needs, small utilities</td><td>(used everywhere)</td><td>App: About 4, Utils 1 (<strong>5</strong>)</td><td><code>mealie/routes/app</code></td></tr>
+</tbody>
+</table>
+<p class="note">The operation counts add up to all 288. <span class="tag measured">counted</span> Pages: <span class="tag source">frontend/app/pages</span></p>
+</section>
+
+<section id="layers">
+<h2>3. Backend and frontend layers</h2>
+<p>Both halves are built in <strong>layers</strong>: each layer has one job and only talks to the layer next to it.
+That's useful for testing: a <strong>unit test</strong> checks one layer piece alone, an <strong>integration test</strong> checks layers working together.</p>
+<h3>Backend (Python) <span class="tag source">mealie/</span></h3>
+<table>
+<tr><th>Layer</th><th>Folder</th><th>Its job, plainly</th></tr>
+<tr><td>Routes</td><td><code>mealie/routes</code></td><td>The front door. Each function answers one API operation (FastAPI)</td></tr>
+<tr><td>Schemas</td><td><code>mealie/schema</code></td><td>The shape of data going in and out. Pydantic rejects requests with missing or wrong fields</td></tr>
+<tr><td>Services</td><td><code>mealie/services</code></td><td>The business rules: importing recipes, parsing ingredients, meal plan rules, backups, migrations, scheduled tasks, events</td></tr>
+<tr><td>Repositories</td><td><code>mealie/repos</code></td><td>The only place that asks the database for data, with filtering and paging built in</td></tr>
+<tr><td>Models</td><td><code>mealie/db/models</code></td><td>Python classes that map to database tables (SQLAlchemy)</td></tr>
+<tr><td>Migrations</td><td><code>mealie/alembic</code></td><td>Versioned scripts that update the table structure when Mealie upgrades; they run at every startup</td></tr>
+<tr><td>Core</td><td><code>mealie/core</code></td><td>Settings, security (login, password hashing, tokens), logging</td></tr>
+<tr><td>Helpers</td><td><code>mealie/pkgs</code>, <code>mealie/middleware</code></td><td>Small shared tools (images, dates) and request filters (body size limit, language)</td></tr>
+</table>
+<p><strong>Example, creating a recipe:</strong> <code>POST /api/recipes</code> → route → schema checks the body → service applies rules → repository saves → models write rows → SQLite.
+The answer travels back through a response schema as JSON.</p>
+<p><strong>Background work:</strong> a scheduler runs tasks on a timer: post webhooks, delete old checked shopping items, purge expired share links, password resets, registrations and exports, unlock locked users, create timeline events. <span class="tag source">mealie/services/scheduler/tasks</span></p>
+
+<h3>Frontend (Vue, Nuxt) <span class="tag source">frontend/app/</span></h3>
+<table>
+<tr><th>Layer</th><th>Folder</th><th>Its job, plainly</th></tr>
+<tr><td>Pages</td><td><code>pages</code></td><td>One file per URL. The folder structure is the address structure (Nuxt)</td></tr>
+<tr><td>Layouts</td><td><code>layouts</code></td><td>The frame around pages: menus, sidebars</td></tr>
+<tr><td>Components</td><td><code>components</code></td><td>Reusable screen pieces: <code>global</code> (buttons, dialogs) and <code>Domain</code> (recipe card, meal plan grid)</td></tr>
+<tr><td>Composables</td><td><code>composables</code></td><td>Shared logic and state used by many components (search, fractions, the current user)</td></tr>
+<tr><td>API client</td><td><code>lib/api</code></td><td>Typed functions that call the backend. Its types are generated from the backend's schemas (<code>dev/code-generation</code>)</td></tr>
+<tr><td>Middleware, plugins, lang</td><td><code>middleware</code>, <code>plugins</code>, <code>lang</code></td><td>Route guards (must be logged in), app-wide setup, translations</td></tr>
+</table>
+</section>
+
+<section id="data">
+<h2>4. Data model</h2>
+<p>Mealie's data is nested in three levels. <span class="tag source">mealie/db/models</span></p>
+<div class="flow"><span class="step"><strong>Group</strong> (for example, an extended family)</span><span class="arrow">contains</span><span class="step"><strong>Households</strong> (each home)</span><span class="arrow">contain</span><span class="step"><strong>Users</strong></span></div>
+<table>
+<tr><th>Level</th><th>What belongs here</th></tr>
+<tr><td><strong>Group</strong></td><td>Recipes (shared across the group, each with its creating user), categories, tags, tools, foods, units, labels, AI providers and prompts, reports, exports</td></tr>
+<tr><td><strong>Household</strong></td><td>Meal plans and meal plan rules, cookbooks, webhooks, notifiers, recipe actions, invitations, household preferences</td></tr>
+<tr><td><strong>User</strong></td><td>Login data, ratings and favorites, API tokens, password reset tokens. Shopping lists are stored with the group and the user who created them</td></tr>
+</table>
+<p class="note">The default setup creates one group ("Home"), one household ("Family") and one admin user (<code>changeme@example.com</code>). <span class="tag measured">seen at startup</span>
+Data from one group is not visible to another. That makes <strong>access between groups and households</strong> a natural area to test.</p>
+</section>
+
+<section id="pipelines">
+<h2>5. Pipelines</h2>
+
+<h3>Recipe import from a URL <span class="tag source">mealie/services/scraper</span></h3>
+<p>Mealie tries strategies <strong>in this order</strong> and stops at the first that works. AI steps (amber) only run if a group admin has switched AI on.</p>
+<div class="flow">
+  <span class="step">1. Structured data<br><small>schema.org "Recipe" hidden in the page, read by <code>recipe-scrapers</code>; no AI</small></span><span class="arrow">→</span>
+  <span class="step ai">2. AI on video<br><small><code>yt-dlp</code> downloads, AI transcribes</small></span><span class="arrow">→</span>
+  <span class="step ai">3. AI on the page<br><small>AI reads the page text</small></span><span class="arrow">→</span>
+  <span class="step">4. OpenGraph<br><small>title and picture only; last resort</small></span>
+</div>
+<p>Most recipe websites publish the structured data for search engines, so step 1 usually succeeds without AI.
+The "pasted HTML or JSON" import skips the download and works <strong>offline</strong>; our seed script uses it. <span class="tag measured">sut/seed_sample_data.py</span></p>
+
+<h3>Login <span class="tag source">mealie/core/security/providers</span></h3>
+<div class="flow">
+  <span class="step">Email and password<br><small>default; bcrypt-hashed</small></span>
+  <span class="step">LDAP<br><small>optional; an organization's user directory</small></span>
+  <span class="step">OIDC<br><small>optional; "sign in with" an identity provider</small></span>
+  <span class="step">Reverse proxy<br><small>optional; a front server vouches for the user</small></span>
+</div>
+<p>A successful login returns a token; the frontend sends it with every later request.</p>
+
+<h3>From meal plan to shopping list</h3>
+<div class="flow">
+  <span class="step">Pick recipes for days<br><small>by hand or by meal plan rules</small></span><span class="arrow">→</span>
+  <span class="step">Add a recipe to a shopping list<br><small>its ingredients become items</small></span><span class="arrow">→</span>
+  <span class="step">Items grouped by label<br><small>check off while shopping</small></span><span class="arrow">→</span>
+  <span class="step">Old checked items deleted<br><small>by a scheduled task</small></span>
+</div>
+<p><span class="tag measured">the seed script did this: 1 meal plan entry, 1 list with 12 items</span></p>
+
+<h3>App startup</h3>
+<div class="flow">
+  <span class="step">Read settings</span><span class="arrow">→</span>
+  <span class="step">Run database migrations</span><span class="arrow">→</span>
+  <span class="step">First run: create default group, household, admin</span><span class="arrow">→</span>
+  <span class="step">Start scheduler</span><span class="arrow">→</span>
+  <span class="step">Serve API and pages</span>
+</div>
+<p><span class="tag measured">seen in the container log; ready about 30 s after starting</span></p>
+</section>
+
+<section id="deps">
+<h2>6. Dependencies and outside services</h2>
+<p>The main building blocks Mealie relies on, why, and what each means for our tests. <span class="tag source">pyproject.toml, frontend/package.json</span></p>
+<table>
+<tr><th>Dependency</th><th>What it is</th><th>Why Mealie uses it</th><th>Optional?</th><th>What it means for our tests</th></tr>
+<tr><td><strong>python-ldap</strong></td><td>A thin Python layer over OpenLDAP's C library</td><td>Optional LDAP login</td><td>The feature is off by default, but the package is <strong>required</strong>: the security code loads it at startup (<code>mealie/core/security/security.py</code>)</td><td>Installing it means compiling C code with OpenLDAP's files, which Linux provides and Windows doesn't. <strong>This is why backend tests need Linux.</strong> <span class="tag measured">fails on Windows</span></td></tr>
+<tr><td><strong>OpenAI client</strong> (AI providers)</td><td>A library for calling AI services</td><td>Import fallbacks, recipe from a photo, video transcription, one of three ingredient parsers</td><td>Yes; off until a group admin adds a provider</td><td>Any <strong>OpenAI-compatible</strong> service works: each provider has its own base URL, key, model and headers (<code>mealie/services/openai/openai.py</code>). A local, free provider is possible <span class="tag untested">not tested</span></td></tr>
+<tr><td><strong>recipe-scrapers</strong>, <strong>extruct</strong></td><td>Libraries that read recipe data out of web pages</td><td>Step 1 of URL import</td><td>Core</td><td>Live sites change and need internet, so results can't be repeated. Saved pages (as Mealie's own tests use) can</td></tr>
+<tr><td><strong>yt-dlp</strong></td><td>A video downloader</td><td>Video recipe import</td><td>Only with AI</td><td>Needs internet and AI</td></tr>
+<tr><td><strong>ingredient-parser-nlp</strong></td><td>A small local machine-learning model</td><td>Splits "2 cups flour" into amount, unit, food</td><td>One of three parsers (also rule-based and AI)</td><td>Works offline; good unit-test material</td></tr>
+<tr><td><strong>Apprise</strong></td><td>Sends notifications to many services</td><td>Household notifiers</td><td>Yes</td><td>Delivery needs an outside receiver</td></tr>
+<tr><td><strong>SMTP</strong> (email)</td><td>The standard way to send email</td><td>Invites, password resets</td><td>Yes; not configured in our setup</td><td>Email-based flows can't complete locally</td></tr>
+<tr><td><strong>Authlib</strong> (OIDC)</td><td>Library for "sign in with" logins</td><td>OIDC login</td><td>Yes; off by default</td><td>Needs an identity provider; Mealie's own tests use a mock server</td></tr>
+<tr><td><strong>SQLAlchemy</strong>, <strong>Alembic</strong>, <strong>SQLite</strong></td><td>Database toolkit, migrations, database file</td><td>All data</td><td>Core</td><td>Tests start from a fresh database; Mealie's own tests create one per test worker</td></tr>
+<tr><td><strong>FastAPI</strong>, <strong>Pydantic</strong>, <strong>uvicorn</strong></td><td>Web framework, data checking, web server</td><td>The whole API</td><td>Core</td><td>FastAPI's test client calls the app <strong>without a server</strong>: ideal for integration tests</td></tr>
+<tr><td><strong>Vue</strong>, <strong>Nuxt</strong>, <strong>Vuetify</strong>, <strong>Vite</strong></td><td>UI library, framework, component kit, build tool</td><td>The whole frontend</td><td>Core</td><td>Vitest uses the same Vite engine, so it understands Mealie's <code>.vue</code> files</td></tr>
+</table>
+<div class="warn"><strong>Why the Docker image doesn't contain the test tools.</strong> Mealie's image is a <strong>production build</strong>: the dish, not the kitchen.
+Its Dockerfile compiles everything in earlier stages and keeps only what is needed to <em>run</em> Mealie: runtime packages (no pytest),
+the finished frontend files, and the LDAP runtime library. The compiler, the tests, the frontend source and its 546 MB of build tools are left out on purpose. <span class="tag source">docker/Dockerfile</span></div>
+</section>
+
+<section id="testing">
+<h2>7. Testing map</h2>
+<h3>Which tool reaches which part</h3>
+<table>
+<tr><th>Test object</th><th>Level</th><th>Tool(s)</th><th>What it touches</th><th>Runs on</th><th>Result</th></tr>
+<tr><td>Backend</td><td>Unit</td><td>pytest</td><td>One service, parser or validator, alone</td><td>Linux or a container</td><td><span class="tag measured">works in a container</span></td></tr>
+<tr><td>Backend</td><td>Integration</td><td>pytest + FastAPI test client</td><td>Routes down to the database, no server</td><td>Linux or a container</td><td><span class="tag measured">works in a container</span></td></tr>
+<tr><td>API</td><td>Integration, system</td><td>Postman / Newman; pytest + httpx</td><td>The running Mealie at <code>:9925</code> over HTTP</td><td>Windows, Linux</td><td><span class="tag measured">both work on Windows</span></td></tr>
+<tr><td>Frontend</td><td>Unit</td><td>Vitest + Vue Test Utils</td><td>One component or function, in a fake browser (jsdom)</td><td>Windows, Linux</td><td><span class="tag measured">works natively on Windows</span></td></tr>
+<tr><td>Frontend</td><td>System (and acceptance)</td><td>Playwright; Selenium</td><td>The whole app in a real Chrome</td><td>Windows, Linux</td><td><span class="tag measured">both work on Windows</span></td></tr>
+</table>
+
+<h3>Compatibility results <span class="tag measured">2026-12-05, JCE's laptop</span></h3>
+<table>
+<tr><th>Probe</th><th>Result</th></tr>
+<tr><td>Backend packages on native Windows</td><td>Install fails at python-ldap (needs the Microsoft C++ build tools; OpenLDAP's files would still be missing)</td></tr>
+<tr><td>Mealie's own backend suite, plain Python container</td><td>3,956 tests: 0 failed, 16 skipped (9 LDAP, 6 long-running parser, 1 bulk scraper). About 110 s. Image 1.65 GB, packages 584 MB</td></tr>
+<tr><td>Mealie's own backend suite, <strong>inside Mealie's own image</strong> (option C)</td><td>3,939 passed, 16 skipped, 1 error (needs one more add-on, <code>rich</code>), with Mealie's source folders mounted read-only. Without that mount, 7 tests fail because they read source files the image doesn't ship</td></tr>
+<tr><td>Our own backend tests (unit + integration with login) inside Mealie's image</td><td>2 passed; adding pytest took 19 s and 15 MB; no extra image</td></tr>
+<tr><td>Mealie's own frontend suite (Vitest), native Windows</td><td>81 files, 860 tests passed, 79 s; 546 MB of packages; Node 24 worked though Mealie pins 26</td></tr>
+<tr><td>Our own Vitest test outside Mealie's folder</td><td>Passed, with a small config of ours that reuses Mealie's, and a stand-in (mock) for translations as Mealie's own tests do</td></tr>
+<tr><td>Playwright login test, Selenium page open, Newman, pytest + httpx</td><td>All work on Windows against our Mealie</td></tr>
+</table>
+
+<h3>How members could run backend tests (for the group to choose)</h3>
+<table>
+<tr><th></th><th>A. WSL Ubuntu / native Linux</th><th>B. Container from a Python image</th><th>C. Container from Mealie's own image</th></tr>
+<tr><td>Extra installs (Windows)</td><td>Ubuntu in WSL, build packages with <code>sudo apt</code>, uv</td><td>None beyond Docker</td><td>None beyond Docker</td></tr>
+<tr><td>Extra disk</td><td>Ubuntu and build tools <span class="tag untested">not measured</span> + 584 MB</td><td>1.65 GB + 584 MB <span class="tag measured">measured</span></td><td>15 to 21 MB of add-ons <span class="tag measured">measured</span>; reuses the 1.57 GB image we already need</td></tr>
+<tr><td>Same environment for all 4</td><td>No</td><td>Yes</td><td>Yes, and it is the exact build we test</td></tr>
+<tr><td>Proven</td><td>Not tried</td><td>Yes</td><td>Yes</td></tr>
+</table>
+
+<h3>Scope boundary <span class="tag untested">draft input for Deliverable 1 analysis, for the group to decide</span></h3>
+<p><strong>Minimum requirement:</strong> each of 4 members writes at least 5 test cases per test object (frontend, backend, API),
+across unit, integration and system levels: 60 or more in total (<code>docs/SOAL.md</code> §7; "case or scenario" still unconfirmed).
+<strong>Principle:</strong> anything the full setup (decision D-006) can run is eligible; anything blocked is scoped out with its reason, as long as what remains still meets the minimum.</p>
+<table>
+<tr><th>Object</th><th><span class="tag in">Eligible</span></th><th><span class="tag out">Scoped out, and why</span></th></tr>
+<tr><td>API</td><td>All 288 operations, except those listed right. The offline "create from HTML or JSON" import stays in; so does creating, changing and deleting webhook and notifier settings</td><td>AI provider calls (needs an AI service); importing live websites (internet, not repeatable); LDAP and OIDC login (need identity servers); sending email (no mail server); delivering webhooks and notifications (outside receivers)</td></tr>
+<tr><td>Frontend</td><td>All pages and components not tied to the services right</td><td>AI dialogs (photo, video import); LDAP and OIDC sign-in; flows that need an email to arrive (email invites, password reset by email)</td></tr>
+<tr><td>Backend</td><td>Services, parsers (rule-based and local NLP), validators, repositories, routes through the test client on SQLite</td><td>The LDAP provider (needs a server; Mealie itself skips it); live scraping; PostgreSQL (we run SQLite)</td></tr>
+</table>
+<ul>
+<li><strong>Stand-ins (mocks):</strong> code that talks to an outside service can still be <em>unit</em> tested with a stand-in. Only its integration and system tests are blocked. The group decides whether to do that.</li>
+<li><strong>Mealie's own tests are a reference</strong>, not our test cases. Our test cases must be our own work (<code>docs/SOAL.md</code> §4).</li>
+<li><strong>Test data:</strong> tests should create their own data or start from a fresh seed. Shared local data drifts (a recipe typed while exploring broke a probe assertion). <span class="tag measured">seen</span></li>
+<li><strong>Version label:</strong> Mealie run from source reports <code>develop</code>; the image reports <code>v3.32.0</code>. Same code; say which one in bug reports.</li>
+<li><strong>Performance and security tests</strong> aren't needed for the minimum; they are optional extras.</li>
+</ul>
+</section>
+
+<section id="glossary">
+<h2>8. Glossary</h2>
+<input type="search" id="gloss-filter" placeholder="Filter terms">
+<table id="gloss-table">
+<thead><tr><th>Term</th><th>Plain meaning</th></tr></thead>
+<tbody>
+<tr><td>Alembic</td><td>Tool that keeps database tables in step with the code, using versioned upgrade scripts (migrations)</td></tr>
+<tr><td>API</td><td>The set of addresses a program offers so other programs can use it</td></tr>
+<tr><td>API operation</td><td>One action on one address, such as <code>GET /api/recipes</code></td></tr>
+<tr><td>bcrypt</td><td>A deliberately slow, salted way to store passwords so they can't be read back</td></tr>
+<tr><td>Container</td><td>A sealed, throwaway Linux box that runs one program with everything it needs</td></tr>
+<tr><td>Docker image</td><td>The frozen recipe a container starts from. Mealie's image is a production build</td></tr>
+<tr><td>FastAPI</td><td>Python framework for building APIs; also writes the <code>/docs</code> page automatically</td></tr>
+<tr><td>FastAPI test client</td><td>Calls the app directly inside the test, without starting a server</td></tr>
+<tr><td>jsdom</td><td>A fake browser inside Node, used by Vitest so component tests need no real browser</td></tr>
+<tr><td>JSON</td><td>The text format the API sends and receives</td></tr>
+<tr><td>LDAP</td><td>The standard for an organization's central user directory (a phonebook that also checks passwords)</td></tr>
+<tr><td>Migration (database)</td><td>A script that changes table structure when the app upgrades</td></tr>
+<tr><td>Mock (stand-in)</td><td>A fake replacement for a real dependency, so a unit test can run without it</td></tr>
+<tr><td>Newman</td><td>Postman's command-line runner, for running saved Postman collections</td></tr>
+<tr><td>Nuxt</td><td>Framework on top of Vue: pages from folders, routing, build setup</td></tr>
+<tr><td>OIDC</td><td>"Sign in with ..." login through an identity provider</td></tr>
+<tr><td>OpenAI-compatible</td><td>Any AI service that accepts the same requests as OpenAI's API, so it can be swapped in</td></tr>
+<tr><td>OpenAPI</td><td>A machine-readable description of every API operation; Postman can import it</td></tr>
+<tr><td>ORM</td><td>Object-relational mapper: lets code use objects instead of writing database commands</td></tr>
+<tr><td>Playwright</td><td>Drives a real browser to test the whole app as a user would</td></tr>
+<tr><td>Production build</td><td>The version made to run, without developer tools, tests or source</td></tr>
+<tr><td>Pydantic</td><td>Checks that data has the right fields and types</td></tr>
+<tr><td>pytest</td><td>Python's most used test runner</td></tr>
+<tr><td>python-ldap</td><td>Python package for LDAP, built on a C library; the reason backend tests need Linux</td></tr>
+<tr><td>Repository (code)</td><td>The layer that fetches and saves data, so other code never talks to the database directly</td></tr>
+<tr><td>schema.org Recipe</td><td>A standard hidden block of recipe data many websites include for search engines</td></tr>
+<tr><td>Scraping</td><td>Reading data out of a web page automatically</td></tr>
+<tr><td>Selenium</td><td>An older, widely used browser automation tool, similar in purpose to Playwright</td></tr>
+<tr><td>SQLAlchemy</td><td>Python's database toolkit and ORM; lets Mealie support SQLite and PostgreSQL with the same code</td></tr>
+<tr><td>SQLite</td><td>A whole database in one file, with no database server</td></tr>
+<tr><td>SPA</td><td>Single-page application: the browser loads the app once and then only fetches data</td></tr>
+<tr><td>uv</td><td>A fast installer for Python packages; Mealie uses it with a locked package list</td></tr>
+<tr><td>Vite</td><td>Build tool and dev server; Nuxt uses it underneath</td></tr>
+<tr><td>Vitest</td><td>Test runner built on Vite; tests frontend code the same way the app is built</td></tr>
+<tr><td>Vue</td><td>JavaScript library for building screens out of components</td></tr>
+<tr><td>Vuetify</td><td>A kit of ready-made, styled Vue components</td></tr>
+<tr><td>WSL2</td><td>Windows' built-in way to run Linux. Docker Desktop uses it underneath; a Linux distribution like Ubuntu can also run in it</td></tr>
+</tbody>
+</table>
+</section>
+
+</main>
+<script>
+function filterTable(inputId, tableId){
+  var input = document.getElementById(inputId);
+  input.addEventListener('input', function(){
+    var q = input.value.toLowerCase();
+    document.querySelectorAll('#' + tableId + ' tbody tr').forEach(function(tr){
+      tr.style.display = tr.textContent.toLowerCase().indexOf(q) > -1 ? '' : 'none';
+    });
+  });
+}
+filterTable('feat-filter', 'feat-table');
+filterTable('gloss-filter', 'gloss-table');
+var links = document.querySelectorAll('nav a');
+var sections = Array.prototype.map.call(links, function(a){ return document.querySelector(a.getAttribute('href')); });
+function markActive(){
+  var y = window.scrollY + 120, current = 0;
+  sections.forEach(function(s, i){ if (s && s.offsetTop <= y) current = i; });
+  links.forEach(function(a, i){ a.classList.toggle('on', i === current); });
+}
+window.addEventListener('scroll', markActive);
+markActive();
+</script>
+</body>
+</html>
