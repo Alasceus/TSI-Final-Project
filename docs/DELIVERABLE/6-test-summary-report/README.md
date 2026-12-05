@@ -1,4 +1,4 @@
-# 6 — Pilot rollout case study (scope to confirm)
+# 6. Pilot Rollout Case Study (scope to confirm)
 
 **Due:** Session 13 · **Graded under:** Criterion 5 (20%) · **Status:** Not started
 

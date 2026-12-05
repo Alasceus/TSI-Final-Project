@@ -1,4 +1,4 @@
-# 1 — Test levels and types: analysis and example scenarios
+# 1. Test Levels and Types: Analysis and Scenarios
 
 **Due:** Session 5 · **Graded under:** Criterion 1 (20%) · **Status:** Not started
 

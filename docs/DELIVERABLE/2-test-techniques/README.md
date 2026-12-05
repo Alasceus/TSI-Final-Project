@@ -1,4 +1,4 @@
-# 2 — Test techniques: analysis and justification
+# 2. Test Techniques: Analysis and Justification
 
 **Due:** Session 7 · **Graded under:** Criterion 2 (20%) · **Status:** Not started
 

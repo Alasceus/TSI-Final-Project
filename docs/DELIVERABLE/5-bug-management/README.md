@@ -1,4 +1,4 @@
-# 5 — Bug management analysis
+# 5. Bug Management Analysis
 
 **Due:** Session 11 · **Graded under:** Criterion 4 (20%) · **Status:** Not started
 
@@ -18,12 +18,12 @@ Which four issues is still to be confirmed with the professor (backlog item B-00
 - Every bug Issue is listed in [`bug-log.md`](bug-log.md).
 - Severity, priority, and RPN follow decision D-004 (severity and priority scale).
 
-## Bug report form — field guide
+## Bug report form: Field Guide
 
 GitHub fills in the **bug ID** (Issue number), **tester** (author), **date**, **assignee**, and **history**
 (timeline) automatically. Fields marked * are required.
 
-**Title** — `AREA – what goes wrong`, e.g. `RECIPE EDIT – Saving with 2+ tags shows "Recipe already exists"`.
+**Title**: `AREA – what goes wrong`, e.g. `RECIPE EDIT: Saving with 2+ tags shows "Recipe already exists"`.
 The summary is often the only part people read, so make it specific (Session 11).
 
 | Field | What to write | Why it's there |

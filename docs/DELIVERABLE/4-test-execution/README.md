@@ -1,4 +1,4 @@
-# 4 — Automation tool: test design, execution, and report
+# 4, Automation Tool: Test Design, Execution, and Report
 
 **Due:** Session 11 · **Graded under:** Criterion 3 (together with Deliverable 3) · **Status:** Not started
 

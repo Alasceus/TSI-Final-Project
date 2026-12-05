@@ -1,4 +1,4 @@
-# 3 — Automation testing technique: choice and suitability
+# 3. Automation Testing Technique: Choice and Suitability
 
 **Due:** Session 9 · **Graded under:** Criterion 3 (20%, together with Deliverable 4) · **Status:** Not started
 
