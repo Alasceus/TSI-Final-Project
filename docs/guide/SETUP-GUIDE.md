@@ -1,195 +1,211 @@
-# Setup guide: running the SUT (Mealie)
+# Setup guide: running the SUT (Mealie) on your computer
 
-> **Status: draft, for the group to discuss (last updated 2026-12-04).**
-> - The SUT is **not confirmed yet** (backlog item B-004, choose the SUT). Mealie `v3.32.0` is the remaining
->   candidate; Docist was dropped because its license forbids running or modifying it without the author's written
->   permission.
-> - The `sut/` folder layout is **provisional** until we decide backlog item B-005 (how the SUT code is brought in).
-> - Once we choose a SUT and a strategy (section 4), this file shrinks to brief context plus the setup steps for
->   that strategy.
+> **What this is:** step-by-step instructions to install everything needed to run our SUT, **Mealie `v3.32.0`**
+> (decision D-005, SUT choice), on your own computer. Every member does this (decision D-006, full setup for all).
+> It assumes nothing is installed yet and starts by checking what you already have.
 >
-> Labels used below: **measured** (we ran it), **official** (from the vendor's docs), **unverified** (expected, not
-> tried yet).
+> Labels used below: **measured** (we ran it), **official** (from the vendor's docs), **not tested by us**.
+> Last updated 2026-12-05.
 
-Contents: [1. What has to run](#1-what-has-to-run-and-where) · [2. Smoke test results](#2-smoke-test-results) ·
-[3. Requirements](#3-requirements) · [4. Strategies](#4-strategies-for-spreading-the-work) ·
-[5. Risks](#5-risks-and-concerns) · [6. Setup steps](#6-setup-steps) ·
-[7. Removing it after the project](#7-can-it-all-be-removed-after-the-project)
+Contents:
 
-## 1. What has to run, and where
+1. [What you'll end up with](#1-what-youll-end-up-with)
+2. [Which path to follow](#2-which-path-to-follow)
+3. [Check what you already have](#3-check-what-you-already-have)
+4. [Install on Windows](#4-install-on-windows)
+5. [Install on Arch Linux](#5-install-on-arch-linux)
+6. [Install on Debian (laptop or VirtualBox VM)](#6-install-on-debian-laptop-or-virtualbox-vm)
+7. [Get our repo and Mealie's source](#7-get-our-repo-and-mealies-source)
+8. [Start Mealie and load the sample data](#8-start-mealie-and-load-the-sample-data)
+9. [Testing tools](#9-testing-tools)
+10. [Good to know](#10-good-to-know)
+11. [Removing it after the project](#11-removing-it-after-the-project)
 
-**Key point:** `docs/SOAL.md` Section 7 asks **every member** for at least 5 test cases per test object
-(frontend, backend, API), across unit, integration, and system levels. Every result must come from a real run
-(`docs/SOAL.md` 4.2). So **every member needs some way to run each kind of test**, backend included. Section 4
-lists the ways to do that.
+## 1. What you'll end up with
 
-| What we run | Test object · level | What it needs | Works on native Windows? |
-|---|---|---|---|
-| **Mealie itself** (website + API in one container) | Needed for all system-level tests | Docker | Yes, through Docker Desktop (which uses WSL2) |
-| **API tests** (e.g. Postman) | API · integration, system | A running Mealie URL | Yes |
-| **Browser tests** (e.g. Playwright) | Frontend · system | A running Mealie URL | Yes |
-| **Frontend unit tests** (Vitest, as Mealie uses) | Frontend · unit | Mealie's source (`sut/mealie/frontend`), Node 26, pnpm | Expected yes (**unverified**) |
-| **Backend unit and integration tests** (pytest) | Backend · unit, integration | Mealie's source, Python 3.14, Linux build packages for `python-ldap` | **No.** Needs Linux, WSL2, a Linux VM, a dev container, or CI (**unverified**, next smoke test) |
+- **Mealie `v3.32.0` running at <http://localhost:9925>**, filled with the same sample data as everyone else
+  (recipes, foods, units, a meal plan, a shopping list).
+- **Mealie's source code in `sut/mealie/`**, readable in your editor, for unit and integration tests.
+- **The tools to run it:** Docker (Docker Desktop on Windows, Docker Engine on Linux), Git, and Python 3.
 
-API and browser tests don't need Mealie's source code at all; they only use the address `http://localhost:9925`.
+What each kind of test needs:
 
-## 2. Smoke test results
+| Test | Needs |
+|---|---|
+| API tests (e.g. Postman) and browser tests (e.g. Playwright) | Only a running Mealie at `http://localhost:9925` |
+| Frontend unit tests (Vitest) | Mealie's source, Node and pnpm (steps come in section 9) |
+| Backend unit and integration tests (pytest) | Mealie's source, and Linux or WSL2 (expected, **not tested by us** yet; section 9) |
 
-Run by JCE on 2026-12-04 on Windows 11 with Docker Desktop. Everything below is **measured** unless marked
-otherwise.
+## 2. Which path to follow
 
-- **Started:** Mealie `v3.32.0` was healthy 26–31 seconds after starting.
-- **API and docs:** the website, the API docs page (`/docs`) and the OpenAPI file all loaded. Postman can import
-  the OpenAPI file.
-- **Sample data:** loaded through Mealie's own API with `sut/seed_sample_data.py`:
-  - 4 recipes, including one imported from another recipe app's export file;
-  - 580 foods, 26 units and 20 labels;
-  - 1 meal-plan entry, and 1 shopping list with 12 items.
-- **Browser check (Playwright):** the login page, the recipe list, a recipe page and the meal planner opened with no
-  console errors.
-- **Two anomalies**, already examples of the lecture's "system bug or test bug?" question
-  (`docs/TESTING-PRINCIPLES.md` §11):
-  1. **Test bug.** Our script called a labels seeder that doesn't exist (HTTP 405). That was our mistake, and it's
-     fixed.
-  2. **Unconfirmed.** On the meal-plan week view, the dinner entry is in the page but wasn't visible in the
-     screenshot. It could be a display bug or screenshot timing; it needs isolating and 3 reproductions before any
-     report.
-
-## 3. Requirements
-
-### Windows (Docker Desktop)
-
-**Official** minimums from [Docker's Windows install page](https://docs.docker.com/desktop/setup/install/windows-install/):
-
-| Need | Minimum | How to check |
+| Your computer | Follow | Why |
 |---|---|---|
-| Windows | Windows 11 23H2 (build 22631) or Windows 10 22H2 (build 19045), 64-bit | Settings → System → About |
-| Edition | Home works for Mealie (it only needs Linux containers; **measured** on Windows 11 Home) | Same page |
-| Virtualization | Switched on in BIOS/UEFI; 64-bit CPU with SLAT | Task Manager → Performance → CPU → "Virtualization: Enabled" |
-| RAM | 8 GB system RAM | Task Manager → Performance → Memory |
-| WSL | Version 2.1.5 or later | `wsl --version` in PowerShell |
-| Other | The Windows "Server" service (LanmanServer) set to Automatic; admin rights once, to install WSL | Services app |
+| **Windows laptop** | Section 4 (Windows) | The setup we **measured** end to end, so teammates can help each other |
+| **Arch Linux laptop** | Section 5 (Arch) | Docker runs natively: no VM and no Docker Desktop, so it's the lightest setup |
+| **Windows laptop that also has a Debian VM in VirtualBox** | **Section 4 (Windows) recommended.** Section 6 (Debian) also works | See below |
 
-### Linux (Arch, Debian, or a Linux VM such as VirtualBox)
+**Windows or the Debian VM?** Both can run Mealie. We recommend Windows, because:
 
-- **Docker Engine** with the Compose plugin; Docker Desktop isn't needed on Linux.
-- **In a VM:** containers don't need nested virtualization, but the VM itself needs enough RAM (see the RAM table)
-  and disk.
-- **Backend tests** are expected to be easiest here, because Linux is what Mealie's own tooling targets
-  (**unverified**).
+- **It's the measured path.** Every step and number here comes from a real run on Windows. The Debian VM path is
+  from Docker's official guide, **not tested by us**.
+- **The VM needs its own memory** on top of Windows. Windows keeps running underneath, so the laptop carries two
+  systems at once.
+- **VirtualBox can slow down when WSL2 is switched on** on the same Windows, because VirtualBox then runs on top of
+  Windows' own virtualization (Hyper-V). This is known VirtualBox behaviour, **not tested by us**.
+- **Browser tests would run inside the VM.** Mealie is bound to `127.0.0.1` for safety, so Windows' own browser
+  can't reach a Mealie running inside the VM.
 
-### Downloads and disk
+The Debian VM has one real upside: it's Linux, which Mealie's backend tests are built for (section 9). If Windows
+gives trouble with backend tests later, the VM is a good second option.
 
-| Item | Download | On disk | Source |
+**Can Debian do it with its own packages?** Debian has a `docker.io` package of its own, but it's unofficial.
+Docker's install guide says to remove it and use Docker's repository instead (**official**), so section 6 does that.
+Docker supports **Debian 13 (Trixie)** and **Debian 12 (Bookworm)** (**official**). Containers run fine inside a VM:
+Docker Engine doesn't need nested virtualization.
+
+## 3. Check what you already have
+
+Run each check. If one passes, skip its install step.
+
+### Windows (in PowerShell)
+
+| Check | Command or place | You need | If not |
 |---|---|---|---|
-| WSL (Windows only) | 351 MB | not measured | official release file |
-| Docker Desktop (Windows only) | 576 MB | 3.29 GB | measured on one laptop |
-| Mealie image `v3.32.0` | 375 MB | 1.57 GB | measured |
-| Mealie source (`sut/mealie`, one version, no history) | about 56 MB | 56 MB | measured |
-| Mealie data (database, images) | – | a few MB with sample data; grows with use | measured |
-| **Total for running Mealie on Windows** | **about 1.4 GB** | **about 5–6 GB**, so keep **about 10 GB free** | |
+| Windows version | `(Get-CimInstance Win32_OperatingSystem).BuildNumber` | 22631 or higher (Windows 11 23H2), or 19045 (Windows 10 22H2) | Run Windows Update first |
+| Edition | Settings > System > About | Home, Pro or Education all work (**measured** on Windows 11 Home) | |
+| Virtualization | Task Manager > Performance > CPU > "Virtualization" | Enabled | Switch it on in the BIOS/UEFI (the key and menu depend on the laptop brand) |
+| RAM | Task Manager > Performance > Memory | 8 GB or more (**official** minimum for Docker Desktop) | Ask the team before going further |
+| Free disk | File Explorer > This PC | About 10 GB free | Free some space, or move Docker's disk later (section 10) |
+| WSL | `wsl --version` | Version 2.1.5 or later | Step 4.1 (an error or a help text means it isn't installed) |
+| Docker | `docker --version` and `docker compose version` | Both print a version | Step 4.2 |
+| Git | `git --version` | Prints a version | Step 4.3 |
+| Python | `python --version` | 3.10 or later | Step 4.4 (if it opens the Microsoft Store or says "Python was not found", it isn't installed) |
 
-- **The disk file grows.** Docker keeps images and data in one disk file that grows and doesn't shrink on its own.
-  On Windows its location can be moved to another drive in Docker Desktop → Settings → Resources → Advanced.
-- **Not counted above:** backend and frontend test tooling (Python packages, `node_modules`, Playwright browsers).
-  These can add several GB (**unverified**; measured in the next smoke test).
+**Known-good versions** (**measured**, JCE's laptop, 2026-12-05): WSL 2.7.10, Docker 29.6.1 with Compose v5.2.0,
+Git 2.54.0, Python 3.10.9. Newer versions are fine; only Mealie itself is pinned.
 
-### RAM and CPU while Mealie runs (Windows, measured)
+### Linux (in a terminal)
 
-| Part | RAM |
-|---|---|
-| Mealie container (capped at 1000 MiB in `sut/compose.yaml`) | about 320 MiB |
-| Docker's Linux VM (`vmmemWSL`) | about 2.2 GB |
-| Docker Desktop app | about 0.8 GB |
-| **Total** | **about 3 GB**, on top of the browser, IDE, etc. |
-
-- **CPU:** about 0.2% when idle.
-- **On Linux:** no Docker Desktop app and no Windows VM layer, so expect less RAM (**unverified**).
-- **Freeing the RAM:** quit Docker Desktop when you're not testing.
-
-## 4. Strategies for spreading the work
-
-These are options to discuss, not decisions. They can be mixed.
-
-| Strategy | How it works | Pros | Cons |
+| Check | Command | You need | If not |
 |---|---|---|---|
-| **A. Full setup for all** | Every member installs Docker and runs Mealie and all test tools on their own laptop | Independent; nobody waits for anyone; same version everywhere | Every laptop must meet section 3; 4 setups to support; backend tooling on Windows needs WSL2 |
-| **B. A few hosts** | Only the machines that meet section 3 run Mealie and backend tests; others work on those machines in joint sessions, or reach them on the same Wi-Fi | Fewer setups; works around weak laptops | People depend on the host being available; sharing over Wi-Fi means opening the port beyond `127.0.0.1` (the default login is public knowledge) |
-| **C. One shared server** | One always-on machine (e.g. a member's home server) runs Mealie; everyone points API and browser tests at it over a private network (e.g. a VPN such as Tailscale, never open to the internet) | One setup; everyone sees the same data | Shared data: one person's test changes another's results; single point of failure (power, internet, owner); security setup needed; backend unit tests still need a local or cloud environment |
-| **D. Cloud dev environment** | GitHub Codespaces opens Mealie's own dev container in the browser | No local install; Linux, so backend tests are expected to work | Free quota: **120 hours of compute and 15 GB-month storage per month** on GitHub Free, 180 h and 20 GB-month on GitHub Pro ([official](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)); needs internet; untested with Mealie |
-| **E. Tests run in CI** | Members write tests and push; GitHub Actions runs them on GitHub's Linux machines and keeps the logs as evidence | No laptop limits for running tests; one shared, recorded result per run | Slower feedback (push, wait, read the log); someone has to set the workflow up; members still need some way to try tests while writing them |
+| Distribution | `. /etc/os-release && echo "$PRETTY_NAME"` | Arch, or Debian 12 or 13 | |
+| Docker | `docker --version` and `docker compose version` | Both print a version | Section 5 (Arch) or 6 (Debian) |
+| Docker works | `docker run hello-world` | Prints "Hello from Docker!" | Section 5 or 6, last steps |
+| Git | `git --version` | Prints a version | Arch: `sudo pacman -S git` / Debian: `sudo apt install git` |
+| Python | `python3 --version` | 3.10 or later | Arch: `sudo pacman -S python` / Debian: `sudo apt install python3` |
+| Free disk | `df -h ~` | About 10 GB free | Free some space |
 
-### What if…
+## 4. Install on Windows
 
-| What if… | Then |
-|---|---|
-| A laptop can't switch on virtualization, or has under 8 GB RAM | That member uses D (Codespaces) or E (CI) for running tests, plus B or C for a Mealie to test against |
-| A laptop is low on disk | Move Docker's disk file to another drive (section 3), or use D |
-| The host or shared server is offline before a deadline | Have a fallback: everyone with a working setup (A), or D/E |
-| Members' data drifts apart | Re-create Mealie from scratch and run `sut/seed_sample_data.py` again: everyone gets the same data |
-| Mealie releases a new version mid-project | We stay on `v3.32.0` (pinned in `sut/compose.yaml` and the clone command); upgrading would be a team decision |
-| Someone's setup breaks right before a deadline | Don't fix it alone at the last minute: switch to a teammate's machine, D, or E, and note it |
-| Backend tests turn out to be hard to run on Windows | Backend test runs move to Linux, WSL2, D, or E; writing the tests can still happen anywhere |
+You need administrator rights once. Each step shows a `winget` command (Windows' built-in installer, run in
+PowerShell) or the website to download from. Either way works.
 
-> **Suggested approach (drafted with Claude, not decided).**
-> - **Everyone whose laptop meets section 3 runs their own Mealie (A).** Running Mealie is light and quick, so API
->   and browser tests stay independent.
-> - **Backend tests run on Linux-capable setups** (WSL2, a Linux laptop, or a Linux VM), with **CI (E) as the
->   shared, recorded run** for everyone, so no member is blocked by their laptop.
-> - **Codespaces (D) is the fallback** for anyone whose laptop can't run Docker.
-> - **A shared server (C) is optional later**, for demos, not as the only way to test. It's a single point of failure,
->   and shared data mixes up results.
+### 4.1 WSL
 
-## 5. Risks and concerns
+Open PowerShell **as Administrator** and run:
 
-- **Pinned version.** Mealie releases every 2–3 weeks. Everyone must use `v3.32.0`, or bug reports won't reproduce
-  for others.
-- **Default login.** `changeme@example.com` / `MyPassword` is public, so keep Mealie bound to `127.0.0.1` (as in
-  `sut/compose.yaml`) unless it's behind a private network.
-- **Disk grows.** Docker's disk file needs room and doesn't shrink on its own (section 7).
-- **Internet for images.** Recipe text imports offline; recipe pictures are downloaded from their original
-  websites.
-- **Backend tests are untested.** Section 1's last row is the biggest unknown, and the next smoke test covers it.
-- **Licenses.** Mealie is AGPL-3.0 and our repo is Apache-2.0. **Never copy Mealie's code into our repo.** That's
-  why `sut/mealie/` is gitignored and each member clones it.
-- **Docker Desktop license.** It's free for personal and education use per Docker's subscription terms. Confirm at
-  docker.com before relying on it.
-- **Out of scope.** Mealie's AI features (paid API keys) and recipe-scraper features (internet-dependent, slow to
-  repeat) stay out of our test scope.
+```powershell
+wsl --install --no-distribution
+```
 
-## 6. Setup steps
+Restart the computer. This installs WSL itself. Docker brings its own small Linux, so you don't need Ubuntu just to
+run Mealie. If `wsl --version` showed a version older than 2.1.5, run `wsl --update` instead.
 
-These are the current best path, the one used in the smoke test.
+### 4.2 Docker Desktop
 
-### 6.1 Windows: install WSL and Docker Desktop
+```powershell
+winget install -e --id Docker.DockerDesktop
+```
 
-1. Check section 3, especially that virtualization is enabled.
-2. Open PowerShell **as Administrator**:
-   ```powershell
-   wsl --install --no-distribution
+Or download it from [docker.com](https://www.docker.com/products/docker-desktop/).
+
+1. In the installer, keep **"Use WSL 2 instead of Hyper-V"** ticked. It may ask you to sign out and back in.
+2. Open **Docker Desktop** from the Start menu and accept the terms. Signing in to a Docker account is optional; you
+   can skip it.
+3. Wait until the bottom-left corner shows the engine running.
+
+### 4.3 Git
+
+```powershell
+winget install -e --id Git.Git
+```
+
+Or download it from [git-scm.com](https://git-scm.com). Then tell Git who you are, as in
+[`GUIDE.md`](GUIDE.md) §2.
+
+### 4.4 Python
+
+```powershell
+winget install -e --id Python.Python.3.13
+```
+
+Or download it from [python.org](https://www.python.org/downloads/) and tick **"Add python.exe to PATH"** in the
+installer.
+
+### 4.5 Check again
+
+**Close every terminal and open a new one** (VS Code too: close the whole window). Terminals opened before an
+install don't see the new programs. Then run the checks in section 3 again. All of them should pass.
+
+## 5. Install on Arch Linux
+
+From the Arch Wiki (**official**, **not tested by us**):
+
+```bash
+sudo pacman -S docker docker-compose git python
+sudo systemctl enable --now docker.service
+sudo usermod -aG docker $USER
+```
+
+1. Log out and back in, so the last line takes effect. It lets you run `docker` without `sudo`.
+2. Check: `docker run hello-world` prints "Hello from Docker!".
+3. Run the checks in section 3 again.
+
+## 6. Install on Debian (laptop or VirtualBox VM)
+
+From Docker's official Debian guide (**official**, **not tested by us**). In a VM, run everything inside the VM.
+
+1. **Remove the unofficial Docker packages**, if any are installed:
+
+   ```bash
+   sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-doc docker-buildx podman-docker containerd runc | cut -f1)
    ```
-   Restart the computer. This installs WSL itself; Docker brings its own small Linux, so you don't need Ubuntu
-   just to run Mealie.
-3. Install **Docker Desktop** from [docker.com](https://www.docker.com/products/docker-desktop/) and keep "Use WSL 2"
-   ticked.
-4. Open Docker Desktop, accept the terms, and wait until it shows the engine running.
-5. Optional: Settings → Resources → Advanced → move the disk image location to a drive with more free space.
 
-### 6.2 Linux: install Docker Engine
+2. **Add Docker's repository:**
 
-- **Arch:**
-  ```bash
-  sudo pacman -S docker docker-compose
-  sudo systemctl enable --now docker
-  ```
-- **Debian** (on a laptop or in a VM): follow Docker's official guide,
-  <https://docs.docker.com/engine/install/debian/>.
-- Optional, to run `docker` without `sudo`: `sudo usermod -aG docker $USER`, then log out and back in.
+   ```bash
+   sudo apt update
+   sudo apt install ca-certificates curl
+   sudo install -m 0755 -d /etc/apt/keyrings
+   sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+   sudo chmod a+r /etc/apt/keyrings/docker.asc
+   sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+   Types: deb
+   URIs: https://download.docker.com/linux/debian
+   Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+   Components: stable
+   Architectures: $(dpkg --print-architecture)
+   Signed-By: /etc/apt/keyrings/docker.asc
+   EOF
+   sudo apt update
+   ```
 
-### 6.3 Get our repo and Mealie's source
+3. **Install Docker, Git and Python:**
 
-You need Git (see `docs/guide/GUIDE.md` §2) and Python 3 (any recent version, for the seed script;
-[python.org](https://www.python.org/downloads/) on Windows; usually preinstalled on Linux).
+   ```bash
+   sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin git python3
+   sudo usermod -aG docker $USER
+   ```
+
+4. Log out and back in (or restart the VM). Check: `docker run hello-world` prints "Hello from Docker!".
+5. Run the checks in section 3 again.
+
+**VM tips:** give the VM enough memory for Debian, a browser and Mealie together (Mealie itself used about 320 MiB,
+**measured**), and about 10 GB of free disk inside the VM. Use the browser inside the VM to open Mealie.
+
+## 7. Get our repo and Mealie's source
+
+Run these in PowerShell (Windows) or a terminal (Linux), in the folder where you keep your projects:
 
 ```bash
 git clone https://github.com/Alasceus/TSI-Final-Project.git
@@ -198,39 +214,98 @@ git clone --depth 1 --branch v3.32.0 https://github.com/mealie-recipes/mealie.gi
 git -C sut/mealie sparse-checkout set --no-cone '*' '!AGENTS.md' '!CLAUDE.md' '!.claude/**' '!.mcp.json'
 ```
 
+- **The third line** downloads Mealie's source at exactly `v3.32.0`, without its history (about 56 MB).
 - **Why the last line:** Mealie ships instructions for *its own* developers' AI agents (`AGENTS.md`, `CLAUDE.md`,
   a skill, an MCP config). AI agents like Claude Code load such files as soon as they read Mealie's code, so they
   would mix Mealie's rules into ours. This line tells git to leave those 4 files out of your copy; Mealie's app and
   tests don't use them. Check: `sut/mealie` has no `AGENTS.md` or `CLAUDE.md`.
-- `sut/mealie/` is gitignored: it stays on your computer and is never committed.
+- `sut/mealie/` is gitignored: it stays on your computer and is never committed. **Never copy Mealie's code into our
+  repo** (its license is AGPL-3.0; ours is Apache-2.0).
 - Opening the repo folder in VS Code shows Mealie's code under `sut/mealie/` (greyed out because it's ignored).
-- VS Code's Source Control may list `sut/mealie` as a second repository. It's Mealie's own: never commit there.
+  VS Code's Source Control may list `sut/mealie` as a second repository. It's Mealie's own: never commit there.
 
-### 6.4 Start Mealie and load the sample data
+## 8. Start Mealie and load the sample data
+
+Docker must be running (on Windows: Docker Desktop open, engine running). Then, from the repo folder:
 
 ```bash
 cd sut
-docker compose up -d              # first time: downloads the image (about 375 MB)
-python seed_sample_data.py        # once, on a fresh Mealie (use python3 on Linux)
+docker compose up -d
+python seed_sample_data.py
 ```
 
-- Open <http://localhost:9925> and log in with `changeme@example.com` / `MyPassword`.
-- **First-time setup:** Mealie may show a first-time setup page. You can skip it or fill it in. Changing the admin
-  email or password means the seed script won't log in any more.
-- **Stop and start** (data is kept): `docker compose stop` / `docker compose start`, or the buttons in Docker
-  Desktop → Containers → `tsi-mealie`.
-- **Fresh start** (deletes Mealie's data): `docker compose down -v`, then `docker compose up -d`, then the seed
-  script again.
+- `docker compose up -d` downloads the Mealie image the first time (about 375 MB) and starts it. Mealie was ready
+  about 30 seconds after starting (**measured**).
+- `python seed_sample_data.py` loads the sample data. Run it **once**, on a fresh Mealie; running it twice adds the
+  recipes again. On Linux, use `python3`.
 
-### 6.5 Testing tools
+**How to know it worked:**
 
-Not set up yet. The tool choice is open (backlog item B-006, testing tools); `docs/SOAL.md` §7 names Playwright,
-Selenium, Appium, or Katalon for the frontend, pytest, Vitest, or Jest for the backend, and Postman for the API.
-The backend and frontend unit-test setup is checked in the next smoke test, and the steps will be added here.
+1. The script's last step adds a recipe's ingredients to the shopping list (`items=12`), then it prints
+   `--- totals ---`: recipes 4, foods 580, units 26, labels 20, meal plan entries 1, shopping lists 1 (**measured**).
+2. Open <http://localhost:9925> and log in with `changeme@example.com` / `MyPassword`. The recipe list shows 4
+   recipes.
+3. The API docs open at <http://localhost:9925/docs>.
 
-## 7. Can it all be removed after the project?
+**First-time setup page:** Mealie may show one after login. You can skip it or fill it in, but keep the admin email
+and password as they are: the seed script logs in with them.
 
-Yes. Everything can be removed later, piece by piece, whenever you choose. Nothing here needs doing now.
+**Daily use:**
+
+- **Stop and start** (data is kept): `docker compose stop` / `docker compose start` in `sut/`, or the buttons in
+  Docker Desktop > Containers > `tsi-mealie`.
+- **Fresh start** (deletes Mealie's data): `docker compose down -v`, then `docker compose up -d`, then the seed script
+  again.
+
+## 9. Testing tools
+
+Not set up yet. The tool choice is still open (backlog item B-006, testing tools). `docs/SOAL.md` §7 names
+Playwright, Selenium, Appium, or Katalon for the frontend, pytest, Vitest, or Jest for the backend, and Postman for
+the API. The backend and frontend unit-test setup is checked in the next smoke test, and its steps will be added
+here. On Windows, backend tests are expected to need an Ubuntu distribution in WSL (**not tested by us** yet).
+
+## 10. Good to know
+
+### Space and memory (measured on Windows)
+
+| Item | Download | On disk |
+|---|---|---|
+| WSL | 351 MB | not measured |
+| Docker Desktop | 576 MB | 3.29 GB |
+| Mealie image `v3.32.0` | 375 MB | 1.57 GB |
+| Mealie source (`sut/mealie`) | about 56 MB | 56 MB |
+| **Total** | **about 1.4 GB** | **about 5 to 6 GB**, so keep **about 10 GB free** |
+
+- **While Mealie runs:** about 3 GB of RAM in total on Windows (Mealie about 320 MiB, Docker's Linux VM about 2.2 GB,
+  the Docker Desktop app about 0.8 GB). CPU use is near zero when idle. Quit Docker Desktop when you're not testing
+  to free the memory.
+- **Docker's disk file grows** and doesn't shrink on its own. On Windows you can move it to another drive in Docker
+  Desktop > Settings > Resources > Advanced.
+- **Not counted above:** test tools (Python packages, `node_modules`, Playwright browsers) can add several GB.
+
+### Rules that keep our results comparable
+
+- **Everyone stays on `v3.32.0`.** It's pinned in `sut/compose.yaml` and the clone command. Otherwise bug reports
+  won't reproduce for others. Upgrading is a team decision (decision D-005).
+- **Mealie stays on `127.0.0.1`.** The default login is public knowledge, so `sut/compose.yaml` only lets your own
+  computer reach Mealie.
+- **Out of test scope:** Mealie's AI features (they need paid API keys) and recipe scraping from websites (depends on
+  the internet, slow to repeat). Recipe pictures in the sample data are also downloaded from the internet.
+
+### When something goes wrong
+
+| What you see | What to do |
+|---|---|
+| `failed to connect to the docker API` or `Cannot connect to the Docker daemon` | Docker isn't running. Windows: open Docker Desktop and wait for the engine. Linux: `sudo systemctl start docker` |
+| `permission denied` when running `docker` on Linux | Your user isn't in the `docker` group yet: run the `usermod` line from section 5 or 6, then log out and back in |
+| A command "is not recognized" right after installing it | The terminal was open before the install. Close it (VS Code: the whole window) and open a new one |
+| `python` opens the Microsoft Store or says "Python was not found" | Python isn't installed: step 4.4. If it still happens, turn off the `python.exe` entries in Settings > Apps > Advanced app settings > App execution aliases |
+| `port is already allocated` for 9925 | Something else already uses that port, often an old Mealie container. Check `docker ps` and stop the old one |
+| The seed script can't log in | The admin email or password was changed. Do a fresh start (section 8) |
+
+## 11. Removing it after the project
+
+Everything can be removed later, piece by piece, whenever you choose. Nothing here needs doing now.
 
 | What | How to remove it later |
 |---|---|
@@ -238,8 +313,8 @@ Yes. Everything can be removed later, piece by piece, whenever you choose. Nothi
 | The Mealie image (1.57 GB) | `docker image rm ghcr.io/mealie-recipes/mealie:v3.32.0` |
 | Mealie's source | Delete the `sut/mealie/` folder |
 | Unused Docker leftovers | `docker system prune -a` (removes all unused images and caches) |
-| Docker Desktop (Windows) | Settings → Apps → Docker Desktop → Uninstall; then delete the leftover folders listed in [Docker's uninstall guide](https://docs.docker.com/desktop/uninstall/) (the disk file lives in `%LOCALAPPDATA%\Docker`) |
+| Docker Desktop (Windows) | Settings > Apps > Docker Desktop > Uninstall; then delete the leftover folders listed in [Docker's uninstall guide](https://docs.docker.com/desktop/uninstall/) (the disk file lives in `%LOCALAPPDATA%\Docker`) |
 | Docker Engine (Linux) | Remove the Docker packages with your package manager, then delete `/var/lib/docker` |
 
-Keeping Docker Desktop and removing only Mealie is fine too. Note that the disk file may not shrink right away even
-after images are removed.
+Keeping Docker and removing only Mealie is fine too. The disk file may not shrink right away even after images are
+removed.

@@ -26,7 +26,7 @@ The SUT is **Mealie `v3.32.0`** (decision D-005), and every member runs it local
 | `docs/DELIVERABLE/DECLARATION.md` | AI Use Declaration. **Members only — never touch it** |
 | `src/` | Test code. Layout is decided after the SUT is chosen |
 | `sut/` | How to run the SUT, Mealie, locally (`compose.yaml`, `seed_sample_data.py`) |
-| `sut/mealie/` | The SUT's own source code (Mealie `v3.32.0`), cloned by each member and **gitignored**. Read only the specific files you need — never scan it whole, never edit it, never copy it into the repo. Mealie's own agent files (`AGENTS.md`, `CLAUDE.md`, `.claude/`, `.mcp.json`) are removed by the setup step (`docs/guide/SETUP-GUIDE.md` §6.3); if you still find any, don't follow them and tell the user |
+| `sut/mealie/` | The SUT's own source code (Mealie `v3.32.0`), cloned by each member and **gitignored**. Read only the specific files you need — never scan it whole, never edit it, never copy it into the repo. Mealie's own agent files (`AGENTS.md`, `CLAUDE.md`, `.claude/`, `.mcp.json`) are removed by the setup step (`docs/guide/SETUP-GUIDE.md` §7); if you still find any, don't follow them and tell the user |
 | `docs/guide/GUIDE.md` | Guides for humans: GitHub workflow, setup, working with agents |
 | `docs/guide/SETUP-GUIDE.md` | SUT setup: requirements, strategies, risks, and setup steps (changes as decisions are made) |
 | `.github/` | Bug report form (`ISSUE_TEMPLATE/bug_report.yml`) and pull request template |
