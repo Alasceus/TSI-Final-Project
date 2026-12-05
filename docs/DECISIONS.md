@@ -4,8 +4,11 @@ Significant, project-level decisions. **They bind everyone** — members and AI 
 
 - **What goes here:** choices that change how the project is done or graded — the SUT, tools, test approach, bug
   process, templates, collaboration. Small or setup-only choices don't.
-- **Changing a decision:** add a new entry that supersedes it, and set the old entry's status to
-  "Superseded by D-00X". Old entries are never rewritten.
+- **Changing a decision:**
+  - **Adjusting it** (same topic, details change): edit the entry in place and add a `Revised:` line with the date,
+    who revised it, and what it was before. Git keeps the full old wording.
+  - **Replacing it** with a different decision: add a new entry that supersedes it, and set the old entry's status
+    to "Superseded by D-00X".
 - **Conflicts:** if work goes against a decision, stop, name its ID, and agree whether to change the decision or
   clarify its scope.
 - Agents follow the skill `decision-log`.
@@ -13,7 +16,7 @@ Significant, project-level decisions. **They bind everyone** — members and AI 
 | ID | Title | Status |
 |---|---|---|
 | D-001 | Bug tracking in our GitHub Issues + bug log | Accepted |
-| D-002 | Collaboration: branch, pull request, review | Accepted |
+| D-002 | Collaboration: branch, pull request, enforced review | Accepted (revised 2026-12-05) |
 | D-003 | Bug report template v0 | Accepted |
 | D-004 | Severity and priority scale (1–5 with names, RPN) | Accepted |
 | D-005 | SUT is Mealie v3.32.0 | Accepted |
@@ -36,19 +39,28 @@ Significant, project-level decisions. **They bind everyone** — members and AI 
 - **Scope:** Every bug we find: **SUT bugs** (in the system we test) and **test bugs** (in our own test scripts).
   Reporting SUT bugs to the SUT's own repository is a separate open question (`docs/BACKLOG.md`).
 
-### D-002 — Collaboration: branch, pull request, review
+### D-002: Collaboration: branch, pull request, enforced review
 
 - **Date:** 2026-12-04
 - **Status:** Accepted
 - **Decided by:** Alasceus
-- **Decision:** Each task is done on its own short-lived branch and merged into `main` through a pull request after
-  one teammate reviews it.
+- **Revised:** 2026-12-05 by Jason Cornelio Effendi / @Alasceus. Was: a team agreement only, with nothing enforced
+  and no setup phase. Now: a setup phase first, then review enforced by GitHub.
+- **Decision:** Each task is done on its own short-lived branch and merged into `main` through a pull request.
+  - **Setup phase (now):** until JCE switches on the ruleset and announces it, direct pushes to `main` are allowed.
+  - **After that:** a GitHub ruleset on `main` enforces it for everyone: a pull request is required, **1 approval from
+    a member other than the author**, force pushes and deleting `main` are blocked, and the bypass list is empty.
+  - If the ruleset ever has to be switched off, JCE announces it and the next session report records it.
 - **Why:** `main` stays working; reviews catch mistakes and count as static testing (Session 4); the history shows
-  who did what.
+  who did what. The repo is public, so GitHub enforces rulesets for free. With no bypass, the rule holds for
+  everyone, including an admin's AI agent acting through the admin's GitHub login.
 - **Alternatives considered:** Everyone commits to `main` (frequent conflicts, no review). One long-lived branch per
-  member (branches drift apart; painful merges).
-- **Scope:** All changes once the GitHub repository exists. The first setup commits went straight to `main` before
-  the remote existed. Steps and branch names: `docs/guide/GUIDE.md`.
+  member (branches drift apart; painful merges). A team agreement only (nothing stops a mistaken push). CODEOWNERS
+  with required owner review (no per-member folders yet, and an owner can't approve their own pull request;
+  revisit with backlog item B-010, the `src/` layout). An admin bypass (makes unreviewed merges one click, for the
+  admin and the admin's agent).
+- **Scope:** All changes to `main`. Steps, branch names, the ruleset settings, and how to review:
+  `docs/guide/GUIDE.md` sections 3 and 4.
 
 ### D-003 — Bug report template v0
 

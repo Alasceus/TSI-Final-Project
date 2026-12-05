@@ -37,8 +37,13 @@ Append at the end of `docs/DECISIONS.md`, using the next free number.
 
 ## Changing a decision
 
-Never rewrite an old entry. Add a new entry with `**Supersedes:** D-00X`, and change only the old entry's status to
-`Superseded by D-00Y`.
+Ask the user which kind of change it is:
+
+- **Adjusting it** (same topic, details change): edit the entry in place. Add a line right after **Decided by**:
+  `- **Revised:** YYYY-MM-DD by <full name / @handle>. Was: <what it said before>. Now: <what changed>.`
+  Add "(revised YYYY-MM-DD)" to its status in the index table. Never remove an earlier `Revised:` line.
+- **Replacing it** with a different decision: add a new entry with `**Supersedes:** D-00X`, and change only the old
+  entry's status to `Superseded by D-00Y`.
 
 ## Conflicts
 

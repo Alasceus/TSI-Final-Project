@@ -31,15 +31,15 @@ The SUT is **Mealie `v3.32.0`** (decision D-005), and every member runs it local
 | `docs/guide/SETUP-GUIDE.md` | SUT setup: requirements, strategies, risks, and setup steps (changes as decisions are made) |
 | `.github/` | Bug report form (`ISSUE_TEMPLATE/bug_report.yml`) and pull request template |
 | `.claude/skills/` | Skills (step-by-step procedures) for agents — see section 7 |
-| `opencode.json`, `.claude/settings.json` | Tool settings: OpenCode starts in Plan; `git push` asks first; attribution off |
+| `opencode.json`, `.claude/settings.json` | Tool settings: OpenCode starts in Plan; `git push`, `gh pr merge` and `gh issue create` ask first; attribution off |
 
 ## 3. Rules that always apply
 
 1. **Follow the workflow** in section 4 for every request.
 2. **No changes before approval.** Do not create, edit, move, delete, or commit files until the user approves the plan
    in this conversation. Questions and explanations need no plan.
-3. **Push when asked ONLY.** Never push by default. Never force-push. Once the GitHub remote exists, work on a branch,
-   never directly on `main` (see `docs/guide/GUIDE.md`).
+3. **Push when asked ONLY.** Never push by default. Never force-push. Branches and pull requests follow decision
+   D-002: work on `main` only during its setup phase, and only when the user asks (see `docs/guide/GUIDE.md`).
 4. **Attribution off.** Never add `Co-Authored-By:`, "Generated with …", or any AI signature to commits, pull requests,
    issues, or files.
 5. **Never fabricate.** Test results, screenshots, logs, reports, metrics, and bug reproductions must come from actually

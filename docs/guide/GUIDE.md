@@ -47,9 +47,12 @@ Plain guides for the team. (AI agents have their own rules in `AGENTS.md` and `C
 
 ## 3. Daily workflow: branch → pull request → review → merge
 
-Every task gets its own branch, a pull request, and one teammate's review before it merges (decision D-002, the
+Every task gets its own branch and a pull request, and a teammate reviews it before it merges (decision D-002, the
 collaboration flow, in `docs/DECISIONS.md`).
-**Never work directly on `main`.**
+
+> **Right now we're in the setup phase:** direct pushes to `main` are still allowed. When JCE announces that the
+> **ruleset** is on, GitHub itself blocks merging into `main` until someone other than the author approves. That
+> holds for everyone, admins included. Before then, do the practice round in section 4.
 
 1. Start from the latest `main`:
 
@@ -58,10 +61,10 @@ collaboration flow, in `docs/DECISIONS.md`).
    git pull
    ```
 
-2. Make a branch named `<type>/<initials>-<topic>` (types: `test`, `docs`, `fix`, `chore`):
+2. Make a branch named `<type>/<initials>-<topic>` (types: `test`, `docs`, `fix`, `chore`; initials in lowercase):
 
    ```bash
-   git switch -c test/jc-login-bva
+   git switch -c test/jpk-login-bva
    ```
 
 3. Work, and commit in small steps. Message format: `type: short summary`.
@@ -74,27 +77,72 @@ collaboration flow, in `docs/DECISIONS.md`).
 4. Push your branch (first time with `-u`, after that just `git push`):
 
    ```bash
-   git push -u origin test/jc-login-bva
+   git push -u origin test/jpk-login-bva
    ```
 
-5. On GitHub, click **Compare & pull request**, fill in the template, and pick a reviewer.
-6. The reviewer approves, or asks for changes. For changes: commit fixes on the same branch and push again.
-7. Click **Merge pull request**, then **Delete branch**.
-8. Back on your computer: `git switch main` and `git pull`.
+5. Open the pull request, get it reviewed, and merge it: section 4 shows every click.
+6. Back on your computer: `git switch main` and `git pull`.
 
-> On a free **private** repo, GitHub can't block pushes to `main` — it's a team agreement. (GitHub Pro, free with the
-> GitHub Student Developer Pack, can enforce it.)
+**For JCE: switching the ruleset on** (repo admins only). On GitHub: **Settings > Rules > Rulesets > New ruleset >
+New branch ruleset**, then:
+
+| Setting | Value |
+|---|---|
+| Ruleset name | `Protect main` |
+| Enforcement status | **Active** |
+| Bypass list | Leave **empty** |
+| Target branches | **Add target > Include default branch** |
+| Restrict deletions | Ticked |
+| Block force pushes | Ticked |
+| Require a pull request before merging | Ticked, **Required approvals: 1** |
+
+Click **Create**, then announce it to the team. Leave every other rule unticked unless the team decides otherwise.
 
 ## 4. Reviewing a pull request
 
-This review is **static testing** (Session 4) — it counts as real testing work.
+A review is **static testing** (Session 4): it counts as real testing work. Nothing needs installing: everything
+happens on the GitHub website.
 
-- Read the description: what changed, why, which deliverable.
-- Open **Files changed**: is everything part of the task? Clear? In line with `docs/DECISIONS.md`?
-- For test cases and bug reports: correct, clear, and traceable? (`docs/TESTING-PRINCIPLES.md` helps.)
-- Results and screenshots must come from real runs.
-- Comment on specific lines, then **Review changes** → **Approve** or **Request changes**.
-- Be kind and specific: comment on the work, not the person.
+### The author: open the pull request
+
+1. After pushing your branch, open the repo on GitHub. A yellow banner shows your branch: click **Compare & pull
+   request**. (No banner? **Pull requests** tab > **New pull request**, base `main`, compare: your branch.)
+2. Write a short title and fill in the template (what changed, why, how you checked it).
+3. On the right, click **Reviewers** and pick a teammate.
+4. Click **Create pull request**. GitHub notifies the reviewer by email and with the bell icon.
+
+### The reviewer: review it
+
+1. Open the pull request (from the notification, or the **Pull requests** tab).
+2. Read the description: what changed, why, which deliverable.
+3. Open the **Files changed** tab. Check:
+   - Is everything part of the task? Clear? In line with `docs/DECISIONS.md`?
+   - For test cases and bug reports: correct, clear, and traceable? (`docs/TESTING-PRINCIPLES.md` helps.)
+   - Results and screenshots must come from real runs.
+4. To comment on a line, hover over it, click the blue **+**, write your comment, and click **Start a review**.
+5. When you're done, click **Review changes** (top right of Files changed), pick one, and click **Submit review**:
+   - **Approve**: it's ready to merge.
+   - **Request changes**: something must be fixed first.
+   - **Comment**: questions only, no verdict yet.
+6. Be kind and specific: comment on the work, not the person.
+
+### Merging
+
+- **Approved:** the author clicks **Merge pull request > Confirm merge**, then **Delete branch**.
+- **Changes requested:** the author fixes them on the same branch, commits, and pushes. The pull request updates by
+  itself; the reviewer looks again and approves.
+
+### Keeping reviews from blocking anyone
+
+- **Any member may review** any pull request. You don't have to wait for one particular person.
+- **Aim to respond within 24 hours.** No answer by then? Ask in the group chat, or pick another reviewer.
+- **Keep pull requests small**, one task each. Small ones get reviewed fast.
+
+### Practice round (before the ruleset goes on)
+
+Each member opens **one small pull request** (a real small change, such as a typo fix or a note in your own work)
+and **reviews one** from a teammate, following the steps above. Once all four have done both, JCE can switch the
+ruleset on.
 
 ## 5. Fixing a merge conflict
 
@@ -156,7 +204,8 @@ Tips:
 - **Start in plan mode.** OpenCode starts in **Plan** by itself; press **Tab** to switch to **Build** after you approve
   the plan. In Claude Code, press **Shift+Tab** to reach plan mode.
 - Approve a plan in clear words, e.g. "approved, go ahead".
-- Agents never push unless you ask, and `git push` always asks for your approval.
+- Agents never push unless you ask. `git push`, merging a pull request with `gh pr merge`, and creating an issue
+  with `gh issue create` always ask for your approval first.
 - **You own the work:** you decide what to test and why, list the points, and review what the agent writes
   (`docs/SOAL.md` Section 4).
 - Skills: Claude Code has `/session-report`, `/decision-log`, `/bug-report`. OpenCode loads them when the task matches,
