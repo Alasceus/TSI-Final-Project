@@ -4,7 +4,6 @@
 > - **What it is:** the assessment brief for the semester-long group project (Project AOL) in *Testing and Systems Implementation* course. 
 > - **What was kept:** the project instructions and deliverable schedule, the Generative AI rules, the grading rubric, the course learning outcomes the rubric refers to, and the fields of the required AI Use Declaration Form.
 > - **What was removed:** the form header and document code, the institutional Student Outcomes (SO) and Learning Objectives (L.Obj) lists (accreditation mapping only, no project requirements), form-filling footnotes, and the blank signature layout of the declaration form. The rubric table was rearranged so each criterion reads as its own section.
-> - **Companion files:** none.
 
 ## 1. Project at a glance
 
