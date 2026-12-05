@@ -16,6 +16,8 @@ Significant, project-level decisions. **They bind everyone** — members and AI 
 | D-002 | Collaboration: branch, pull request, review | Accepted |
 | D-003 | Bug report template v0 | Accepted |
 | D-004 | Severity and priority scale (1–5 with names, RPN) | Accepted |
+| D-005 | SUT is Mealie v3.32.0 | Accepted |
+| D-006 | Full setup for all | Accepted |
 
 ---
 
@@ -84,3 +86,41 @@ Significant, project-level decisions. **They bind everyone** — members and AI 
   keeps the lecture's definitions (Session 11).
 - **Alternatives considered:** Names only (no RPN). Numbers only (harder to read at a glance).
 - **Scope:** All bug reports and the bug log.
+
+### D-005: SUT is Mealie v3.32.0
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Decided by:** Jason Cornelio Effendi / @Alasceus, Jessen Prawira Kwee / @jessp69, Bryan Alexander Widjaja /
+  @bryasnew, William Reynold Pramudya / @wilrey7
+- **Decision:** Our system under test is **Mealie**, pinned to version **`v3.32.0`** for the whole team (in
+  `sut/compose.yaml` and in the clone command of `docs/guide/SETUP-GUIDE.md`). Each member clones Mealie's source
+  separately into `sut/mealie/`, which is gitignored and never copied into our repo. The clone leaves out Mealie's
+  own AI-agent files (sparse checkout).
+- **Why:** Mealie is open source (AGPL-3.0), so we may run, read and test it. It has all three test objects we need:
+  a frontend (Vue/Nuxt), a backend (Python/FastAPI) and a REST API with its own docs page. The smoke test on
+  2026-12-04 passed end to end (session 2 report). A separate gitignored clone keeps Mealie's AGPL-3.0 code out of
+  our Apache-2.0 repo while it stays readable in the IDE.
+- **Alternatives considered:** Docist (its license only allows reading the code; running or modifying it needs the
+  author's written permission). For bringing in the source: a git submodule (harder for git beginners, and it still
+  ties Mealie's code to our repo) or a fork (an extra repo to keep in sync, with nothing we need to change).
+- **Scope:** Every test, bug report and deliverable uses this version. Upgrading Mealie is a team decision.
+  Resolves backlog items B-004 (choose the SUT) and B-005 (how the SUT code is brought in, which version).
+
+### D-006: Full setup for all
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Decided by:** Jason Cornelio Effendi / @Alasceus, Jessen Prawira Kwee / @jessp69, Bryan Alexander Widjaja /
+  @bryasnew, William Reynold Pramudya / @wilrey7
+- **Decision:** Every member runs Mealie (in Docker) and all test tools on their own computer: on Windows with WSL2
+  and Docker Desktop, or on Linux (natively or in a VM) with Docker Engine. Steps: `docs/guide/SETUP-GUIDE.md`.
+- **Why:** Each member must write and run their own test cases for every test object (`docs/SOAL.md` Section 7), and
+  every result must come from a real run. A setup per member means nobody waits for anyone, and everyone tests the
+  same pinned version.
+- **Alternatives considered:** A few hosts that others share (people depend on the host being free). One shared
+  server (shared data mixes up results; single point of failure). GitHub Codespaces (monthly free quota; untested
+  with Mealie). Tests run only in CI (slow feedback while writing tests). These stay possible as a fallback if one
+  member's setup breaks.
+- **Scope:** Running Mealie, API tests and browser tests. Backend unit tests are expected to need Linux or WSL2; this
+  is still unverified and is checked in the next smoke test.

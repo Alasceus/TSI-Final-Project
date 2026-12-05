@@ -42,8 +42,7 @@ Plain guides for the team. (AI agents have their own rules in `AGENTS.md` and `C
    cd TSI-FinalProject
    ```
 
-4. SUT setup comes after the SUT is chosen (still open in `docs/BACKLOG.md`: choosing the SUT, and how its code is
-   brought in).
+4. Set up the SUT (Mealie) on your computer: follow [`SETUP-GUIDE.md`](SETUP-GUIDE.md) from the top.
 5. Using an AI agent? Nothing to configure — its settings are already in the repo.
 
 ## 3. Daily workflow: branch → pull request → review → merge

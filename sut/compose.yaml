@@ -1,5 +1,5 @@
-# Mealie, the SUT candidate, pinned to one version for the whole team.
-# Provisional: see docs/guide/SETUP-GUIDE.md. Start: `docker compose up -d` in this folder.
+# Mealie, our SUT (decision D-005), pinned to one version for the whole team.
+# Setup steps: docs/guide/SETUP-GUIDE.md. Start: `docker compose up -d` in this folder.
 name: tsi-mealie
 services:
   mealie:
