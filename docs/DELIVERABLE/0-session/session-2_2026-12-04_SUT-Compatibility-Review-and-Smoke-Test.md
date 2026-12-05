@@ -90,11 +90,11 @@ item B-004 (choose the SUT) stays open.
 
 ## 6. Next steps
 
-- The group reads `docs/guide/SETUP-GUIDE.md` and picks a strategy.
-- Confirm the SUT and record it in the decisions log.
-- Run a second smoke test for backend (pytest) and frontend unit tests (Vitest).
-- Members join the GitHub repository, so pull requests can be reviewed as decision D-002 says.
-- Start Deliverable 1 (test levels, test cases, scenarios), including the test case template.
+- [] The group reads `docs/guide/SETUP-GUIDE.md` and picks a strategy.
+- [] Confirm the SUT and record it in the decisions log.
+- [] Run a second smoke test for backend (pytest) and frontend unit tests (Vitest).
+- [] Members join the GitHub repository, so pull requests can be reviewed as decision D-002 says.
+- [] Start Deliverable 1 (test levels, test cases, scenarios), including the test case template.
 
 ## 7. AI tools used
 
