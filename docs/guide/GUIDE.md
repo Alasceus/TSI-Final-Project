@@ -39,7 +39,6 @@ Plain guides for the team. (AI agents have their own rules in `AGENTS.md` and `C
 
    ```bash
    git clone <repo-url>
-   cd TSI-FinalProject
    ```
 
 4. Set up the SUT (Mealie) on your computer: follow [`SETUP-GUIDE.md`](SETUP-GUIDE.md) from the top.
@@ -105,7 +104,7 @@ happens on the GitHub website.
 
 ### The author: open the pull request
 
-1. After pushing your branch, open the repo on GitHub. A yellow banner shows your branch: click **Compare & pull
+1. After pushing to your branch, open the repo on GitHub. A yellow banner shows your branch: click **Compare & pull
    request**. (No banner? **Pull requests** tab > **New pull request**, base `main`, compare: your branch.)
 2. Write a short title and fill in the template (what changed, why, how you checked it).
 3. On the right, click **Reviewers** and pick a teammate.

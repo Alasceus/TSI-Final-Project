@@ -88,8 +88,8 @@ work starts.
 
 ## 6. Next steps
 
-- [ ] Decide the SUT (Mealie, Docist, or another system) based on several considerations.
-- [] Agree on the format of `docs/MEMBERS.md`.
+- [x] Decide the SUT (Mealie, Docist, or another system) based on several considerations.
+- [x] Agree on the format of `docs/MEMBERS.md`.
 - [] Ask the professor the backlog questions.
 - [] Start Deliverable 1 (test levels, test cases, scenarios), including the test case template.
 
