@@ -7,17 +7,15 @@ body:
     attributes:
       value: |
         **Title:** `AREA: what goes wrong`, e.g. `RECIPE EDIT: Saving with 2+ tags shows "Recipe already exists"`.
-        Fields marked with a red * are required. Field guide: `docs/DELIVERABLE/5-bug-management/README.md`.
-        GitHub records the bug ID (issue number), tester, date, assignee, and history by itself.
 
   - type: dropdown
     id: bug-type
     attributes:
-      label: Bug type
+      label: Bug Type
       description: Rule out a test bug first. Is the script, the test data, or the expected result wrong?
       options:
         - SUT bug (in Mealie)
-        - Test bug (in our own script, data, or expected result)
+        - Test bug (in our own Test Scripts)
         - Not sure yet
     validations:
       required: true
@@ -25,7 +23,7 @@ body:
   - type: dropdown
     id: test-object
     attributes:
-      label: Test object
+      label: Test Object
       options:
         - Frontend
         - Backend
@@ -36,7 +34,7 @@ body:
   - type: dropdown
     id: test-level
     attributes:
-      label: Test level
+      label: Test Level
       options:
         - Unit
         - Integration
@@ -49,8 +47,8 @@ body:
     id: found-by
     attributes:
       label: Found by
-      description: The test case ID, or the exploratory test charter, that revealed the bug.
-      placeholder: 'e.g. TC-API-012, or "Exploratory: recipe tags"'
+      description: "(Name): The Test Case ID, or the Exploratory Test Charter that revealed the bug."
+      placeholder: 'e.g. "(JCE): TC-API-012", or " (JPK): Exploratory: Recipe Tags"'
 
   - type: textarea
     id: summary
@@ -63,7 +61,7 @@ body:
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce
+      label: Steps to Reproduce
       description: |
         Numbered, precise, only the steps that matter. Step 0 = what must be true first (account, existing data, settings).
         UI: the page URL and what you click. API: method, endpoint, and request body. Unit: the test file and test name, or the command you ran.
@@ -77,7 +75,7 @@ body:
   - type: textarea
     id: expected
     attributes:
-      label: Expected result
+      label: Expected Result
       description: What should happen, and where that expectation comes from (Mealie docs, API docs at /docs, UI text, our test case).
     validations:
       required: true
@@ -127,7 +125,7 @@ body:
   - type: textarea
     id: isolation
     attributes:
-      label: Isolation and workaround
+      label: Isolation and Workaround
       description: |
         What you changed to narrow it down (data, browser, role, endpoint), and what happened.
         Is there another way to get the same result? That decides severity S2 vs S3.

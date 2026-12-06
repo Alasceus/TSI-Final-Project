@@ -1,6 +1,6 @@
 # Members
 
-The four members of the group. Everywhere else in the repo (chats, discussions, branch names, commits, bug
+The Group members. Everywhere else in the repo (chats, discussions, branch names, commits, bug
 reports) we refer to each other by **initials** or **GitHub username**. Full names appear only here and in formal
 records, such as a decision's "Decided by" line or a session report's contributors.
 
