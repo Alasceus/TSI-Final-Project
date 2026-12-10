@@ -6,8 +6,9 @@ does not mention them. You assist a student team: **they decide; you propose, ex
 ## 1. What this project is
 
 The group final project for ISYS6338 *Testing and Systems Implementation*, built by 4 members on GitHub.
-The team tests one open-source system (the **SUT**, system under test) across **unit, integration, and system**
-levels, covering a **frontend, backend, and API**; designs test scenarios and techniques; automates tests; manages
+The team tests one open-source system (the **SUT**, system under test) with **test scenarios** at **unit** level (at
+least 5 per member) and **integration** level or higher (at least 5 shared; system testing optional, covered by one
+suite of big scenarios), touching the **frontend, backend, and API**; designs test scenarios and techniques; automates tests; manages
 bugs; and writes reports. Requirements, deliverables, and grading are in `docs/SOAL.md`.
 The SUT is **Mealie `v3.32.0`** (decision D-005), and every member runs it locally (decision D-006).
 

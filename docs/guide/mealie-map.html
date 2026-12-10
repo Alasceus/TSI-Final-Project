@@ -265,7 +265,7 @@ the finished frontend files, and the LDAP runtime library. The compiler, the tes
 <tr><td>Backend</td><td>Integration</td><td>pytest + FastAPI test client</td><td>Routes down to the database, no server</td><td>Linux or a container</td><td><span class="tag measured">works in a container</span></td></tr>
 <tr><td>API</td><td>Integration, system</td><td>Postman / Newman; pytest + httpx</td><td>The running Mealie at <code>:9925</code> over HTTP</td><td>Windows, Linux</td><td><span class="tag measured">both work on Windows</span></td></tr>
 <tr><td>Frontend</td><td>Unit</td><td>Vitest + Vue Test Utils</td><td>One component or function, in a fake browser (jsdom)</td><td>Windows, Linux</td><td><span class="tag measured">works natively on Windows</span></td></tr>
-<tr><td>Frontend</td><td>System (and acceptance)</td><td>Playwright; Selenium</td><td>The whole app in a real Chrome</td><td>Windows, Linux</td><td><span class="tag measured">both work on Windows</span></td></tr>
+<tr><td>Frontend</td><td>System</td><td>Playwright; Selenium</td><td>The whole app in a real Chrome</td><td>Windows, Linux</td><td><span class="tag measured">both work on Windows</span></td></tr>
 </table>
 
 <h3>Compatibility results <span class="tag measured">2026-12-05, JCE's laptop</span></h3>
@@ -290,8 +290,9 @@ the finished frontend files, and the LDAP runtime library. The compiler, the tes
 </table>
 
 <h3>Scope boundary <span class="tag untested">draft input for Deliverable 1 analysis, for the group to decide</span></h3>
-<p><strong>Minimum requirement:</strong> each of 4 members writes at least 5 test cases per test object (frontend, backend, API),
-across unit, integration and system levels: 60 or more in total (<code>docs/SOAL.md</code> §7; "case or scenario" still unconfirmed).
+<p><strong>Minimum requirement:</strong> each of 4 members writes at least 5 unit test scenarios; the group writes at least 5 big
+scenarios at integration level or higher; more are accepted. Test cases are not counted; each has an ID. System testing is not
+required; big scenarios run on the deployed Mealie can be combined into one system test suite (<code>docs/SOAL.md</code> §7).
 <strong>Principle:</strong> anything the full setup (decision D-006) can run is eligible; anything blocked is scoped out with its reason, as long as what remains still meets the minimum.</p>
 <table>
 <tr><th>Object</th><th><span class="tag in">Eligible</span></th><th><span class="tag out">Scoped out, and why</span></th></tr>

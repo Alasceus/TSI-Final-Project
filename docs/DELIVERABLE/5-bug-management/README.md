@@ -29,8 +29,8 @@ The title is often the only part people read, so make it specific (Session 11).
 | Field | What to write | Why it's there |
 |---|---|---|
 | Bug type * | SUT bug, test bug, or not sure | A failure can come from the system *or* from our test (Session 11) |
-| Test object * | Frontend, Backend, or API | Our three test objects (SOAL Section 7) |
-| Test level * | Unit, Integration, System, or Acceptance | Where in the process it was found (Session 9) |
+| Test object * | Frontend, Backend, or API | Which part the bug is in (SOAL Section 7; not counted separately) |
+| Test level * | Unit, Integration, or System | Where in the process it was found (Session 9) |
 | Found by | Test case ID or exploratory charter | Traceability back to the test (Session 9) |
 | Summary * | One or two sentences: what goes wrong, impact on the user | Tells readers why they should care (Usersnap, Session 11) |
 | Steps to reproduce * | Step 0 = preconditions, then numbered steps. UI: page URL and clicks. API: method, endpoint, body. Unit: test file and name, or the command | So anyone can repeat it (Usersnap, Session 11; IEEE 829) |

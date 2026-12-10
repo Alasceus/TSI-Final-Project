@@ -39,7 +39,6 @@ body:
         - Unit
         - Integration
         - System
-        - Acceptance
     validations:
       required: true
 

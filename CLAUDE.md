@@ -6,8 +6,9 @@ These rules apply to every request, even when the prompt doesn't mention them. Y
 ## 1. What this project is
 
 ISYS6338 *Testing and Systems Implementation* group final project (4 members, GitHub). The team tests one open-source
-system (**SUT**) across **unit, integration, and system** levels, covering **frontend, backend, and API**, with test
-design, automation, bug management, and reports. Brief and rubric: `docs/SOAL.md`. The SUT is **Mealie `v3.32.0`** (decision D-005);
+system (**SUT**) with **test scenarios** at **unit** level (at least 5 per member) and **integration** level or higher
+(at least 5 shared; system testing optional, covered by one suite of big scenarios), touching the **frontend, backend,
+and API**, with test design, automation, bug management, and reports. Brief and rubric: `docs/SOAL.md`. The SUT is **Mealie `v3.32.0`** (decision D-005);
 every member runs it locally (decision D-006).
 
 ## 2. Where things live
