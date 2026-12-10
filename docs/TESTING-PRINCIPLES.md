@@ -16,12 +16,17 @@
 - **Test basis**: what tests are derived from (docs, API spec, UI text, user stories). **Test object**: what is
   tested. **Test condition**: something worth checking. **Test case**: preconditions, inputs, actions, expected
   results, postconditions. **Testware**: everything produced for testing: cases, scripts, data, reports. (S3, S5)
+- **Test scenario**: a flow to verify, described at a high level, made into one or more test cases (closest course
+  terms: test condition, high-level test case). **Test suite**: a set of test cases or scripts run together. (S3, S7)
+  **End to end**: one complete user task through every layer, start to finish; not the same as covering every
+  feature. (S5)
 - **Test environment**: the hardware, software, tools, and data needed to run tests. (S5)
 - **Confirmation testing (re-testing)**: re-run a failed test after a fix, exactly as the bug report describes.
   **Regression testing**:re-run passed tests to catch side effects of a change. (S5)
 - **Debugging is not testing**: testing finds failures; debugging finds and removes their cause. (S1)
 
-→ We *observe a failure* and *report the defect*. Use these words the same way in every deliverable and bug report.
+→ We *observe a failure* and *report the defect*. Use these words the same way in every deliverable and bug report. In our project
+**scenarios** are counted; each **test case** has the ID that results, reports and bug reports point to.
 
 ## 2. Seven testing principles (S1; CTFL v4.0 names in brackets)
 
@@ -34,7 +39,7 @@
 7. Absence-of-errors fallacy [absence-of-defects fallacy]: a bug-free system can still be useless.
 
 → Principles 2 and 4 justify risk-based prioritization (Deliverable 2). Principle 5 justifies updating regression
-suites. Principle 7 justifies validation (acceptance-style) scenarios.
+suites. Principle 7 is why our big scenarios follow Mealie's core use cases, not only single functions.
 
 ## 3. Test process and traceability (S3)
 
@@ -50,7 +55,7 @@ Seven activities: **planning** - **monitoring & control** - **analysis** ("what 
 - **High-level test case** (no concrete values; close to a *test scenario*) vs **low-level test case** (concrete data).
 
 → Deliverable 1 ≈ analysis + high-level design; Deliverable 2 ≈ design techniques; Deliverable 4 ≈ implementation,
-execution, completion. Keep a traceability matrix: basis item → condition → test case → script → result → bug.
+execution, completion. Keep a traceability matrix: basis item → big scenario → unit scenario → test case (ID) → script → result → bug.
 
 ## 4. Test levels (S2, S5): core of Deliverable 1
 
@@ -66,11 +71,15 @@ For **each level**, state: Objectives - Test Basis -  Test Object - Typical Defe
   - V-model pairs (S2):1) User requirements ↔ acceptance test, 2) System requirements ↔ system test, 3) Architecture Design ↔ Integration test, 4) Module design ↔ unit test.
 - CTFL v4.0 splits integration into **component integration** and **system integration** (five levels).
 
-→ SOAL requires unit, integration, and system testing for a **frontend, backend, and API**. The rubric says "every test
-level", so include at least example **acceptance** scenarios too. A typical mapping (the team's final choice goes in
-`docs/DECISIONS.md`): backend → unit + integration (API with database); API → integration + system (end-to-end API
-flows); frontend → unit (components) + system (end-to-end UI flows). Each member writes at least 5 test cases/scenarios per test
-object (exact reading: `docs/BACKLOG.md`).
+→ SOAL Section 7 counts **scenarios by level**, not by test object, and more than the minimum is accepted. Each member
+writes at least **5 unit scenarios**, and the group writes at least **5 big scenarios** at integration level or higher,
+shared between members. Unit scenarios can be split out of the big scenarios. A unit scenario tests one item **in
+isolation**, usually one function or method. For the API, the unit is the function that handles the request or its
+output, called directly in the test (pytest) with stand-ins for what it calls; calling the endpoint over HTTP (Postman)
+is integration. **System testing is not required**, but we cover it: big scenarios that run a complete user task on the
+deployed Mealie (through the API or the browser) are system tests, and together they cover Mealie's core use cases
+(such as importing recipes, creating recipes, meal planning, groceries) and form one test suite. **Acceptance is not
+part of this project.** The table above stays as course vocabulary.
 
 ## 5. Test types (S5)
 
@@ -109,8 +118,7 @@ Linters and type checkers on code count as static analysis.
 - **Choosing a technique** depends on: type of system · complexity · regulations · customer/contract requirements ·
   risk level and type · test objectives. (S6)
 
-→ Justify each technique against those six factors, and say which level and test object it applies to. Write down
-partition and boundary assumptions so others can challenge them.
+→ Justify each technique against those six factors, and say which scenario and level it applies to (the test object is context, not a requirement). Write down partition and boundary assumptions so others can challenge them.
 
 ## 8. Test management (S7, S9)
 
@@ -146,7 +154,8 @@ partition and boundary assumptions so others can challenge them.
   parameterized Playwright tests, Postman data files.
 
 → Justify technique and tool choices with the slides' own criteria plus current facts, and record the chosen tools in
-`docs/DECISIONS.md`. Evidence (reports, screenshots, videos) must come from real runs.
+`docs/DECISIONS.md`. Evidence (reports, screenshots, videos) must come from real runs. Our counts follow the test pyramid: many unit
+scenarios, fewer big ones, one combined suite.
 
 ## 10. Monitoring, reporting, and evidence (S9)
 
@@ -161,7 +170,7 @@ partition and boundary assumptions so others can challenge them.
 - **Configuration management**: version test items and testware; link every result to an exact SUT version.
 
 → Deliverable 4's report follows these contents. Pin one SUT version for the whole team. Keep curated evidence in the
-deliverable folder.
+deliverable folder. Results are keyed by **test case ID**.
 
 ## 11. Bug management (S9, S11): core of Deliverable 5 (Criterion 4)
 
