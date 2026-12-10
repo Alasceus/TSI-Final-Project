@@ -171,8 +171,19 @@ Total score = ∑(Score × Weight). Score bands: **Excellent 85–100**, **Good 
 | 6. Pilot rollout case study summary (S13) | Criterion 5 |
 
 ## 7. Additional Context for Requirement
-- Consists of 4 Group Member
-- Test object must at least include: 1) Frontend (Playwright, Selenium, Appium, Katalon or similar tools") 2) Backend/service 
-    (pytest, vitest, jest, depends on programming language), 3) API (Postman) 
-- Each member must at least have 5 test cases (or scenario, not confirmed) for each Test Object across Test Levels
-- Each levels must be tested, including Unit Test, Integration Test, and System Test
+- Consists of 4 group members.
+- Test objects: 1) Frontend (Playwright, Selenium, Appium, Katalon or similar tools), 2) Backend/service (pytest,
+  Vitest, Jest, depending on the programming language), 3) API (Postman). Scenarios are not counted per test object;
+  one scenario may touch several.
+- **Test scenarios are counted, not test cases.** A test scenario is a flow to verify, described at a high level, and
+  it is made into one or more test cases. Test cases are not counted, but each has an ID that execution results and
+  reports refer to.
+- **Unit level:** each member has at least **5 unit test scenarios** with their test cases, handled by that member, on
+  any test object.
+- **Integration level and higher:** the group (collectively) has at least **5 big test scenarios**. Several members can work on one:
+  their names are listed in it, and its test cases can be owned by different members.
+- Unit scenarios can be derived from the big scenarios.
+- More scenarios than these minimums are accepted.
+- **System testing is not required.** It can still be covered by big scenarios that run complete user tasks on the
+  deployed system, combined into one test suite.
+- Acceptance testing is not part of the project.
