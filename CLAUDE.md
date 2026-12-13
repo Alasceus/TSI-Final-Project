@@ -60,7 +60,8 @@ next one. Push when asked ONLY. Attribution stays off. Check (not change) the do
 what may need updating. Everything is reported back after each run/sprint.
 
 **Ending (after Phase 3).** When things look finished and the session might close, ask whether to write the session
-report and close the session. Write it (`/session-report`) only if the user says yes.
+report and close the session. Only if the user says yes, draft it (`/session-report`): fill in what you can prove and
+leave the rest for members.
 
 ## 5. Operating Principles
 

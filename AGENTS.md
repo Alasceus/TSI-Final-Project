@@ -94,7 +94,8 @@ anything that went differently from the plan, documents that may need updating, 
 
 **Ending (after Phase 3).**
 When things look finished and the session might close, ask the user whether to write the session report and close the
-session. Write it (skill `session-report`) only if they say yes.
+session. Only if they say yes, draft it (skill `session-report`): fill in what you can prove and leave the rest for
+members.
 
 ## 5. Operating Principles
 

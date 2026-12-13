@@ -1,11 +1,38 @@
 # Session reports
 
 One report per **group work session**. A work period that can span several days and include several members.
-Each report says what was done, by whom, what was decided, and what comes next. Reports are drafted at the end of a
-session when the team agrees (agents use the skill `session-report`) and edited by a member before they're committed.
+Each report is about one page: what we did, what was decided, and what comes next. Members write it. An agent can
+prepare the draft (skill `session-report`), but fills in only what it can prove and leaves `(fill in)` for the rest.
 
 File name: `session-<n>_<YYYY-MM-DD>_<Title-With-Capitals>.md`,e.g. `session-1_2026-12-04_Repository-Initialization.md`.
-Contributors are listed **inside the report**, not in the file name.
+Who took part is listed **inside the report**, not in the file name.
+
+**To write one yourself,** copy this:
+
+```markdown
+# Session <n>: <Title>
+
+- **Date:**
+- **Who took part:**
+- **Goal:**
+- **AI used for:**
+
+## What we did
+
+| Topic | Result | Who |
+|---|---|---|
+| | | |
+
+## Decisions
+
+-
+
+## Still open and next steps
+
+- [ ]
+```
+
+Keep it fair: write results, not stories. In "Who", use initials in alphabetical order.
 
 This README serves for easier navigation for **everyone**, to see *what each file in this folder is* 
 
