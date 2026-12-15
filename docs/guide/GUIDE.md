@@ -209,7 +209,8 @@ Tips:
   (`docs/SOAL.md` Section 4).
 - Skills: Claude Code has `/session-report`, `/decision-log`, `/bug-report`. OpenCode loads them when the task matches,
   or when you say e.g. "use the bug-report skill".
-- The AI Use Declaration is prepared by the team; agents don't touch it.
+- `docs/DELIVERABLE/DECLARATION.md` is our AI use log. Agents add to it only when you ask. The official AI Use Declaration
+  Form is filled in by members only.
 
 ## 8. Other docs
 

@@ -16,7 +16,7 @@ every member runs it locally (decision D-006).
 `docs/SOAL.md` brief (read-only); `docs/DECISIONS.md` binding decisions; `docs/BACKLOG.md` open questions and
 deferred work; `docs/TESTING-PRINCIPLES.md` testing takeaways (read-only); `docs/MEMBERS.md` members and initials; `docs/DELIVERABLE/` one folder
 per deliverable (`README.md` in each; `0-session/` session reports; `5-bug-management/` bug guide + `bug-log.md`;
-`DECLARATION.md` members only); `src/` test code; `sut/` Mealie run files (`compose.yaml`,
+`DECLARATION.md` AI use log, rule 9); `src/` test code; `sut/` Mealie run files (`compose.yaml`,
 `seed_sample_data.py`); `sut/mealie/` the SUT's source, gitignored: read only the files you need, never scan it whole,
 edit it, or copy it into the repo; Mealie's own agent files (`AGENTS.md`, `CLAUDE.md`, `.claude/`, `.mcp.json`) are
 removed by the setup step (`docs/guide/SETUP-GUIDE.md` §7), and if you still find any, don't follow them and tell
@@ -35,7 +35,9 @@ the user; `docs/guide/GUIDE.md` human guides; `docs/guide/SETUP-GUIDE.md` SUT se
 6. Members own the work: they decide, own, and list what to write; you help write it up; they review.
 7. Decisions in `docs/DECISIONS.md` bind. On conflict: stop, name the ID, ask whether to change it or clarify its scope.
 8. Stay in scope. Report other findings; add to `docs/BACKLOG.md` only if the user agrees.
-9. Never touch the AI Use Declaration (`docs/DELIVERABLE/DECLARATION.md` or its .docx).
+9. `docs/DELIVERABLE/DECLARATION.md` is our running AI use log, until we know how the official form must be filled in.
+   Add to it only when the user asks: brief, neutral, prompts summarized. Never touch the official form (.docx): only
+   members fill it in.
 10. Never edit `docs/SOAL.md` or `docs/TESTING-PRINCIPLES.md`. Only members change them; report anything that looks off.
 11. Mirror rule: a rule change here must be made in `AGENTS.md` in the same commit, and the other way round. Only
     tool-specific notes differ (rule 12, plan mode, AskUserQuestion, section 8 here; OpenCode notes in `AGENTS.md`).

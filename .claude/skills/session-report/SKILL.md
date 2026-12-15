@@ -76,5 +76,6 @@ unless the user asks.
 
 ## Never
 
-- Never touch `docs/DELIVERABLE/DECLARATION.md`.
+- Never add to `docs/DELIVERABLE/DECLARATION.md` (our AI use log) unless the user asks, and never touch the official form
+  (.docx).
 - Never invent work, commits, or results that didn't happen.

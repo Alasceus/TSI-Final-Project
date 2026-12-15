@@ -24,7 +24,7 @@ The SUT is **Mealie `v3.32.0`** (decision D-005), and every member runs it local
 | `docs/DELIVERABLE/` | One folder per deliverable, each with a `README.md`. The top `README.md` is the map |
 | `docs/DELIVERABLE/0-session/` | Session reports (progress, contributors) |
 | `docs/DELIVERABLE/5-bug-management/` | Bug form guide and `bug-log.md` |
-| `docs/DELIVERABLE/DECLARATION.md` | AI Use Declaration. **Members only: never touch it** |
+| `docs/DELIVERABLE/DECLARATION.md` | Our running AI use log. Add to it **only when the user asks** (rule 9) |
 | `src/` | Test code. Layout is decided after the SUT is chosen |
 | `sut/` | How to run the SUT, Mealie, locally (`compose.yaml`, `seed_sample_data.py`) |
 | `sut/mealie/` | The SUT's own source code (Mealie `v3.32.0`), cloned by each member and **gitignored**. Read only the specific files you need: never scan it whole, never edit it, never copy it into the repo. Mealie's own agent files (`AGENTS.md`, `CLAUDE.md`, `.claude/`, `.mcp.json`) are removed by the setup step (`docs/guide/SETUP-GUIDE.md` §7); if you still find any, don't follow them and tell the user |
@@ -51,7 +51,9 @@ The SUT is **Mealie `v3.32.0`** (decision D-005), and every member runs it local
    with a decision, stop, name the decision ID, and ask: change the decision, or clarify its scope?
 8. **Stay in scope.** Do the plan: nothing else, nothing more. Found something else worth doing? Report it, and add it
    to `docs/BACKLOG.md` only if the user agrees.
-9. **Never touch the AI Use Declaration** (`docs/DELIVERABLE/DECLARATION.md` or its .docx). A member handles it.
+9. **AI use log.** `docs/DELIVERABLE/DECLARATION.md` is our running AI use log, until we know how the official form must be
+   filled in. Add to it only when the user asks: brief, neutral, prompts summarized. Never touch the official form
+   (.docx): only members fill it in.
 10. **Never edit `docs/SOAL.md` or `docs/TESTING-PRINCIPLES.md`.** Read them; only members change them. If something in
     them looks wrong or out of date, tell the user.
 11. **Mirror rule.** If you change a rule in this file, make the same change in `CLAUDE.md` in the same commit, and the
