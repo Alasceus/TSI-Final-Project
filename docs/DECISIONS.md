@@ -16,7 +16,7 @@ Significant, project-level decisions. **Decisions bind everyone**, both members 
 | ID | Title | Status |
 |---|---|---|
 | D-001 | Bug tracking in our GitHub Issues + bug log | Accepted |
-| D-002 | Collaboration: branch, pull request, enforced review | Accepted (revised 2026-12-05) |
+| D-002 | Collaboration: branch, pull request, enforced review | Accepted (revised 2026-12-14) |
 | D-003 | Bug report form v1 | Accepted (revised 2026-12-05) |
 | D-004 | Severity and priority scale (1–5 with names, RPN) | Accepted |
 | D-005 | SUT is Mealie v3.32.0 | Accepted |
@@ -43,7 +43,10 @@ Significant, project-level decisions. **Decisions bind everyone**, both members 
 
 - **Date:** 2026-12-04
 - **Status:** Accepted
-- **Decided by:** Alasceus
+- **Decided by:** Jason Cornelio Effendi / @Alasceus, Jessen Prawira Kwee / @jessp69, Bryan Alexander Widjaja /
+  @bryasnew, William Reynold Pramudya / @wilrey7
+- **Revised:** 2026-12-14 by Jason Cornelio Effendi / @Alasceus. Was: "Decided by" named only @Alasceus. Now: all four
+  members, because the review workflow was a group decision. The rules themselves are unchanged.
 - **Revised:** 2026-12-05 by Jason Cornelio Effendi / @Alasceus. Was: a team agreement only, with nothing enforced
   and no setup phase. Now: a setup phase first, then review enforced by GitHub.
 - **Decision:** Each task is done on its own short-lived branch and merged into `main` through a pull request.
