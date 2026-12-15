@@ -7,7 +7,7 @@ prepare the draft (skill `session-report`), but fills in only what it can prove 
 File name: `session-<n>_<YYYY-MM-DD>_<Title-With-Capitals>.md`,e.g. `session-1_2026-12-04_Repository-Initialization.md`.
 Who took part is listed **inside the report**, not in the file name.
 
-**To write one yourself,** copy this:
+ ### Session Report Template:
 
 ```markdown
 # Session <n>: <Title>
@@ -43,4 +43,4 @@ Rule: every file in this folder must be indexed in this table below:
 |---|---|---|---|---|
 | 1 | 2026-12-04 | Repository Initialization | Jason Cornelio Effendi / @Alasceus | [`session-1_2026-12-04_Repository-Initialization.md`](session-1_2026-12-04_Repository-Initialization.md) |
 | 2 | 2026-12-04 | SUT Compatibility Review and Smoke Test | Jason Cornelio Effendi / @Alasceus | [`session-2_2026-12-04_SUT-Compatibility-Review-and-Smoke-Test.md`](session-2_2026-12-04_SUT-Compatibility-Review-and-Smoke-Test.md) |
-| 3 | 2026-12-05 | Decisions, Workflow, and Tool Compatibility | Jason Cornelio Effendi / @Alasceus | [`session-3_2026-12-05_Decisions-Workflow-and-Tool-Compatibility.md`](session-3_2026-12-05_Decisions-Workflow-and-Tool-Compatibility.md) |
+| 3 | 2026-12-05 | Decisions, Workflow, and Tool Compatibility | - Bryan Alexander Widjaja / @bryasnew, <br>- Jason Cornelio Effendi / @Alasceus, <br>- Jessen Prawira Kwee / @jessp69, <br>- William Reynold Pramudya / @wilrey7 | [`session-3_2026-12-05_Decisions-Workflow-and-Tool-Compatibility.md`](session-3_2026-12-05_Decisions-Workflow-and-Tool-Compatibility.md) |
