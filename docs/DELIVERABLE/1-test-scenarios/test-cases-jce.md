@@ -71,6 +71,10 @@ npm.cmd run test:unit -- s1-uf5
 | S2-UF2-TC-5 | Negative number | Negative | Servings: `-1` | Not accepted. | Not accepted; it becomes 0. | Passed |
 | S2-UF2-TC-6 | Yield with text | Positive | Yield: `2`, text: `loaves` | Both are kept as "2 loaves". | Both are kept as "2 loaves". | Passed |
 
+```bash
+npm.cmd run test:unit -- s2-uf2
+```
+
 ---
 
 ## S3-UF7 Create missing food
@@ -89,11 +93,15 @@ npm.cmd run test:unit -- s1-uf5
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S3-UF7-TC-1 | New food | Positive | `daun pandan` | The food is created and linked to the ingredient. | - | Not run |
-| S3-UF7-TC-2 | Same missing food twice | Positive | `daun pandan` in two ingredients | The food is created once; both ingredients use it. | - | Not run |
-| S3-UF7-TC-3 | Different capital letters | Positive | `Daun Pandan` and `daun pandan` | The food is created once; both ingredients use it. | - | Not run |
-| S3-UF7-TC-4 | Add as another name | Positive | `daun bawang` for the food "green onion" | The name is added to "green onion"; no new food is created. | - | Not run |
-| S3-UF7-TC-5 | No permission | Negative | The server refuses the new food | An error is shown; the food is still marked as missing. | - | Not run |
+| S3-UF7-TC-1 | New food | Positive | `daun pandan` | The food is created and linked to the ingredient. | The food is created and linked to the ingredient. | Passed |
+| S3-UF7-TC-2 | Same missing food twice | Positive | `daun pandan` in two ingredients | The food is created once; both ingredients use it. | The food is created once; both ingredients use it. | Passed |
+| S3-UF7-TC-3 | Different capital letters | Positive | `Daun Pandan` and `daun pandan` | The food is created once; both ingredients use it. | The food is created once; both ingredients use it. | Passed |
+| S3-UF7-TC-4 | Add as another name | Positive | `daun bawang` for the food "green onion" | The name is added to "green onion"; no new food is created. | The name is added to "green onion"; no new food is created. | Passed |
+| S3-UF7-TC-5 | No permission | Negative | The server refuses the new food | An error is shown; the food is still marked as missing. | An error is shown; the food is still marked as missing. | Passed |
+
+```bash 
+npm.cmd run test:unit -- s3-uf7
+```
 
 ---
 
