@@ -36,12 +36,12 @@
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S1-UF5-TC-1 | Too short | Negative | `Ab1!x` | Weak | - | Not run |
-| S1-UF5-TC-2 | Contains a common word | Negative | `MyPassword123!` | Weak | - | Not run |
-| S1-UF5-TC-3 | Only lowercase letters | Negative | `abcdefgh` | Weak | - | Not run |
-| S1-UF5-TC-4 | Letters and digits | Positive | `Nasi1234` | Good | - | Not run |
-| S1-UF5-TC-5 | Longer, with a symbol | Positive | `NasiGoreng88!` | Strong | - | Not run |
-| S1-UF5-TC-6 | Long, with every kind of character | Positive | `Kopi-Susu_2026-Enak!` | Very Strong | - | Not run |
+| S1-UF5-TC-1 | Too short | Negative | `Ab1!x` | Weak | Weak | Passed |
+| S1-UF5-TC-2 | Contains a common word | Negative | `MyPassword123!` | Weak | Weak | Passed |
+| S1-UF5-TC-3 | Only lowercase letters | Negative | `abcdefgh` | Weak | Weak | Passed |
+| S1-UF5-TC-4 | Letters and digits | Positive | `Nasi1234` | Good | Good | Passed |
+| S1-UF5-TC-5 | Longer, with a symbol | Positive | `NasiGoreng88!` | Strong | Strong | Passed |
+| S1-UF5-TC-6 | Long, with every kind of character | Positive | `Kopi-Susu_2026-Enak!` | Very Strong | Very Strong | Passed |
 
 ---
 
