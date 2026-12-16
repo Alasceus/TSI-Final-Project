@@ -121,11 +121,15 @@ npm.cmd run test:unit -- s3-uf7
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S4-UB7-TC-1 | One recipe fits | Positive | Rule: only soup; 1 soup recipe | That recipe is returned. | - | Not run |
-| S4-UB7-TC-2 | Several recipes fit | Positive | Rule: only soup; 3 soup recipes | One of the 3 soup recipes is returned. | - | Not run |
-| S4-UB7-TC-3 | No recipe fits | Negative | Rule: only soup; no soup recipe | No recipe is returned, and a message says so. | - | Not run |
-| S4-UB7-TC-4 | No rules | Positive | No rules; 3 recipes | One of the 3 recipes is returned. | - | Not run |
-| S4-UB7-TC-5 | Meal for the whole week | Positive | Rule: only soup on Mondays; a whole-week meal | The Monday rule is not used. | - | Not run |
+| S4-UB7-TC-1 | One recipe fits | Positive | Rule: only soup; 1 soup recipe | That recipe is returned. | That recipe is returned. | Passed |
+| S4-UB7-TC-2 | Several recipes fit | Positive | Rule: only soup; 3 soup recipes | One of the 3 soup recipes is returned. | One of the 3 soup recipes is returned. | Passed |
+| S4-UB7-TC-3 | No recipe fits | Negative | Rule: only soup; no soup recipe | No recipe is returned, and a message says so. | No recipe is returned; the message is "No recipes match your rules". | Passed |
+| S4-UB7-TC-4 | No rules | Positive | No rules; 3 recipes | One of the 3 recipes is returned. | One of the 3 recipes is returned. | Passed |
+| S4-UB7-TC-5 | Meal for the whole week | Positive | Rule: only soup on Mondays; a whole-week meal | The Monday rule is not used. | The Monday rule is not used. | Passed |
+
+```bash 
+npm.cmd run test:unit:backend -- -k s4_ub7
+```
 
 ---
 
@@ -145,10 +149,14 @@ npm.cmd run test:unit -- s3-uf7
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S5-UB9-TC-1 | AI on, clean-up on | Positive | Main provider set; setting on | The AI step runs, and the recipe is returned. | - | Not run |
-| S5-UB9-TC-2 | AI on, clean-up off | Positive | Main provider set; setting off | The AI step does not run; the recipe is unchanged. | - | Not run |
-| S5-UB9-TC-3 | AI off | Negative | No main provider; setting on | The AI step does not run; the recipe is unchanged. | - | Not run |
-| S5-UB9-TC-4 | AI fails | Negative | Main provider set; setting on; the AI gives an error | The recipe is kept as it was imported. | - | Not run |
+| S5-UB9-TC-1 | AI on, clean-up on | Positive | Main provider set; setting on | The AI step runs, and the recipe is returned. | The AI step runs, and the recipe is returned. | Passed |
+| S5-UB9-TC-2 | AI on, clean-up off | Positive | Main provider set; setting off | The AI step does not run; the recipe is unchanged. | The AI step does not run; the recipe is unchanged. | Passed |
+| S5-UB9-TC-3 | AI off | Negative | No main provider; setting on | The AI step does not run; the recipe is unchanged. | The AI step does not run; the recipe is unchanged. | Passed |
+| S5-UB9-TC-4 | AI fails | Negative | Main provider set; setting on; the AI gives an error | The recipe is kept as it was imported. | The recipe is kept as it was imported. | Passed |
+
+```bash 
+npm.cmd run test:unit:backend -- -k s5_ub9
+```
 
 ---
 
@@ -171,6 +179,8 @@ npm.cmd run test:unit -- s3-uf7
 | S4-API2-TC-2 | No recipe fits the rule | Negative | 1. Create the rule "only dessert on Tuesdays".<br>2. Ask for a random dish for a Tuesday. | Refused (404), with a message that no recipe fits. | - | Not run |
 | S4-API2-TC-3 | Rule is for another day | Positive | 1. Keep the rule "only dessert on Tuesdays".<br>2. Ask for a random dish for a Wednesday. | Accepted (200); a dish is returned. | - | Not run |
 | S4-API2-TC-4 | Not logged in | Negative | Ask for a random dish without logging in. | Refused (401). | - | Not run |
+
+Import `src/jce/s4-api2-random-dish.postman_collection.json` into Postman and run the collection.
 
 ---
 
@@ -195,6 +205,10 @@ npm.cmd run test:unit -- s3-uf7
 | S1-PLW3-TC-4 | Different passwords | Negative | Fill in the form correctly, except for the confirmation: `Nasi12345` instead of `Nasi1234`. | "Password must match" is shown; "Next" is off. | - | Not run |
 | S1-PLW3-TC-5 | Everything corrected | Positive | 1. Correct every field.<br>2. Select "Next". | No messages are left; the confirmation page shows the entered details. | - | Not run |
 
+```bash
+npm.cmd run test:browser -- s1-plw3
+```
+
 ---
 
 ## S3-PLW1 Review parsed ingredients
@@ -216,6 +230,10 @@ npm.cmd run test:unit -- s3-uf7
 | S3-PLW1-TC-2 | Create the missing food | Positive | In the review, choose "Create missing food". | The food is created and no longer marked as missing. | - | Not run |
 | S3-PLW1-TC-3 | Correct an amount | Positive | 1. Change the amount of `daun pandan` from 3 to 2.<br>2. Finish the review. | The final overview shows 2 tbsp daun pandan. | - | Not run |
 | S3-PLW1-TC-4 | Save and reload | Positive | 1. Save the recipe.<br>2. Reload the page. | Amount, unit and food are separate and unchanged for all three ingredients. | - | Not run |
+
+```bash
+npm.cmd run test:browser -- s3-plw1
+```
 
 ---
 
