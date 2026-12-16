@@ -175,10 +175,10 @@ npm.cmd run test:unit:backend -- -k s5_ub9
 
 | Test Case ID | Test case | Type | Test steps | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S4-API2-TC-1 | Rule is followed | Positive | 1. Create the rule "only soup on Mondays".<br>2. Ask for a random dish for a Monday, 5 times. | Accepted (200) each time; every dish has the tag "soup". | - | Not run |
-| S4-API2-TC-2 | No recipe fits the rule | Negative | 1. Create the rule "only dessert on Tuesdays".<br>2. Ask for a random dish for a Tuesday. | Refused (404), with a message that no recipe fits. | - | Not run |
-| S4-API2-TC-3 | Rule is for another day | Positive | 1. Keep the rule "only dessert on Tuesdays".<br>2. Ask for a random dish for a Wednesday. | Accepted (200); a dish is returned. | - | Not run |
-| S4-API2-TC-4 | Not logged in | Negative | Ask for a random dish without logging in. | Refused (401). | - | Not run |
+| S4-API2-TC-1 | Rule is followed | Positive | 1. Create the rule "only soup on Mondays".<br>2. Ask for a random dish for a Monday, 5 times. | Accepted (200) each time; every dish has the tag "soup". | Accepted (200) each time; every dish has the tag "soup". | Passed |
+| S4-API2-TC-2 | No recipe fits the rule | Negative | 1. Create the rule "only dessert on Tuesdays".<br>2. Ask for a random dish for a Tuesday. | Refused (404), with a message that no recipe fits. | Refused (404); the message is "No recipes match your rules". | Passed |
+| S4-API2-TC-3 | Rule is for another day | Positive | 1. Keep the rule "only dessert on Tuesdays".<br>2. Ask for a random dish for a Wednesday. | Accepted (200); a dish is returned. | Accepted (200); a dish is returned. | Passed |
+| S4-API2-TC-4 | Not logged in | Negative | Ask for a random dish without logging in. | Refused (401). | Refused (401). | Passed |
 
 Import `src/jce/s4-api2-random-dish.postman_collection.json` into Postman and run the collection.
 
@@ -206,7 +206,7 @@ Import `src/jce/s4-api2-random-dish.postman_collection.json` into Postman and ru
 | S1-PLW3-TC-5 | Everything corrected | Positive | 1. Correct every field.<br>2. Select "Next". | No messages are left; the confirmation page shows the entered details. | No messages are left; the confirmation page shows the entered details. | Passed |
 
 ```bash
-npm.cmd run test:browser -- s1-plw3
+npm.cmd run test:browser -- s1-plw3 --headed
 ```
 
 ---
@@ -232,7 +232,7 @@ npm.cmd run test:browser -- s1-plw3
 | S3-PLW1-TC-4 | Save and reload | Positive | 1. Save the recipe.<br>2. Reload the page. | Amount, unit and food are separate and unchanged for all three ingredients. | Amount, unit and food are separate and unchanged for all three ingredients. | Passed |
 
 ```bash
-npm.cmd run test:browser -- s3-plw1
+npm.cmd run test:browser -- s3-plw1 --headed
 ```
 
 ---
