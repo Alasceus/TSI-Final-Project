@@ -15,7 +15,7 @@ Record of AI use in this project, kept until the official AI Use Declaration For
 | 3 | 2026-12-05 to 2026-12-06 | Recording of group decisions; compatibility check of testing tools     | Execution of the tool checks (no test scenario or cases, dry run only); drafting of decision entries, guides and the Mealie map | Decisions log, guides on mealie's features |
 | - | 2026-12-10 to 2026-12-13 | Alignment with the clarified requirements; review of scenario ideas | Revision of document wording, and discuss the basis for the Test Scenario split; comparison of scenario ideas with Mealie's source code | changes on `docs/SOAL.md` Section 7, testing notes |
 | 4 | 2026-12-14 to 2026-12-15 | Options for unit, API and Playwright tests; documentation and review of the selected scenarios | Listing of options; drafting of scenario descriptions, test steps, test data and expected results | Deliverable 1 |
-| 5 | 2026-12-16 | Completion of Deliverable 1; drafting and shortening of Deliverables 2 and 3; light setup of the test tools | Drafting of the level analysis, test techniques, justifications and decision entry; setup and trial of the tools; four example scripts | Deliverables 1 to 3, `tools/`, decision D-007 |
+| 5 | 2026-12-16 | Completion of Deliverable 1; drafting and shortening of Deliverables 2 and 3; light setup of the test tools | Drafting of the level analysis, test techniques, justifications based on the team's discussions and decision entry; setup and trial of the tools; four example scripts | Deliverables 1 to 3, `tools/`, decision D-007 |
 
 ## Division of work: Deliverable 1
 
@@ -27,13 +27,13 @@ Record of AI use in this project, kept until the official AI Use Declaration For
 
 | Group members | AI |
 |---|---|
-| Choice of modular automation, the four tools and experience-based manual testing; selection of the content to keep | Assignment of techniques to the scenarios; drafting of the text and justifications |
+| Choice of modular automation, the four tools and experience-based manual testing; selection of the content to keep | Assignment of techniques to the scenarios; drafting of the text and justifications based on the discussion |
 
 ## Other AI use
 
 | Member | Purpose | Tool |
 |---|---|---|
-| BAW, JPK, WRP | General questions, learning, Mealie setup and feature exploration. No output was added to this repository | Claude Chat, Gemini, OpenCode  |
-| JCE | Learning about automated testing and Mealie's AI features | Claude Code |
+| BAW, JPK, WRP | General questions, learning, Mealie setup and feature exploration.  | Claude Chat, Gemini, OpenCode  |
+| JCE | Questioning about automated testing and Mealie's AI features from the code | Claude Code |
 
 

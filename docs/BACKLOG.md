@@ -4,7 +4,7 @@ Open questions and deferred work. Add new items with the next free `B-###` (numb
 is resolved, set its status to **Done** and say where the answer went, in plain words (for example, "decided in
 D-005, SUT choice"). When you mention an item elsewhere, say what it is next to its number.
 
-## To confirm with the professor
+## To confirm 
 
 | ID | Question | Why it matters | Status |
 |---|---|---|---|
