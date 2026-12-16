@@ -21,7 +21,8 @@ Plain guides for the team. (AI agents have their own rules in `AGENTS.md` and `C
 | `docs/TESTING-PRINCIPLES.md` | Testing concepts from the lectures, in plain words |
 | `docs/MEMBERS.md` | Team members |
 | `docs/DELIVERABLE/` | One folder per deliverable: this is what the professor reviews |
-| `src/` | Test code |
+| `src/` | Test scripts, one folder per tester. `README.md` says how to run them and what each one tests |
+| `tools/` | Test tools: installation and settings |
 | `.github/` | Bug report form and pull request template (used by the GitHub website) |
 | `AGENTS.md`, `CLAUDE.md` | Rules for AI agents (OpenCode reads `AGENTS.md`, Claude Code reads `CLAUDE.md`) |
 
