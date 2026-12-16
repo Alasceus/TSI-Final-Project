@@ -1,0 +1,28 @@
+{
+  "name": "tsi-final-project-tests",
+  "private": true,
+  "type": "module",
+  "description": "Versions of Vitest and Playwright for the group's test scripts. See tools/README.md.",
+  "scripts": {
+    "postinstall": "playwright install ffmpeg",
+    "test:unit": "vitest run --config tools/vitest.config.ts",
+    "test:unit:coverage": "vitest run --config tools/vitest.config.ts --coverage",
+    "test:unit:backend": "docker compose -f tools/pytest/compose.yaml run --rm pytest",
+    "test:browser": "playwright test --config tools/playwright.config.ts",
+    "report:browser": "playwright show-report test-results/browser-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@vitejs/plugin-vue": "6.0.11",
+    "@vitest/coverage-v8": "4.1.12",
+    "@vue/test-utils": "2.5.1",
+    "@vueuse/core": "12.8.2",
+    "jsdom": "29.1.1",
+    "sse.js": "2.8.0",
+    "unplugin-auto-import": "21.1.0",
+    "vitest": "4.1.12",
+    "vue": "3.5.45",
+    "vue-i18n": "11.4.20",
+    "vuetify": "4.3.3"
+  }
+}

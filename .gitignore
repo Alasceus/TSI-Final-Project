@@ -12,4 +12,10 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
-# Tool folders (node_modules/, .venv/, test reports) get added here when the tools are set up.
+# Test tools and their output
+node_modules/
+test-results/
+.env
+__pycache__/
+.pytest_cache/
+.coverage

@@ -5,7 +5,7 @@
 > It assumes nothing is installed yet and starts by checking what you already have.
 >
 > Labels used below: **measured** (we ran it), **official** (from the vendor's docs), **not tested by us**.
-> Last updated 2026-12-05.
+> Last updated 2026-12-16.
 
 Contents:
 
@@ -33,8 +33,8 @@ What each kind of test needs:
 | Test | Needs |
 |---|---|
 | API tests (e.g. Postman) and browser tests (e.g. Playwright) | Only a running Mealie at `http://localhost:9925` |
-| Frontend unit tests (Vitest) | Mealie's source, Node and pnpm (steps come in section 9) |
-| Backend unit and integration tests (pytest) | Mealie's source, and Linux or WSL2 (expected, **not tested by us** yet; section 9) |
+| Frontend unit tests (Vitest) | Mealie's source and Node.js (section 9) |
+| Backend unit tests (pytest) | Docker and the Mealie image you already have (section 9) |
 
 ## 2. Which path to follow
 
@@ -259,10 +259,12 @@ and password as they are: the seed script logs in with them.
 
 ## 9. Testing tools
 
-Not set up yet. The tool choice is still open (backlog item B-006, testing tools). `docs/SOAL.md` §7 names
-Playwright, Selenium, Appium, or Katalon for the frontend, pytest, Vitest, or Jest for the backend, and Postman for
-the API. The backend and frontend unit-test setup is checked in the next smoke test, and its steps will be added
-here. On Windows, backend tests are expected to need an Ubuntu distribution in WSL (**not tested by us** yet).
+We use Vitest, Pytest, Postman and Playwright (decision D-007, test structure and tools). The installation, a check for
+each tool and common problems are in [`tools/README.md`](../../tools/README.md). It needs Node.js and the Postman app, and
+downloads about 240 MB (**measured** on Windows, without Postman). Backend tests run in Docker, so Ubuntu in WSL isn't
+needed.
+
+Your Mealie and its data stay as they are. **Before testing S1 to S4, switch AI off** in Mealie.
 
 ## 10. Good to know
 
@@ -281,7 +283,7 @@ here. On Windows, backend tests are expected to need an Ubuntu distribution in W
   to free the memory.
 - **Docker's disk file grows** and doesn't shrink on its own. On Windows you can move it to another drive in Docker
   Desktop > Settings > Resources > Advanced.
-- **Not counted above:** test tools (Python packages, `node_modules`, Playwright browsers) can add several GB.
+- **Not counted above:** the test tools, about 240 MB without Postman (section 9).
 
 ### Rules that keep our results comparable
 
@@ -289,8 +291,9 @@ here. On Windows, backend tests are expected to need an Ubuntu distribution in W
   won't reproduce for others. Upgrading is a team decision (decision D-005).
 - **Mealie stays on `127.0.0.1`.** The default login is public knowledge, so `sut/compose.yaml` only lets your own
   computer reach Mealie.
-- **Out of test scope:** Mealie's AI features (they need paid API keys) and recipe scraping from websites (depends on
-  the internet, slow to repeat). Recipe pictures in the sample data are also downloaded from the internet.
+- **Tests that need more than Mealie:** the AI features (S5) need an AI provider and are tested by hand only above unit
+  level. Importing from a website (S2) needs the internet. Recipe pictures in the sample data are also downloaded from
+  the internet.
 
 ### When something goes wrong
 
