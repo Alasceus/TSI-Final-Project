@@ -60,8 +60,22 @@ The results, screenshots and videos are saved in `test-results/`. The next run r
 | `tools/playwright.config.ts` | Settings of Playwright |
 | `tools/.env.example` | Empty form for the Mealie login |
 
+## Backend tests with Pytest
+
 Pytest runs in Docker because it needs Mealie's backend, with Python 3.14 and all its packages. The Mealie image already contains
-them. The tests do not use the running Mealie or its data.
+them. For each run, Docker starts a temporary container from this image, and Pytest calls Mealie's functions directly. The
+container is removed afterwards. The running Mealie and its data are not used.
+
+1. Start Docker.
+2. Save the script in `src/<initials>/`. The name starts with the scenario ID and uses `_`, such as `s5_ub1_provider_fields.py`.
+   Pytest does not find other names.
+3. Run only this scenario:
+
+   ```bash
+   npm run test:unit:backend -- -k s5_ub1
+   ```
+
+Without Node.js, the command is `docker compose -f tools/compose.yaml run --rm pytest -k s5_ub1`.
 
 ## Temporary Mealie for S1-MAN1
 
