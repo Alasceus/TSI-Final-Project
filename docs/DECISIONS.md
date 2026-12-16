@@ -21,6 +21,7 @@ Significant, project-level decisions. **Decisions bind everyone**, both members 
 | D-004 | Severity and priority scale (1–5 with names, RPN) | Accepted |
 | D-005 | SUT is Mealie v3.32.0 | Accepted |
 | D-006 | Full setup for all | Accepted |
+| D-007 | Test structure, modular automation and four test tools | Accepted |
 
 ---
 
@@ -153,3 +154,21 @@ Significant, project-level decisions. **Decisions bind everyone**, both members 
   member's setup breaks.
 - **Scope:** Running Mealie, API tests and browser tests. Backend unit tests are expected to need Linux or WSL2; this
   is still unverified and is checked in the next smoke test.
+
+### D-007: Test structure, modular automation and four test tools
+
+- **Date:** 2026-12-16
+- **Status:** Accepted
+- **Decided by:** Jason Cornelio Effendi / @Alasceus, Jessen Prawira Kwee / @jessp69, Bryan Alexander Widjaja /
+  @bryasnew, William Reynold Pramudya / @wilrey7
+- **Decision:** Five big scenarios (S1 to S5), each one test suite, run in the order S1 to S5.
+  - **Split:** each member has 5 unit scenarios, 1 API scenario, at least 1 Playwright scenario and at least 1 big scenario
+    to test by hand. S5 (AI Features) is tested by hand only above unit level.
+  - **Technique:** modular automation, one script per scenario.
+  - **Tools:** Vitest, Pytest, Postman and Playwright.
+  - **Expected results** say what a user expects, even if Mealie does something else.
+- **Why:** It follows a user's journey, and each scenario has one tester. The tools are named in the project brief, work with
+  Mealie, and install with about 240 MB (measured on Windows, without Postman).
+- **Alternatives considered:** Selenium, and Pytest with HTTPX for the API. Both worked in our check on 2026-12-05.
+- **Scope:** Deliverables 1 to 4. Scripts: `src/README.md`. Installation: `tools/README.md`. Resolves backlog items B-006
+  (testing tools), B-009 (test case and scenario templates) and B-010 (`src/` layout).
