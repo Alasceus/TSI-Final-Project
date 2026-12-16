@@ -1,8 +1,8 @@
 # Test Scenarios
 
-**System under test:** Mealie `v3.32.0`, **Version:** 1.0, **Date:** 2026-12-15
+**System under test:** Mealie `v3.32.0`, **Version:** 1.1, **Date:** 2026-12-16
 
-The approach, test levels and work split are in [`README.md`](README.md). The test cases are in one file per PIC; select an
+The approach, test levels and work split are in [`README.md`](README.md). The test cases are in one file per tester; select an
 ID to open its test cases.
 
 | ID | Big scenario | Unit | API | Playwright | Manual |
@@ -20,7 +20,7 @@ ID to open its test cases.
 | Field | Details |
 |---|---|
 | **Scenario ID** | S1 |
-| **PIC** | BAW, JCE, JPK, WRP |
+| **Tester** | BAW, JCE, JPK, WRP |
 | **Test scenario** | Verify that a new user can get an account, sees clear errors for wrong input, and can log in. |
 | **Preconditions** | - Mealie is running.<br>- An admin account exists.<br>- The admin has made an invite link. |
 | **Test steps** | 1. Open the invite link.<br>2. Fill in the account details.<br>3. Confirm and submit.<br>4. Log in with the new account. |
@@ -32,7 +32,7 @@ ID to open its test cases.
 
 ### S1 scenarios
 
-| ID | Name | Test scenario | Level | Test cases | PIC |
+| ID | Name | Test scenario | Level | Test cases | Tester |
 |---|---|---|---|---|---|
 | [S1-UF1](test-cases-wrp.md#s1-uf1-required-fields) | Required fields | Verify that a required sign-up field is accepted only when it has real text, and that an empty field or one with only spaces is refused with a message. | Unit, frontend | 4 | WRP |
 | [S1-UF2](test-cases-jpk.md#s1-uf2-email-format) | Email format | Verify that the sign-up form accepts an email only when it has a complete format (name, @, domain and ending), and shows a message for any other text. | Unit, frontend | 6 | JPK |
@@ -49,7 +49,7 @@ ID to open its test cases.
 | Field | Details |
 |---|---|
 | **Scenario ID** | S2 |
-| **PIC** | BAW, JCE, JPK, WRP |
+| **Tester** | BAW, JCE, JPK, WRP |
 | **Test scenario** | Verify that a recipe can be created by hand or imported, with the right data. |
 | **Preconditions** | - The user is logged in.<br>- AI is off.<br>- Seed data is loaded. |
 | **Test steps** | 1. Create a recipe by name.<br>2. Fill in the details and add a photo.<br>3. Save the recipe.<br>4. Import recipes from pasted data, a website link and the bulk importer.<br>5. Open each recipe and check it. |
@@ -61,10 +61,10 @@ ID to open its test cases.
 
 ### S2 scenarios
 
-| ID | Name | Test scenario | Level | Test cases | PIC |
+| ID | Name | Test scenario | Level | Test cases | Tester |
 |---|---|---|---|---|---|
 | [S2-UF2](test-cases-jce.md#s2-uf2-servings-and-yield) | Servings and yield | Verify that the servings and yield fields keep whole numbers, decimals, zero and empty values as entered, and do not accept a negative number. | Unit, frontend | 6 | JCE |
-| [S2-UB4](test-cases-baw.md#s2-ub4-ingredient-amount) | Ingredient amount | Verify that an ingredient amount is kept as entered up to 3 decimals, is rounded after that, may be empty, and cannot be negative. | Unit, backend | 5 | BAW |
+| [S2-UB4](test-cases-baw.md#s2-ub4-ingredient-amount) | Ingredient amount | Verify that an ingredient amount is kept as entered up to 3 decimals, is rounded after that, may be empty, and cannot be negative. | Unit, backend | 7 | BAW |
 | [S2-UB7](test-cases-wrp.md#s2-ub7-cleaning-imported-data) | Cleaning imported data | Verify that servings, yield, time and tags from a website end up in the right recipe fields in a readable form, and that missing data does not cause an error. | Unit, backend | 6 | WRP |
 | [S2-UF8](test-cases-jpk.md#s2-uf8-website-link) | Website link | Verify that the import page accepts only a full website link that starts with http or https, and shows a message for any other text. | Unit, frontend | 6 | JPK |
 | [S2-API4](test-cases-baw.md#s2-api4-photo-upload) | Photo upload | Verify that the server saves a supported photo to a recipe, refuses files that are not photos even when they are renamed, and keeps the earlier photo after a refusal. | Integration, API | 5 | BAW |
@@ -79,7 +79,7 @@ ID to open its test cases.
 | Field | Details |
 |---|---|
 | **Scenario ID** | S3 |
-| **PIC** | BAW, JCE, JPK, WRP |
+| **Tester** | BAW, JCE, JPK, WRP |
 | **Test scenario** | Verify that a saved recipe can be changed safely, and that its ingredient text becomes amount, unit and food. |
 | **Preconditions** | - A recipe with plain text ingredients exists.<br>- AI is off.<br>- A second account exists that is not an admin. |
 | **Test steps** | 1. Open the recipe and parse its ingredients.<br>2. Review the uncertain ingredients and create missing foods.<br>3. Save the recipe.<br>4. Lock the recipe and try to edit it with the second account.<br>5. Leave a comment. |
@@ -91,7 +91,7 @@ ID to open its test cases.
 
 ### S3 scenarios
 
-| ID | Name | Test scenario | Level | Test cases | PIC |
+| ID | Name | Test scenario | Level | Test cases | Tester |
 |---|---|---|---|---|---|
 | [S3-UB1](test-cases-wrp.md#s3-ub1-amounts-and-fractions) | Amounts and fractions | Verify that the Brute Parser reads the amount at the start of an ingredient correctly when it is written as a whole number, a fraction, a mixed number or a number with a comma. | Unit, backend | 6 | WRP |
 | [S3-UB2](test-cases-baw.md#s3-ub2-text-in-brackets) | Text in brackets | Verify that the Brute Parser moves text in brackets to the note and still reads the right amount, unit and food, wherever the brackets are. | Unit, backend | 5 | BAW |
@@ -108,7 +108,7 @@ ID to open its test cases.
 | Field | Details |
 |---|---|
 | **Scenario ID** | S4 |
-| **PIC** | BAW, JCE, JPK, WRP |
+| **Tester** | BAW, JCE, JPK, WRP |
 | **Test scenario** | Verify that a user can plan meals for a week and turn them into a shopping list with the right amounts. |
 | **Preconditions** | - At least 3 recipes with parsed ingredients exist.<br>- Two shopping lists exist.<br>- AI is off. |
 | **Test steps** | 1. Open a recipe and change the serving size.<br>2. Add recipes and a random dish to the meal plan.<br>3. Add the week to a shopping list.<br>4. Tick off items on the list.<br>5. Mark a recipe as made. |
@@ -120,7 +120,7 @@ ID to open its test cases.
 
 ### S4 scenarios
 
-| ID | Name | Test scenario | Level | Test cases | PIC |
+| ID | Name | Test scenario | Level | Test cases | Tester |
 |---|---|---|---|---|---|
 | [S4-UB3](test-cases-wrp.md#s4-ub3-merging-items) | Merging items | Verify that two items with the same food become one line with the right total on the shopping list, and that different foods, ticked items and units that do not fit together stay apart. | Unit, backend | 6 | WRP |
 | [S4-UF6](test-cases-baw.md#s4-uf6-planner-rules) | Planner rules | Verify that a planner rule is used only for meals on its own day and meal type, that a rule for any day always counts, and that a whole-week meal ignores rules for one day. | Unit, frontend | 6 | BAW |
@@ -137,7 +137,7 @@ ID to open its test cases.
 | Field | Details |
 |---|---|
 | **Scenario ID** | S5 |
-| **PIC** | BAW, JCE, JPK, WRP |
+| **Tester** | BAW, JCE, JPK, WRP |
 | **Test scenario** | Verify that Mealie reads recipes from text, photos and documents with an AI provider connected. |
 | **Preconditions** | - S1 to S4 are done.<br>- An AI provider and its key are available.<br>- Internet is available. |
 | **Test steps** | 1. Add the AI provider and test the connection.<br>2. Import a recipe from text, a photo and a document.<br>3. Parse ingredients with the AI Parser.<br>4. Check the results.<br>5. Remove the provider. |
@@ -149,9 +149,9 @@ ID to open its test cases.
 
 ### S5 scenarios
 
-| ID | Name | Test scenario | Level | Test cases | PIC |
+| ID | Name | Test scenario | Level | Test cases | Tester |
 |---|---|---|---|---|---|
-| [S5-UB1](test-cases-wrp.md#s5-ub1-provider-fields) | Provider fields | Verify that an AI provider is accepted only when its name, model and key are filled in and its waiting time is not negative. | Unit, backend | 6 | WRP |
+| [S5-UB1](test-cases-wrp.md#s5-ub1-provider-fields) | Provider fields | Verify that an AI provider is accepted only when its name, model and key are filled in and its waiting time is not negative. | Unit, backend | 7 | WRP |
 | [S5-UB5](test-cases-baw.md#s5-ub5-ai-confidence) | AI confidence | Verify that Mealie gives an AI result full confidence when it matches the original ingredient text, and a lower score when the amount, note or food is wrong or missing. | Unit, backend | 5 | BAW |
 | [S5-UB8](test-cases-jpk.md#s5-ub8-very-long-text) | Very long text | Verify that text of up to 100,000 characters is sent to the AI unchanged, that longer text is cut and marked, and that a short text next to a long page is kept in full. | Unit, backend | 4 | JPK |
 | [S5-UB9](test-cases-jce.md#s5-ub9-clean-up-of-normal-imports) | Clean-up of normal imports | Verify that the optional AI step after a normal import runs only when AI and its setting are both on, and that the imported recipe is never lost when the AI fails. | Unit, backend | 4 | JCE |

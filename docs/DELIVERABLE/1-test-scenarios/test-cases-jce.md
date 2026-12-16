@@ -1,6 +1,6 @@
-# Test Cases: JCE
+# Test Cases: Jason Cornelio Effendi
 
-**System under test:** Mealie `v3.32.0`, **Version:** 1.0, **Date:** 2026-12-15, **Reviewed by JCE:** Not yet
+**System under test:** Mealie `v3.32.0`, **Version:** 1.1, **Date:** 2026-12-16
 
 **Status values:** Not run, Passed, Failed, Blocked. The actual result is filled in after the test is run.
 
@@ -26,6 +26,7 @@
 |---|---|
 | **Big scenario** | [S1 Account Setup](test-scenarios.md#s1-account-setup) |
 | **Level** | Unit, frontend |
+| **Test technique** | Equivalence partitioning |
 | **Feature** | Password meter |
 | **Test scenario** | Verify that the password meter gives a stronger label to longer and more varied passwords, and rates short or common ones as weak. |
 | **Preconditions** | None. |
@@ -50,6 +51,7 @@
 |---|---|
 | **Big scenario** | [S2 Create and Import Recipe](test-scenarios.md#s2-create-and-import-recipe) |
 | **Level** | Unit, frontend |
+| **Test technique** | Equivalence partitioning; boundary value analysis |
 | **Feature** | Recipe details form |
 | **Test scenario** | Verify that the servings and yield fields keep whole numbers, decimals, zero and empty values as entered, and do not accept a negative number. |
 | **Preconditions** | The recipe details form is open. |
@@ -74,6 +76,7 @@
 |---|---|
 | **Big scenario** | [S3 Edit and Parse Recipe](test-scenarios.md#s3-edit-and-parse-recipe) |
 | **Level** | Unit, frontend |
+| **Test technique** | State transition testing |
 | **Feature** | Ingredient review |
 | **Test scenario** | Verify that a user who reviews an ingredient with an unknown food can create that food once or add it as another name, and sees an error when this is not allowed. |
 | **Preconditions** | - An ingredient has a food that Mealie does not know.<br>- The server is replaced by a stand-in. |
@@ -97,6 +100,7 @@
 |---|---|
 | **Big scenario** | [S4 Meal Plan and Shopping List](test-scenarios.md#s4-meal-plan-and-shopping-list) |
 | **Level** | Unit, backend |
+| **Test technique** | Equivalence partitioning |
 | **Feature** | Meal planner |
 | **Test scenario** | Verify that the random dish is always chosen from the recipes that fit the planner rules, and that the user is told when no recipe fits. |
 | **Preconditions** | Recipes and rules are provided by stand-ins. |
@@ -120,6 +124,7 @@
 |---|---|
 | **Big scenario** | [S5 AI Features](test-scenarios.md#s5-ai-features) |
 | **Level** | Unit, backend |
+| **Test technique** | Decision table testing |
 | **Feature** | AI import |
 | **Test scenario** | Verify that the optional AI step after a normal import runs only when AI and its setting are both on, and that the imported recipe is never lost when the AI fails. |
 | **Preconditions** | - A normal import has produced a recipe.<br>- The AI is replaced by a stand-in. |
@@ -142,6 +147,7 @@
 |---|---|
 | **Big scenario** | [S4 Meal Plan and Shopping List](test-scenarios.md#s4-meal-plan-and-shopping-list) |
 | **Level** | Integration, API |
+| **Test technique** | Decision table testing |
 | **Feature** | Meal planner |
 | **Test scenario** | Verify that the server adds a random dish that fits the rule for the chosen day, refuses when no recipe fits, and ignores a rule for another day. |
 | **Preconditions** | - The admin is logged in.<br>- One recipe has the tag "soup"; two recipes do not.<br>- No recipe has the tag "dessert".<br>- The test cases run in order, because later ones use earlier results. |
@@ -163,6 +169,7 @@
 |---|---|
 | **Big scenario** | [S1 Account Setup](test-scenarios.md#s1-account-setup) |
 | **Level** | System, Playwright |
+| **Test technique** | Use case testing; equivalence partitioning |
 | **Feature** | Sign-up form |
 | **Test scenario** | Verify that a new user who makes mistakes in the sign-up form sees a clear message for each one, cannot continue until all are fixed, and can then go on. |
 | **Preconditions** | - The admin has made an invite link.<br>- The browser has no Mealie login.<br>- The test cases run in order, because later ones use earlier results. |
@@ -185,6 +192,7 @@
 |---|---|
 | **Big scenario** | [S3 Edit and Parse Recipe](test-scenarios.md#s3-edit-and-parse-recipe) |
 | **Level** | System, Playwright |
+| **Test technique** | Use case testing |
 | **Feature** | Ingredient parser |
 | **Test scenario** | Verify that a user can parse a recipe's ingredients in the browser, is asked to review only the uncertain ones, can correct them, and finds the same result after a reload. |
 | **Preconditions** | - The admin is logged in, and AI is off.<br>- A recipe has these ingredients as plain text: `2 cups flour`, `1/2 cup sugar`, `3 tbsp daun pandan`.<br>- The test cases run in order, because later ones use earlier results. |
@@ -206,6 +214,7 @@
 |---|---|
 | **Big scenario** | [S3 Edit and Parse Recipe](test-scenarios.md#s3-edit-and-parse-recipe) |
 | **Level** | System, manual |
+| **Test technique** | Experience-based: error guessing (test cases) and exploratory testing (exploring goal) |
 | **Feature** | Recipe page |
 | **Test scenario** | Verify by hand that a recipe stays correct when it is parsed in Indonesian, edited in two tabs, locked, commented on, or changed after its steps are linked. |
 | **Preconditions** | - A recipe with plain text ingredients exists.<br>- AI is off.<br>- A second account exists that is not an admin. |
@@ -229,6 +238,7 @@
 |---|---|
 | **Big scenario** | [S5 AI Features](test-scenarios.md#s5-ai-features) |
 | **Level** | System, manual |
+| **Test technique** | Experience-based: error guessing (test cases) and exploratory testing (exploring goal) |
 | **Feature** | AI import and AI Parser |
 | **Test scenario** | Verify by hand that a user can connect an AI provider and import complete recipes from text, a photo and a document, and gets a clear message when there is no recipe to read. |
 | **Preconditions** | - S1 to S4 are done.<br>- An AI provider, its key and internet are available.<br>- The test cases run in order, because later ones use earlier results. |

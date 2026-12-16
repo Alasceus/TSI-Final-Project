@@ -1,6 +1,6 @@
-# Test Cases: WRP
+# Test Cases: William Reynold Pramudya
 
-**System under test:** Mealie `v3.32.0`, **Version:** 1.0, **Date:** 2026-12-15, **Reviewed by WRP:** Not yet
+**System under test:** Mealie `v3.32.0`, **Version:** 1.1, **Date:** 2026-12-16
 
 **Status values:** Not run, Passed, Failed, Blocked. The actual result is filled in after the test is run.
 
@@ -10,11 +10,11 @@
 | [S2-UB7](#s2-ub7-cleaning-imported-data) | Cleaning imported data | Verify that servings, yield, time and tags from a website end up in the right recipe fields in a readable form, and that missing data does not cause an error. | Unit, backend | 6 |
 | [S3-UB1](#s3-ub1-amounts-and-fractions) | Amounts and fractions | Verify that the Brute Parser reads the amount at the start of an ingredient correctly when it is written as a whole number, a fraction, a mixed number or a number with a comma. | Unit, backend | 6 |
 | [S4-UB3](#s4-ub3-merging-items) | Merging items | Verify that two items with the same food become one line with the right total on the shopping list, and that different foods, ticked items and units that do not fit together stay apart. | Unit, backend | 6 |
-| [S5-UB1](#s5-ub1-provider-fields) | Provider fields | Verify that an AI provider is accepted only when its name, model and key are filled in and its waiting time is not negative. | Unit, backend | 6 |
+| [S5-UB1](#s5-ub1-provider-fields) | Provider fields | Verify that an AI provider is accepted only when its name, model and key are filled in and its waiting time is not negative. | Unit, backend | 7 |
 | [S1-API3](#s1-api3-refused-sign-ups) | Refused sign-ups | Verify that the server refuses a sign-up when the username is taken, the passwords differ, or the invite is missing or made up, and that a refused try does not use up a real invite. | Integration, API | 5 |
 | [S2-PLW1](#s2-plw1-create-a-recipe-by-hand) | Create a recipe by hand | Verify that a user can create a recipe in the browser with all its details and a photo, that nothing is lost after a reload, and that a blank name is not allowed. | System, Playwright | 3 |
 | [S2-MAN1](#s2-man1-create-and-import-recipe) | Create and Import Recipe | Verify by hand that recipes from pasted data, different websites and the bulk importer are imported correctly, and that broken data is explained clearly. | System, manual | 5 |
-| **Total** | **8 scenarios** | | | **41** |
+| **Total** | **8 scenarios** | | | **42** |
 
 ---
 
@@ -24,6 +24,7 @@
 |---|---|
 | **Big scenario** | [S1 Account Setup](test-scenarios.md#s1-account-setup) |
 | **Level** | Unit, frontend |
+| **Test technique** | Equivalence partitioning; boundary value analysis |
 | **Feature** | Sign-up form |
 | **Test scenario** | Verify that a required sign-up field is accepted only when it has real text, and that an empty field or one with only spaces is refused with a message. |
 | **Preconditions** | The field is marked as required. |
@@ -46,6 +47,7 @@
 |---|---|
 | **Big scenario** | [S2 Create and Import Recipe](test-scenarios.md#s2-create-and-import-recipe) |
 | **Level** | Unit, backend |
+| **Test technique** | Equivalence partitioning |
 | **Feature** | Recipe import |
 | **Test scenario** | Verify that servings, yield, time and tags from a website end up in the right recipe fields in a readable form, and that missing data does not cause an error. |
 | **Preconditions** | None. |
@@ -70,6 +72,7 @@
 |---|---|
 | **Big scenario** | [S3 Edit and Parse Recipe](test-scenarios.md#s3-edit-and-parse-recipe) |
 | **Level** | Unit, backend |
+| **Test technique** | Equivalence partitioning |
 | **Feature** | Brute Parser |
 | **Test scenario** | Verify that the Brute Parser reads the amount at the start of an ingredient correctly when it is written as a whole number, a fraction, a mixed number or a number with a comma. |
 | **Preconditions** | The Brute Parser is used. |
@@ -94,6 +97,7 @@
 |---|---|
 | **Big scenario** | [S4 Meal Plan and Shopping List](test-scenarios.md#s4-meal-plan-and-shopping-list) |
 | **Level** | Unit, backend |
+| **Test technique** | Decision table testing |
 | **Feature** | Shopping list |
 | **Test scenario** | Verify that two items with the same food become one line with the right total on the shopping list, and that different foods, ticked items and units that do not fit together stay apart. |
 | **Preconditions** | The shopping list data is provided by a stand-in. |
@@ -118,6 +122,7 @@
 |---|---|
 | **Big scenario** | [S5 AI Features](test-scenarios.md#s5-ai-features) |
 | **Level** | Unit, backend |
+| **Test technique** | Equivalence partitioning; boundary value analysis |
 | **Feature** | AI provider form |
 | **Test scenario** | Verify that an AI provider is accepted only when its name, model and key are filled in and its waiting time is not negative. |
 | **Preconditions** | All details that are not named in the test data are valid. |
@@ -133,6 +138,7 @@
 | S5-UB1-TC-4 | Empty key | Negative | Key: empty | Refused. | - | Not run |
 | S5-UB1-TC-5 | Name with only spaces | Negative | Name: three spaces | Refused. | - | Not run |
 | S5-UB1-TC-6 | Negative waiting time | Negative | Waiting time: `-1` | Refused. | - | Not run |
+| S5-UB1-TC-7 | Waiting time of zero | Positive | Waiting time: `0` | Accepted. | - | Not run |
 
 ---
 
@@ -142,6 +148,7 @@
 |---|---|
 | **Big scenario** | [S1 Account Setup](test-scenarios.md#s1-account-setup) |
 | **Level** | Integration, API |
+| **Test technique** | Decision table testing |
 | **Feature** | Sign-up |
 | **Test scenario** | Verify that the server refuses a sign-up when the username is taken, the passwords differ, or the invite is missing or made up, and that a refused try does not use up a real invite. |
 | **Preconditions** | - The admin has made an invite for one person.<br>- Open sign-up is switched off.<br>- The test cases run in order, because later ones use earlier results. |
@@ -164,6 +171,7 @@
 |---|---|
 | **Big scenario** | [S2 Create and Import Recipe](test-scenarios.md#s2-create-and-import-recipe) |
 | **Level** | System, Playwright |
+| **Test technique** | Use case testing |
 | **Feature** | Recipe page |
 | **Test scenario** | Verify that a user can create a recipe in the browser with all its details and a photo, that nothing is lost after a reload, and that a blank name is not allowed. |
 | **Preconditions** | - The user is logged in.<br>- The test cases run in order, because later ones use earlier results. |
@@ -184,6 +192,7 @@
 |---|---|
 | **Big scenario** | [S2 Create and Import Recipe](test-scenarios.md#s2-create-and-import-recipe) |
 | **Level** | System, manual |
+| **Test technique** | Experience-based: error guessing (test cases) and exploratory testing (exploring goal) |
 | **Feature** | Create and import pages |
 | **Test scenario** | Verify by hand that recipes from pasted data, different websites and the bulk importer are imported correctly, and that broken data is explained clearly. |
 | **Preconditions** | - The user is logged in, and AI is off.<br>- Internet is available. |

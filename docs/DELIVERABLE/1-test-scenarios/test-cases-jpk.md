@@ -1,6 +1,6 @@
-# Test Cases: JPK
+# Test Cases: Jessen Prawira Kwee
 
-**System under test:** Mealie `v3.32.0`, **Version:** 1.0, **Date:** 2026-12-15, **Reviewed by JPK:** Not yet
+**System under test:** Mealie `v3.32.0`, **Version:** 1.1, **Date:** 2026-12-16
 
 **Status values:** Not run, Passed, Failed, Blocked. The actual result is filled in after the test is run.
 
@@ -24,6 +24,7 @@
 |---|---|
 | **Big scenario** | [S1 Account Setup](test-scenarios.md#s1-account-setup) |
 | **Level** | Unit, frontend |
+| **Test technique** | Equivalence partitioning |
 | **Feature** | Sign-up form |
 | **Test scenario** | Verify that the sign-up form accepts an email only when it has a complete format (name, @, domain and ending), and shows a message for any other text. |
 | **Preconditions** | None. |
@@ -48,6 +49,7 @@
 |---|---|
 | **Big scenario** | [S2 Create and Import Recipe](test-scenarios.md#s2-create-and-import-recipe) |
 | **Level** | Unit, frontend |
+| **Test technique** | Equivalence partitioning |
 | **Feature** | Import from a link |
 | **Test scenario** | Verify that the import page accepts only a full website link that starts with http or https, and shows a message for any other text. |
 | **Preconditions** | None. |
@@ -72,6 +74,7 @@
 |---|---|
 | **Big scenario** | [S3 Edit and Parse Recipe](test-scenarios.md#s3-edit-and-parse-recipe) |
 | **Level** | Unit, backend |
+| **Test technique** | Equivalence partitioning |
 | **Feature** | Recipe comments |
 | **Test scenario** | Verify that a comment is accepted only when it has real text, that spaces around it are removed, and that a long comment is kept in full. |
 | **Preconditions** | None. |
@@ -95,6 +98,7 @@
 |---|---|
 | **Big scenario** | [S4 Meal Plan and Shopping List](test-scenarios.md#s4-meal-plan-and-shopping-list) |
 | **Level** | Unit, frontend |
+| **Test technique** | Equivalence partitioning |
 | **Feature** | Shopping lists |
 | **Test scenario** | Verify that a shopping list is created only when it has a name, that spaces around the name are removed, and that a failed try shows an error. |
 | **Preconditions** | The server is replaced by a stand-in. |
@@ -118,6 +122,7 @@
 |---|---|
 | **Big scenario** | [S5 AI Features](test-scenarios.md#s5-ai-features) |
 | **Level** | Unit, backend |
+| **Test technique** | Boundary value analysis |
 | **Feature** | AI import |
 | **Test scenario** | Verify that text of up to 100,000 characters is sent to the AI unchanged, that longer text is cut and marked, and that a short text next to a long page is kept in full. |
 | **Preconditions** | None. |
@@ -140,6 +145,7 @@
 |---|---|
 | **Big scenario** | [S3 Edit and Parse Recipe](test-scenarios.md#s3-edit-and-parse-recipe) |
 | **Level** | Integration, API |
+| **Test technique** | Use case testing |
 | **Feature** | Ingredient parser |
 | **Test scenario** | Verify that both non-AI parsers split the same ingredients into the right amount, unit and food through the API, and that the result is unchanged after saving it in a recipe. |
 | **Preconditions** | - The admin is logged in, and the seed data is loaded.<br>- A recipe exists.<br>- The test cases run in order, because later ones use earlier results. |
@@ -162,6 +168,7 @@
 |---|---|
 | **Big scenario** | [S4 Meal Plan and Shopping List](test-scenarios.md#s4-meal-plan-and-shopping-list) |
 | **Level** | System, Playwright |
+| **Test technique** | Use case testing |
 | **Feature** | Serving size and shopping list |
 | **Test scenario** | Verify that when a user changes the serving size of a recipe, all ingredient amounts change with it, both on the recipe page and on the shopping list. |
 | **Preconditions** | - The user is logged in.<br>- A recipe for 2 servings has `200 g rice` and `2 eggs`, already parsed.<br>- The test cases run in order, because later ones use earlier results. |
@@ -182,6 +189,7 @@
 |---|---|
 | **Big scenario** | [S4 Meal Plan and Shopping List](test-scenarios.md#s4-meal-plan-and-shopping-list) |
 | **Level** | System, manual |
+| **Test technique** | Experience-based: error guessing (test cases) and exploratory testing (exploring goal) |
 | **Feature** | Meal planner and shopping lists |
 | **Test scenario** | Verify by hand that a user can plan a week, move meals, change serving sizes and shop from the list, also on a small screen, without the plan and the list disagreeing. |
 | **Preconditions** | - At least 3 recipes with parsed ingredients exist.<br>- Two shopping lists exist.<br>- AI is off. |

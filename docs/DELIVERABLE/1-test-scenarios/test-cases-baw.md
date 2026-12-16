@@ -1,20 +1,20 @@
-# Test Cases: BAW
+# Test Cases: Bryan Alexander Widjaja
 
-**System under test:** Mealie `v3.32.0`, **Version:** 1.0, **Date:** 2026-12-15, **Reviewed by BAW:** Not yet
+**System under test:** Mealie `v3.32.0`, **Version:** 1.1, **Date:** 2026-12-16
 
 **Status values:** Not run, Passed, Failed, Blocked. The actual result is filled in after the test is run.
 
-| ID | Name | Test scenario | Level | Test cases |
+| ID | Name | Test Scenario | Level | Test cases |
 |---|---|---|---|---|
 | [S1-UB4](#s1-ub4-passwords-match) | Passwords match | Verify that a sign-up is accepted only when the password and its confirmation are exactly the same, including capital letters and spaces. | Unit, backend | 4 |
-| [S2-UB4](#s2-ub4-ingredient-amount) | Ingredient amount | Verify that an ingredient amount is kept as entered up to 3 decimals, is rounded after that, may be empty, and cannot be negative. | Unit, backend | 5 |
+| [S2-UB4](#s2-ub4-ingredient-amount) | Ingredient amount | Verify that an ingredient amount is kept as entered up to 3 decimals, is rounded after that, may be empty, and cannot be negative. | Unit, backend | 7 |
 | [S3-UB2](#s3-ub2-text-in-brackets) | Text in brackets | Verify that the Brute Parser moves text in brackets to the note and still reads the right amount, unit and food, wherever the brackets are. | Unit, backend | 5 |
 | [S4-UF6](#s4-uf6-planner-rules) | Planner rules | Verify that a planner rule is used only for meals on its own day and meal type, that a rule for any day always counts, and that a whole-week meal ignores rules for one day. | Unit, frontend | 6 |
 | [S5-UB5](#s5-ub5-ai-confidence) | AI confidence | Verify that Mealie gives an AI result full confidence when it matches the original ingredient text, and a lower score when the amount, note or food is wrong or missing. | Unit, backend | 5 |
 | [S2-API4](#s2-api4-photo-upload) | Photo upload | Verify that the server saves a supported photo to a recipe, refuses files that are not photos even when they are renamed, and keeps the earlier photo after a refusal. | Integration, API | 5 |
 | [S2-PLW3](#s2-plw3-import-from-a-website-link) | Import from a website link | Verify that a user can import a recipe by pasting a website link, and gets a clear message when the page has no recipe or the link is incomplete. | System, Playwright | 3 |
 | [S1-MAN1](#s1-man1-account-setup) | Account Setup | Verify by hand that a new user can complete the setup wizard and the sign-up form, also when going back, using unusual names or reusing an invite. | System, manual | 6 |
-| **Total** | **8 scenarios** | | | **39** |
+| **Total** | **8 scenarios** | | | **41** |
 
 ---
 
@@ -24,6 +24,7 @@
 |---|---|
 | **Big scenario** | [S1 Account Setup](test-scenarios.md#s1-account-setup) |
 | **Level** | Unit, backend |
+| **Test technique** | Equivalence partitioning |
 | **Feature** | Sign-up |
 | **Test scenario** | Verify that a sign-up is accepted only when the password and its confirmation are exactly the same, including capital letters and spaces. |
 | **Preconditions** | All other sign-up details are valid. |
@@ -46,6 +47,7 @@
 |---|---|
 | **Big scenario** | [S2 Create and Import Recipe](test-scenarios.md#s2-create-and-import-recipe) |
 | **Level** | Unit, backend |
+| **Test technique** | Equivalence partitioning; boundary value analysis |
 | **Feature** | Recipe ingredients |
 | **Test scenario** | Verify that an ingredient amount is kept as entered up to 3 decimals, is rounded after that, may be empty, and cannot be negative. |
 | **Preconditions** | None. |
@@ -60,6 +62,8 @@
 | S2-UB4-TC-3 | More than 3 decimals | Positive | `1.2346` | Rounded to 1.235. | - | Not run |
 | S2-UB4-TC-4 | Empty | Positive | Empty | Kept as no amount, without an error. | - | Not run |
 | S2-UB4-TC-5 | Negative number | Negative | `-1` | Refused. | - | Not run |
+| S2-UB4-TC-6 | Zero | Positive | `0` | 0 is kept. | - | Not run |
+| S2-UB4-TC-7 | Exactly 3 decimals | Positive | `1.234` | 1.234 is kept. | - | Not run |
 
 ---
 
@@ -69,6 +73,7 @@
 |---|---|
 | **Big scenario** | [S3 Edit and Parse Recipe](test-scenarios.md#s3-edit-and-parse-recipe) |
 | **Level** | Unit, backend |
+| **Test technique** | Equivalence partitioning |
 | **Feature** | Brute Parser |
 | **Test scenario** | Verify that the Brute Parser moves text in brackets to the note and still reads the right amount, unit and food, wherever the brackets are. |
 | **Preconditions** | The Brute Parser is used. |
@@ -92,6 +97,7 @@
 |---|---|
 | **Big scenario** | [S4 Meal Plan and Shopping List](test-scenarios.md#s4-meal-plan-and-shopping-list) |
 | **Level** | Unit, frontend |
+| **Test technique** | Decision table testing |
 | **Feature** | Meal planner |
 | **Test scenario** | Verify that a planner rule is used only for meals on its own day and meal type, that a rule for any day always counts, and that a whole-week meal ignores rules for one day. |
 | **Preconditions** | None. |
@@ -116,6 +122,7 @@
 |---|---|
 | **Big scenario** | [S5 AI Features](test-scenarios.md#s5-ai-features) |
 | **Level** | Unit, backend |
+| **Test technique** | Equivalence partitioning |
 | **Feature** | AI Parser |
 | **Test scenario** | Verify that Mealie gives an AI result full confidence when it matches the original ingredient text, and a lower score when the amount, note or food is wrong or missing. |
 | **Preconditions** | The AI result is provided by a stand-in. |
@@ -139,6 +146,7 @@
 |---|---|
 | **Big scenario** | [S2 Create and Import Recipe](test-scenarios.md#s2-create-and-import-recipe) |
 | **Level** | Integration, API |
+| **Test technique** | Equivalence partitioning |
 | **Feature** | Recipe photo |
 | **Test scenario** | Verify that the server saves a supported photo to a recipe, refuses files that are not photos even when they are renamed, and keeps the earlier photo after a refusal. |
 | **Preconditions** | - The user is logged in.<br>- A recipe exists.<br>- The test cases run in order, because later ones use earlier results. |
@@ -161,6 +169,7 @@
 |---|---|
 | **Big scenario** | [S2 Create and Import Recipe](test-scenarios.md#s2-create-and-import-recipe) |
 | **Level** | System, Playwright |
+| **Test technique** | Use case testing |
 | **Feature** | Import from a link |
 | **Test scenario** | Verify that a user can import a recipe by pasting a website link, and gets a clear message when the page has no recipe or the link is incomplete. |
 | **Preconditions** | - The user is logged in, and AI is off.<br>- Internet is available.<br>- "Parse recipe ingredients after import" is off. |
@@ -181,6 +190,7 @@
 |---|---|
 | **Big scenario** | [S1 Account Setup](test-scenarios.md#s1-account-setup) |
 | **Level** | System, manual |
+| **Test technique** | Experience-based: error guessing (test cases) and exploratory testing (exploring goal) |
 | **Feature** | Setup wizard and sign-up |
 | **Test scenario** | Verify by hand that a new user can complete the setup wizard and the sign-up form, also when going back, using unusual names or reusing an invite. |
 | **Preconditions** | - A fresh Mealie for the wizard.<br>- An invite link for the sign-up form. |
