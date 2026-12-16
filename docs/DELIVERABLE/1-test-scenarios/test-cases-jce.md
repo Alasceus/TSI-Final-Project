@@ -41,10 +41,13 @@
 | S1-UF5-TC-3 | Only lowercase letters | Negative | `abcdefgh` | Weak | Weak | Passed |
 | S1-UF5-TC-4 | Letters and digits | Positive | `Nasi1234` | Good | Good | Passed |
 | S1-UF5-TC-5 | Longer, with a symbol | Positive | `NasiGoreng88!` | Strong | Strong | Passed |
-| S1-UF5-TC-6 | Long, with every kind of character | Positive | `Kopi-Susu_2026-Enak!` | Very Strong | Very Strong | Passed |
+| S1-UF5-TC-6 | Long, with every kind of character | Positive | `Kopi-Susu_2026-Enak!` | Very Strong | Very Strong | Passed  |
 
+To test: 
+```bash
+npm.cmd run test:unit -- s1-uf5
+```
 ---
-
 ## S2-UF2 Servings and yield
 
 | Field | Details |
@@ -61,12 +64,12 @@
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S2-UF2-TC-1 | Whole number | Positive | Servings: `4` | 4 is kept. | - | Not run |
-| S2-UF2-TC-2 | Decimal | Positive | Servings: `2.5` | 2.5 is kept. | - | Not run |
-| S2-UF2-TC-3 | Zero | Positive | Servings: `0` | 0 is kept, without an error. | - | Not run |
-| S2-UF2-TC-4 | Empty | Positive | Servings: empty | Treated as not filled in, without an error. | - | Not run |
-| S2-UF2-TC-5 | Negative number | Negative | Servings: `-1` | Not accepted. | - | Not run |
-| S2-UF2-TC-6 | Yield with text | Positive | Yield: `2`, text: `loaves` | Both are kept as "2 loaves". | - | Not run |
+| S2-UF2-TC-1 | Whole number | Positive | Servings: `4` | 4 is kept. | 4 is kept. | Passed |
+| S2-UF2-TC-2 | Decimal | Positive | Servings: `2.5` | 2.5 is kept. | 2.5 is kept. | Passed |
+| S2-UF2-TC-3 | Zero | Positive | Servings: `0` | 0 is kept, without an error. | 0 is kept, without an error. | Passed |
+| S2-UF2-TC-4 | Empty | Positive | Servings: empty | Treated as not filled in, without an error. | Treated as not filled in, without an error. | Passed |
+| S2-UF2-TC-5 | Negative number | Negative | Servings: `-1` | Not accepted. | Not accepted; it becomes 0. | Passed |
+| S2-UF2-TC-6 | Yield with text | Positive | Yield: `2`, text: `loaves` | Both are kept as "2 loaves". | Both are kept as "2 loaves". | Passed |
 
 ---
 
