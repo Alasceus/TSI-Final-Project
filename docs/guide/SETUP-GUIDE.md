@@ -259,12 +259,10 @@ and password as they are: the seed script logs in with them.
 
 ## 9. Testing tools
 
-We use Vitest, Pytest, Postman and Playwright (decision D-007, test structure and tools). The installation, a check for
-each tool and common problems are in [`tools/README.md`](../../tools/README.md). It needs Node.js and the Postman app, and
-downloads about 240 MB (**measured** on Windows, without Postman). Backend tests run in Docker, so Ubuntu in WSL isn't
-needed.
+The tests use Vitest, Pytest, Postman and Playwright (decision D-007, test structure and tools). The installation is one
+command, described in [`tools/README.md`](../../tools/README.md).
 
-Your Mealie and its data stay as they are. **Before testing S1 to S4, switch AI off** in Mealie.
+Your own Mealie and its data are kept. **Switch AI off in Mealie before testing S1 to S4.**
 
 ## 10. Good to know
 
@@ -283,7 +281,7 @@ Your Mealie and its data stay as they are. **Before testing S1 to S4, switch AI 
   to free the memory.
 - **Docker's disk file grows** and doesn't shrink on its own. On Windows you can move it to another drive in Docker
   Desktop > Settings > Resources > Advanced.
-- **Not counted above:** the test tools, about 240 MB without Postman (section 9).
+- **Not counted above:** the test tools, about 150 MB without Postman (section 9).
 
 ### Rules that keep our results comparable
 

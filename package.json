@@ -7,7 +7,7 @@
     "postinstall": "playwright install ffmpeg",
     "test:unit": "vitest run --config tools/vitest.config.ts",
     "test:unit:coverage": "vitest run --config tools/vitest.config.ts --coverage",
-    "test:unit:backend": "docker compose -f tools/pytest/compose.yaml run --rm pytest",
+    "test:unit:backend": "docker compose -f tools/compose.yaml run --rm pytest",
     "test:browser": "playwright test --config tools/playwright.config.ts",
     "report:browser": "playwright show-report test-results/browser-report"
   },
@@ -22,7 +22,6 @@
     "unplugin-auto-import": "21.1.0",
     "vitest": "4.1.12",
     "vue": "3.5.45",
-    "vue-i18n": "11.4.20",
-    "vuetify": "4.3.3"
+    "vue-i18n": "11.4.20"
   }
 }

@@ -168,7 +168,7 @@ Significant, project-level decisions. **Decisions bind everyone**, both members 
   - **Tools:** Vitest, Pytest, Postman and Playwright.
   - **Expected results** say what a user expects, even if Mealie does something else.
 - **Why:** It follows a user's journey, and each scenario has one tester. The tools are named in the project brief, work with
-  Mealie, and install with about 240 MB (measured on Windows, without Postman).
+  Mealie, and install with about 150 MB (measured on Windows, without Postman).
 - **Alternatives considered:** Selenium, and Pytest with HTTPX for the API. Both worked in our check on 2026-12-05.
 - **Scope:** Deliverables 1 to 4. Scripts: `src/README.md`. Installation: `tools/README.md`. Resolves backlog items B-006
   (testing tools), B-009 (test case and scenario templates) and B-010 (`src/` layout).

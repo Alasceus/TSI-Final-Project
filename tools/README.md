@@ -1,36 +1,72 @@
 # Test Tools
 
+Installation and use of the four test tools. The installation takes about 150 MB, without Postman.
+
+| Tool | Used for |
+|---|---|
+| Vitest | Unit tests, frontend |
+| Pytest | Unit tests, backend |
+| Postman | API tests |
+| Playwright | Browser tests |
+
+## Requirements
+
+- Docker, with Mealie running ([setup guide](../docs/guide/SETUP-GUIDE.md))
+- [Node.js](https://nodejs.org) 24
+- [Postman](https://www.postman.com/downloads/), desktop application
+- Microsoft Edge (Windows) or Google Chrome (Linux)
+
 ## Installation
 
-1. [Node.js](https://nodejs.org) 24 and the [Postman](https://www.postman.com/downloads/) app are installed. Mealie runs
-   ([setup guide](../docs/guide/SETUP-GUIDE.md)).
-2. Vitest and Playwright, in the main folder (about 220 MB; Playwright uses the installed Edge, or Chrome on Linux):
+1. Install Vitest and Playwright, in the main folder of the repository:
 
    ```bash
    npm install
    ```
 
-3. Pytest, added to the Mealie image (18 MB):
+2. Copy `tools/.env.example` to `tools/.env`, and fill in the login of your own Mealie. Git ignores this file.
 
-   ```bash
-   docker compose -f tools/pytest/compose.yaml build
-   ```
-
-4. For the browser tests, `tools/.env.example` is copied to `tools/.env`, with the login of the own Mealie. For Postman, the same
-   login is saved in an environment as `username` and `password`. Neither is part of the repository.
+Pytest needs no installation. Docker adds it to the Mealie image the first time the backend tests are run.
 
 ## Check
 
-| Command | Expected |
+Each command shows a version number.
+
+| Tool | Command |
 |---|---|
-| `npm run test:unit -- s1-uf5` | 6 passed |
-| `npm run test:unit:backend -- -k s5_ub9` | 4 passed |
-| `npm run test:browser -- s1-plw3` | 5 passed |
+| Vitest | `npx vitest --version` |
+| Pytest | `npm run test:unit:backend -- --version` |
+| Playwright | `npx playwright --version` |
+
+## Running the tests
+
+| Tests | Command |
+|---|---|
+| Unit, frontend | `npm run test:unit` |
+| Unit, backend | `npm run test:unit:backend` |
+| Browser | `npm run test:browser` |
+| API | Import the collection into Postman and run it |
+
+The results, screenshots and videos are saved in `test-results/`. The next run replaces them.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `package.json` | List of the packages, and the commands above |
+| `package-lock.json` | Exact version of every package, written by npm |
+| `tools/compose.yaml` | Adds Pytest to the Mealie image and runs the backend tests |
+| `tools/vitest.config.ts`, `tools/vitest.setup.ts` | Settings of Vitest |
+| `tools/playwright.config.ts` | Settings of Playwright |
+| `tools/.env.example` | Empty form for the Mealie login |
+
+Pytest runs in Docker because it needs Mealie's backend, with Python 3.14 and all its packages. The Mealie image already contains
+them. The tests do not use the running Mealie or its data.
 
 ## Temporary Mealie for S1-MAN1
 
 The setup wizard appears only on a new Mealie. This command starts an empty one at `http://localhost:9926`, with the login
-`changeme@example.com` and `MyPassword`. Ctrl+C stops it and deletes its data. The own Mealie is not touched.
+`changeme@example.com` and `MyPassword`. Ctrl+C stops it and deletes its data.
 
 ```bash
 docker run --rm --name tsi-mealie-temp -p 127.0.0.1:9926:9000 -e ALLOW_SIGNUP=false -e BASE_URL=http://localhost:9926 ghcr.io/mealie-recipes/mealie:v3.32.0
@@ -40,9 +76,8 @@ docker run --rm --name tsi-mealie-temp -p 127.0.0.1:9926:9000 -e ALLOW_SIGNUP=fa
 
 | Message | Solution |
 |---|---|
-| `running scripts is disabled on this system` | `npm.cmd` instead of `npm` |
-| `Fill in MEALIE_USER and MEALIE_PASSWORD` | `tools/.env` is missing or empty |
-| `failed to connect to the docker API` | Docker Desktop is not running |
-| `Cannot find module '~/...'` | Mealie's source code is missing (setup guide, section 7) |
-| Edge or Chrome is not found | `npx playwright install chromium`, and `BROWSER_CHANNEL=chromium` in `tools/.env` (not tried yet) |
-| Linux: no permission to write in `test-results` | `mkdir test-results` before the first backend test |
+| `running scripts is disabled on this system` | Use `npm.cmd` and `npx.cmd` |
+| `failed to connect to the docker API` | Start Docker Desktop |
+| `Fill in MEALIE_USER and MEALIE_PASSWORD` | Fill in `tools/.env` |
+| `Cannot find module '~/...'` | Download Mealie's source code (setup guide, section 7) |
+| Linux: no permission to write in `test-results` | Run `mkdir test-results` before the first backend test |

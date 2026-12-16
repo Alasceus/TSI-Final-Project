@@ -1,0 +1,31 @@
+# Backend unit tests: Mealie's image with Pytest added, in a temporary container.
+# It has its own empty data folder, so the running Mealie and its data are not used.
+name: tsi-pytest
+services:
+  pytest:
+    build:
+      dockerfile_inline: |
+        FROM ghcr.io/mealie-recipes/mealie:v3.32.0
+        RUN /opt/mealie/bin/python -m pip install --no-cache-dir pytest==9.2.0 pytest-asyncio==1.5.0 pytest-cov==7.1.0
+    working_dir: /tests
+    entrypoint:
+      - /opt/mealie/bin/python
+      - -m
+      - pytest
+      - -v
+      - --rootdir=/tests
+      - --junitxml=/results/unit-backend.xml
+      - -pno:cacheprovider
+      - -opython_files=s*_ub*.py
+      - -oasyncio_mode=auto
+      - -oasyncio_default_fixture_loop_scope=function
+    environment:
+      DATA_DIR: /tmp/mealie-data
+      PRODUCTION: "true"
+      TESTING: "true"
+      COVERAGE_FILE: /tmp/.coverage
+      PYTHONDONTWRITEBYTECODE: "1"
+    tmpfs: /tmp
+    volumes:
+      - ../src:/tests:ro
+      - ../test-results:/results
