@@ -32,8 +32,7 @@ export default defineConfig({
     // Mealie's own setup file loads its English texts.
     setupFiles: [path.join(root, "tools/vitest.setup.ts"), path.join(app, "tests/setup.ts")],
     server: { deps: { inline: ["vuetify"] } },
-    reporters: ["verbose", "junit"],
-    outputFile: { junit: "test-results/unit-frontend.xml" },
+    reporters: ["verbose"],
     coverage: {
       provider: "v8",
       // The Mealie files that contain our eight frontend units.

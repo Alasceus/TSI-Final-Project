@@ -12,7 +12,7 @@ One folder per tester, and one script per scenario. The file name starts with th
 | Playwright | `.spec.ts` | `npm run test:browser` | `s1-plw3-sign-up-with-mistakes.spec.ts` |
 
 A part of the name runs only those tests: `npm run test:unit -- jce`, `npm run test:unit -- s1-`, or for the backend
-`npm run test:unit:backend -- -k s5`. The output is saved in `test-results/`.
+`npm run test:unit:backend -- -k s5`.
 
 **Testers:** [BAW](#baw) | [JCE](#jce) | [JPK](#jpk) | [WRP](#wrp) | [Good to know](#good-to-know)
 

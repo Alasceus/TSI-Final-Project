@@ -47,7 +47,8 @@ Each command shows a version number.
 | Browser | `npm run test:browser` |
 | API | Import the collection into Postman and run it |
 
-The results, screenshots and videos are saved in `test-results/`. The next run replaces them.
+The results are shown in the terminal, and in Postman for the API tests. Browser tests also save a report, screenshots and videos in
+`test-results/`. The next run replaces them, and Git ignores the folder.
 
 ## Files
 
@@ -94,4 +95,3 @@ docker run --rm --name tsi-mealie-temp -p 127.0.0.1:9926:9000 -e ALLOW_SIGNUP=fa
 | `failed to connect to the docker API` | Start Docker Desktop |
 | `Fill in MEALIE_USER and MEALIE_PASSWORD` | Fill in `tools/.env` |
 | `Cannot find module '~/...'` | Download Mealie's source code (setup guide, section 7) |
-| Linux: no permission to write in `test-results` | Run `mkdir test-results` before the first backend test |

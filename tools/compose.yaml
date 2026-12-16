@@ -14,7 +14,6 @@ services:
       - pytest
       - -v
       - --rootdir=/tests
-      - --junitxml=/results/unit-backend.xml
       - -pno:cacheprovider
       - -opython_files=s*_ub*.py
       - -oasyncio_mode=auto
@@ -28,4 +27,3 @@ services:
     tmpfs: /tmp
     volumes:
       - ../src:/tests:ro
-      - ../test-results:/results

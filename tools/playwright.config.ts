@@ -20,7 +20,6 @@ export default defineConfig({
   reporter: [
     ["list"],
     ["html", { outputFolder: path.join(results, "browser-report"), open: "never" }],
-    ["junit", { outputFile: path.join(results, "browser.xml") }],
   ],
   use: {
     baseURL: process.env.MEALIE_URL || "http://localhost:9925",
