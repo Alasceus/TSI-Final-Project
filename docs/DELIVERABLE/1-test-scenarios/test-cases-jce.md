@@ -199,11 +199,11 @@ Import `src/jce/s4-api2-random-dish.postman_collection.json` into Postman and ru
 
 | Test Case ID | Test case | Type | Test steps | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S1-PLW3-TC-1 | Empty fields | Negative | 1. Open the invite link.<br>2. Click into each field and leave it empty. | Each required field shows "This Field is Required"; "Next" is off. | - | Not run |
-| S1-PLW3-TC-2 | Wrong email | Negative | Fill in the form correctly, except for the email: `new.user.example.com`. | "Email Must Be Valid" is shown; "Next" is off. | - | Not run |
-| S1-PLW3-TC-3 | Password too short | Negative | Fill in the form correctly, except for both passwords: `Nasi123`. | "Must Be At Least 8 Characters" is shown; "Next" is off. | - | Not run |
-| S1-PLW3-TC-4 | Different passwords | Negative | Fill in the form correctly, except for the confirmation: `Nasi12345` instead of `Nasi1234`. | "Password must match" is shown; "Next" is off. | - | Not run |
-| S1-PLW3-TC-5 | Everything corrected | Positive | 1. Correct every field.<br>2. Select "Next". | No messages are left; the confirmation page shows the entered details. | - | Not run |
+| S1-PLW3-TC-1 | Empty fields | Negative | 1. Open the invite link.<br>2. Click into each field and leave it empty. | Each required field shows "This Field is Required"; "Next" is off. | Each required field shows "This Field is Required"; "Next" is off. | Passed |
+| S1-PLW3-TC-2 | Wrong email | Negative | Fill in the form correctly, except for the email: `new.user.example.com`. | "Email Must Be Valid" is shown; "Next" is off. | "Email Must Be Valid" is shown; "Next" is off. | Passed |
+| S1-PLW3-TC-3 | Password too short | Negative | Fill in the form correctly, except for both passwords: `Nasi123`. | "Must Be At Least 8 Characters" is shown; "Next" is off. | "Must Be At Least 8 Characters" is shown; "Next" is off. | Passed |
+| S1-PLW3-TC-4 | Different passwords | Negative | Fill in the form correctly, except for the confirmation: `Nasi12345` instead of `Nasi1234`. | "Password must match" is shown; "Next" is off. | "Password must match" is shown; "Next" is off. | Passed |
+| S1-PLW3-TC-5 | Everything corrected | Positive | 1. Correct every field.<br>2. Select "Next". | No messages are left; the confirmation page shows the entered details. | No messages are left; the confirmation page shows the entered details. | Passed |
 
 ```bash
 npm.cmd run test:browser -- s1-plw3
@@ -226,10 +226,10 @@ npm.cmd run test:browser -- s1-plw3
 
 | Test Case ID | Test case | Type | Test steps | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S3-PLW1-TC-1 | Only uncertain ingredients need a review | Positive | 1. Open the recipe in edit mode.<br>2. Parse the ingredients. | `daun pandan` asks for a review; flour and sugar do not. | - | Not run |
-| S3-PLW1-TC-2 | Create the missing food | Positive | In the review, choose "Create missing food". | The food is created and no longer marked as missing. | - | Not run |
-| S3-PLW1-TC-3 | Correct an amount | Positive | 1. Change the amount of `daun pandan` from 3 to 2.<br>2. Finish the review. | The final overview shows 2 tbsp daun pandan. | - | Not run |
-| S3-PLW1-TC-4 | Save and reload | Positive | 1. Save the recipe.<br>2. Reload the page. | Amount, unit and food are separate and unchanged for all three ingredients. | - | Not run |
+| S3-PLW1-TC-1 | Only uncertain ingredients need a review | Positive | 1. Open the recipe in edit mode.<br>2. Parse the ingredients. | `daun pandan` asks for a review; flour and sugar do not. | `daun pandan` asks for a review; flour and sugar do not. | Passed |
+| S3-PLW1-TC-2 | Create the missing food | Positive | In the review, choose "Create missing food". | The food is created and no longer marked as missing. | The food is created and no longer marked as missing. | Passed |
+| S3-PLW1-TC-3 | Correct an amount | Positive | 1. Change the amount of `daun pandan` from 3 to 2.<br>2. Finish the review. | The final overview shows 2 tbsp daun pandan. | The final overview shows 2 tbsp daun pandan. | Passed |
+| S3-PLW1-TC-4 | Save and reload | Positive | 1. Save the recipe.<br>2. Reload the page. | Amount, unit and food are separate and unchanged for all three ingredients. | Amount, unit and food are separate and unchanged for all three ingredients. | Passed |
 
 ```bash
 npm.cmd run test:browser -- s3-plw1
