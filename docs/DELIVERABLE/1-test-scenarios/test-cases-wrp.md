@@ -34,10 +34,14 @@
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S1-UF1-TC-1 | Normal text | Positive | `Budi` | Accepted, without a message. | - | Not run |
-| S1-UF1-TC-2 | One letter | Positive | `B` | Accepted, without a message. | - | Not run |
-| S1-UF1-TC-3 | Empty | Negative | Empty | Refused, with the message "This Field is Required". | - | Not run |
-| S1-UF1-TC-4 | Only spaces | Negative | Three spaces | Refused, with the message "This Field is Required". | - | Not run |
+| S1-UF1-TC-1 | Normal text | Positive | `Budi` | Accepted, without a message. | Accepted, without a message. | Passed |
+| S1-UF1-TC-2 | One letter | Positive | `B` | Accepted, without a message. | Accepted, without a message. | Passed |
+| S1-UF1-TC-3 | Empty | Negative | Empty | Refused, with the message "This Field is Required". | Refused, with the message "This Field is Required". | Passed |
+| S1-UF1-TC-4 | Only spaces | Negative | Three spaces | Refused, with the message "This Field is Required". | Accepted, without a message. | Failed |
+
+```bash
+npm.cmd run test:unit -- s1-uf1
+```
 
 ---
 
@@ -57,12 +61,16 @@
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S2-UB7-TC-1 | Servings | Positive | `4 servings` | Servings: 4. | - | Not run |
-| S2-UB7-TC-2 | Yield | Positive | `2 loaves` | Yield: 2 loaves; servings stay empty. | - | Not run |
-| S2-UB7-TC-3 | Time code | Positive | `PT1H30M` | 1 hour 30 minutes. | - | Not run |
-| S2-UB7-TC-4 | Time as text | Positive | `about 30 minutes` | The text is kept. | - | Not run |
-| S2-UB7-TC-5 | Tags with commas | Positive | `soup, quick, easy` | Three separate tags. | - | Not run |
-| S2-UB7-TC-6 | Missing data | Negative | No servings, time or tags | The fields stay empty, without an error. | - | Not run |
+| S2-UB7-TC-1 | Servings | Positive | `4 servings` | Servings: 4. | Servings: 4. | Passed |
+| S2-UB7-TC-2 | Yield | Positive | `2 loaves` | Yield: 2 loaves; servings stay empty. | Yield: 2 loaves; servings stay empty (0). | Passed |
+| S2-UB7-TC-3 | Time code | Positive | `PT1H30M` | 1 hour 30 minutes. | 1 hour 30 minutes. | Passed |
+| S2-UB7-TC-4 | Time as text | Positive | `about 30 minutes` | The text is kept. | The text is kept. | Passed |
+| S2-UB7-TC-5 | Tags with commas | Positive | `soup, quick, easy` | Three separate tags. | Three separate tags: Soup, Quick, Easy. | Passed |
+| S2-UB7-TC-6 | Missing data | Negative | No servings, time or tags | The fields stay empty, without an error. | The fields stay empty, without an error. | Passed |
+
+```bash
+npm.cmd run test:unit:backend -- -k s2_ub7
+```
 
 ---
 
