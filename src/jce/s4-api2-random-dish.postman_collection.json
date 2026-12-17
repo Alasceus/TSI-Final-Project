@@ -1,0 +1,833 @@
+{
+  "info": {
+    "name": "S4-API2 Random dish follows the rules",
+    "description": "Tester: JCE\n\nAsks Mealie for random dishes, and checks that the planner rules are followed.\n\nBefore the run: choose a Postman environment with the variables username and password (the admin of your own Mealie).\n\nRun all folders from top to bottom. If a run stops halfway, run the folder \"2. Clean up\" before the next one.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9925"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Preparation",
+      "item": [
+        {
+          "name": "Log in",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/token",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"token\", pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create the tag soup",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/organizers/tags",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"TSI soup\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"soupTag\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create the tag dessert",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/organizers/tags",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"TSI dessert\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"dessertTag\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create the recipe Soto",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/recipes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"TSI Soto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"soto\", pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Give Soto the tag soup",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": "{{baseUrl}}/api/recipes/{{soto}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tags\": [\n    {\n      \"id\": \"{{soupTag}}\",\n      \"name\": \"TSI soup\",\n      \"slug\": \"tsi-soup\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create the recipe Nasi Goreng",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/recipes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"TSI Nasi Goreng\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"nasiGoreng\", pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create the recipe Rendang",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/recipes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"TSI Rendang\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"rendang\", pm.response.json());"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "S4-API2-TC-1 Rule is followed",
+      "item": [
+        {
+          "name": "Create the rule: only soup on Mondays",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/rules",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"day\": \"monday\",\n  \"queryFilterString\": \"tags.id IN [\\\"{{soupTag}}\\\"]\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"mondayRule\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ask for a Monday dish, 1 of 5",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/random",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2030-01-07\",\n  \"entryType\": \"dinner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S4-API2-TC-1: Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"S4-API2-TC-1: The dish has the tag soup\", () => {",
+                  "  const tags = pm.response.json().recipe.tags.map(tag => tag.name);",
+                  "  pm.expect(tags).to.include(\"TSI soup\");",
+                  "});",
+                  "pm.collectionVariables.set(\"meal1\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ask for a Monday dish, 2 of 5",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/random",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2030-01-07\",\n  \"entryType\": \"dinner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S4-API2-TC-1: Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"S4-API2-TC-1: The dish has the tag soup\", () => {",
+                  "  const tags = pm.response.json().recipe.tags.map(tag => tag.name);",
+                  "  pm.expect(tags).to.include(\"TSI soup\");",
+                  "});",
+                  "pm.collectionVariables.set(\"meal2\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ask for a Monday dish, 3 of 5",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/random",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2030-01-07\",\n  \"entryType\": \"dinner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S4-API2-TC-1: Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"S4-API2-TC-1: The dish has the tag soup\", () => {",
+                  "  const tags = pm.response.json().recipe.tags.map(tag => tag.name);",
+                  "  pm.expect(tags).to.include(\"TSI soup\");",
+                  "});",
+                  "pm.collectionVariables.set(\"meal3\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ask for a Monday dish, 4 of 5",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/random",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2030-01-07\",\n  \"entryType\": \"dinner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S4-API2-TC-1: Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"S4-API2-TC-1: The dish has the tag soup\", () => {",
+                  "  const tags = pm.response.json().recipe.tags.map(tag => tag.name);",
+                  "  pm.expect(tags).to.include(\"TSI soup\");",
+                  "});",
+                  "pm.collectionVariables.set(\"meal4\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ask for a Monday dish, 5 of 5",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/random",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2030-01-07\",\n  \"entryType\": \"dinner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S4-API2-TC-1: Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"S4-API2-TC-1: The dish has the tag soup\", () => {",
+                  "  const tags = pm.response.json().recipe.tags.map(tag => tag.name);",
+                  "  pm.expect(tags).to.include(\"TSI soup\");",
+                  "});",
+                  "pm.collectionVariables.set(\"meal5\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "S4-API2-TC-2 No recipe fits the rule",
+      "item": [
+        {
+          "name": "Create the rule: only dessert on Tuesdays",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/rules",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"day\": \"tuesday\",\n  \"queryFilterString\": \"tags.id IN [\\\"{{dessertTag}}\\\"]\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"tuesdayRule\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ask for a Tuesday dish",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/random",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2030-01-08\",\n  \"entryType\": \"dinner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S4-API2-TC-2: Status is 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"S4-API2-TC-2: The message says that no recipe fits\", () => {",
+                  "  pm.expect(pm.response.json().detail.message).to.equal(\"No recipes match your rules\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "S4-API2-TC-3 Rule is for another day",
+      "item": [
+        {
+          "name": "Ask for a Wednesday dish",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/random",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2030-01-09\",\n  \"entryType\": \"dinner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S4-API2-TC-3: Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"S4-API2-TC-3: A dish is returned\", () => {",
+                  "  pm.expect(pm.response.json().recipe.name).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "pm.collectionVariables.set(\"meal6\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "S4-API2-TC-4 Not logged in",
+      "item": [
+        {
+          "name": "Ask for a dish without logging in",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/random",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2030-01-09\",\n  \"entryType\": \"dinner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S4-API2-TC-4: Status is 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Clean up",
+      "item": [
+        {
+          "name": "Delete planned meal 1",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/{{meal1}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete planned meal 2",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/{{meal2}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete planned meal 3",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/{{meal3}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete planned meal 4",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/{{meal4}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete planned meal 5",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/{{meal5}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete planned meal 6",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/{{meal6}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete the Monday rule",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/rules/{{mondayRule}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete the Tuesday rule",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/households/mealplans/rules/{{tuesdayRule}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Soto",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/recipes/{{soto}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Nasi Goreng",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/recipes/{{nasiGoreng}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Rendang",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/recipes/{{rendang}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete the tag soup",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/organizers/tags/{{soupTag}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete the tag dessert",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/organizers/tags/{{dessertTag}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

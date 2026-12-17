@@ -23,7 +23,7 @@ It is suitable for this project because:
 
 - It follows the five big scenarios of [Deliverable 1](../1-test-scenarios/README.md).
 - Every tester works on their own scripts.
-- Steps that many tests need, such as the login, are written once.
+- Steps that several tests in a script need are written once.
 
 Above unit level, S5 is tested by hand, because AI answers change each time.
 
