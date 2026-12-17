@@ -2,13 +2,13 @@ import { mount } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { defineComponent } from "vue";
 
-// 1. Siapkan fungsi tiruan (mock) yang di-hoist agar aman dipakai di vi.mock
+// 1. Fake functions (mocks), hoisted so that vi.mock can use them
 const { mockCreateOne, mockAlertError } = vi.hoisted(() => ({
   mockCreateOne: vi.fn(),
   mockAlertError: vi.fn(),
 }));
 
-// 2. Mock useUserApi (diimpor sebagai "../api" oleh use-add-to-shopping-list-dialog.ts)
+// 2. Fake useUserApi (imported as "../api" by use-add-to-shopping-list-dialog.ts)
 vi.mock("~/composables/api", () => ({
   useUserApi: () => ({
     shopping: {
@@ -19,14 +19,14 @@ vi.mock("~/composables/api", () => ({
   }),
 }));
 
-// 3. Mock alert dari ~/composables/use-toast
+// 3. Fake alert from ~/composables/use-toast
 vi.mock("~/composables/use-toast", () => ({
   alert: {
     error: mockAlertError,
   },
 }));
 
-// 4. Impor composable yang akan diuji
+// 4. Import the function under test
 import { useNewShoppingListForm } from "~/composables/shopping-list-page/use-add-to-shopping-list-dialog";
 
 function mountShoppingListForm() {
@@ -49,7 +49,7 @@ describe("S4-UF12 Create a list - useNewShoppingListForm()", () => {
     vi.clearAllMocks();
   });
 
-  it("S4-UF12-TC-1: membuat shopping list dengan nama normal", async () => {
+  it("S4-UF12-TC-1: normal name", async () => {
     const { form, create } = mountShoppingListForm();
     const expectedList = { id: "list-123", name: "Weekly groceries" };
     mockCreateOne.mockResolvedValue({ data: expectedList });
@@ -62,7 +62,7 @@ describe("S4-UF12 Create a list - useNewShoppingListForm()", () => {
     expect(result?.name).toBe("Weekly groceries");
   });
 
-  it("S4-UF12-TC-2: menolak nama kosong dan tidak memanggil API", async () => {
+  it("S4-UF12-TC-2: empty name", async () => {
     const { form, create } = mountShoppingListForm();
 
     form.name = "";
@@ -72,7 +72,7 @@ describe("S4-UF12 Create a list - useNewShoppingListForm()", () => {
     expect(mockCreateOne).not.toHaveBeenCalled();
   });
 
-  it("S4-UF12-TC-3: menolak nama yang hanya berisi spasi dan tidak memanggil API", async () => {
+  it("S4-UF12-TC-3: only spaces", async () => {
     const { form, create } = mountShoppingListForm();
 
     form.name = "   ";
@@ -82,7 +82,7 @@ describe("S4-UF12 Create a list - useNewShoppingListForm()", () => {
     expect(mockCreateOne).not.toHaveBeenCalled();
   });
 
-  it("S4-UF12-TC-4: memangkas spasi di awal dan akhir nama sebelum memanggil API", async () => {
+  it("S4-UF12-TC-4: spaces around the name", async () => {
     const { form, create } = mountShoppingListForm();
     const expectedList = { id: "list-124", name: "Weekly groceries" };
     mockCreateOne.mockResolvedValue({ data: expectedList });
@@ -95,7 +95,7 @@ describe("S4-UF12 Create a list - useNewShoppingListForm()", () => {
     expect(result?.name).toBe("Weekly groceries");
   });
 
-  it("S4-UF12-TC-5: menangani server error dengan menampilkan toast dan mempertahankan form.name", async () => {
+  it("S4-UF12-TC-5: server error", async () => {
     const { form, create } = mountShoppingListForm();
     mockCreateOne.mockResolvedValue({ data: null });
 

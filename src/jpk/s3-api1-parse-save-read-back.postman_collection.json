@@ -2,7 +2,7 @@
 	"info": {
 		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
 		"name": "S3-API1 Parse, Save, Read Back",
-		"description": "Pengujian integrasi API Mealie untuk parsing bahan (NLP & Brute), penyimpanan ke resep, pembacaan ulang, dan validasi otorisasi.",
+		"description": "Integration test of the Mealie API: parse ingredients (NLP and Brute), save them in a recipe, read them back, and refuse a request without login.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
@@ -126,17 +126,17 @@
 							"const jsonData = pm.response.json();",
 							"const expectedAmounts = [2, 0.5, 2, 1, 3];",
 							"",
-							"pm.test(\"Mengembalikan 5 hasil parsing\", function () {",
+							"pm.test(\"Gives 5 parsed ingredients\", function () {",
 							"    pm.expect(jsonData).to.be.an('array').with.lengthOf(5);",
 							"});",
 							"",
-							"pm.test(\"Jumlah (quantity) sesuai: 2, 0.5, 2, 1, 3\", function () {",
+							"pm.test(\"The amounts are 2, 0.5, 2, 1, 3\", function () {",
 							"    jsonData.forEach((item, idx) => {",
 							"        pm.expect(item.ingredient.quantity).to.eql(expectedAmounts[idx]);",
 							"    });",
 							"});",
 							"",
-							"pm.test(\"Unit dan food terpisah (tidak menyatu di food)\", function () {",
+							"pm.test(\"Unit and food are separate (the unit is not in the food)\", function () {",
 							"    // Item 0: 2 cups flour",
 							"    pm.expect(jsonData[0].ingredient.unit).to.not.be.null;",
 							"    pm.expect(jsonData[0].ingredient.food.name.toLowerCase()).to.include(\"flour\");",
@@ -213,17 +213,17 @@
 							"const jsonData = pm.response.json();",
 							"const expectedAmounts = [2, 0.5, 2, 1, 3];",
 							"",
-							"pm.test(\"Mengembalikan 5 hasil parsing\", function () {",
+							"pm.test(\"Gives 5 parsed ingredients\", function () {",
 							"    pm.expect(jsonData).to.be.an('array').with.lengthOf(5);",
 							"});",
 							"",
-							"pm.test(\"Jumlah (quantity) sesuai: 2, 0.5, 2, 1, 3\", function () {",
+							"pm.test(\"The amounts are 2, 0.5, 2, 1, 3\", function () {",
 							"    jsonData.forEach((item, idx) => {",
 							"        pm.expect(item.ingredient.quantity).to.eql(expectedAmounts[idx]);",
 							"    });",
 							"});",
 							"",
-							"pm.test(\"Unit dan food terpisah (tidak menyatu di food)\", function () {",
+							"pm.test(\"Unit and food are separate (the unit is not in the food)\", function () {",
 							"    pm.expect(jsonData[0].ingredient.unit).to.not.be.null;",
 							"    pm.expect(jsonData[0].ingredient.food.name.toLowerCase()).to.include(\"flour\");",
 							"    pm.expect(jsonData[0].ingredient.food.name.toLowerCase()).to.not.include(\"cup\");",
@@ -241,7 +241,7 @@
 							"    pm.expect(jsonData[4].ingredient.food.name.toLowerCase()).to.not.include(\"clove\");",
 							"});",
 							"",
-							"// Simpan array object ingredient untuk dipakai di TC-3",
+							"// Keep the ingredients for TC-3",
 							"const ingredientsPayload = jsonData.map(item => item.ingredient);",
 							"pm.collectionVariables.set(\"parsedIngredients\", JSON.stringify(ingredientsPayload));"
 						],
@@ -287,7 +287,7 @@
 			"response": []
 		},
 		{
-			"name": "05 - S3-API1-TC-3a (PATCH Simpan ke Resep)",
+			"name": "05 - S3-API1-TC-3a (PATCH Save in the recipe)",
 			"event": [
 				{
 					"listen": "test",
@@ -339,7 +339,7 @@
 			"response": []
 		},
 		{
-			"name": "06 - S3-API1-TC-3b (GET Baca Ulang Resep)",
+			"name": "06 - S3-API1-TC-3b (GET Read the recipe again)",
 			"event": [
 				{
 					"listen": "test",
@@ -353,28 +353,28 @@
 							"const expectedIngredients = JSON.parse(pm.collectionVariables.get(\"parsedIngredients\"));",
 							"const savedIngredients = recipeData.recipeIngredient;",
 							"",
-							"pm.test(\"Jumlah bahan tersimpan sama (5 item)\", function () {",
+							"pm.test(\"The same number of ingredients is saved (5 items)\", function () {",
 							"    pm.expect(savedIngredients).to.be.an('array').with.lengthOf(expectedIngredients.length);",
 							"});",
 							"",
-							"pm.test(\"Semua quantity, unit, food, dan note sama dengan sebelum disimpan\", function () {",
+							"pm.test(\"Every quantity, unit, food and note is the same as before saving\", function () {",
 							"    expectedIngredients.forEach((exp, idx) => {",
 							"        const actual = savedIngredients[idx];",
 							"        ",
-							"        // Cek amount / quantity",
+							"        // Check the amount / quantity",
 							"        pm.expect(actual.quantity).to.eql(exp.quantity);",
 							"        ",
-							"        // Cek unit",
+							"        // Check the unit",
 							"        const expUnit = exp.unit ? exp.unit.name : null;",
 							"        const actualUnit = actual.unit ? actual.unit.name : null;",
 							"        pm.expect(actualUnit).to.eql(expUnit);",
 							"        ",
-							"        // Cek food",
+							"        // Check the food",
 							"        const expFood = exp.food ? exp.food.name : null;",
 							"        const actualFood = actual.food ? actual.food.name : null;",
 							"        pm.expect(actualFood).to.eql(expFood);",
 							"        ",
-							"        // Cek note",
+							"        // Check the note",
 							"        pm.expect(actual.note || \"\").to.eql(exp.note || \"\");",
 							"    });",
 							"});"
@@ -411,7 +411,7 @@
 			"response": []
 		},
 		{
-			"name": "07 - S3-API1-TC-4 (Tanpa Login)",
+			"name": "07 - S3-API1-TC-4 (Not logged in)",
 			"event": [
 				{
 					"listen": "test",

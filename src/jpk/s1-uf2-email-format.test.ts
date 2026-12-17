@@ -7,27 +7,27 @@ vi.mock("~/composables/use-global-i18n", async () => {
 });
 
 describe("S1-UF2: Email format", () => {
-  it("S1-UF2-TC-1: menerima email normal", () => {
+  it("S1-UF2-TC-1: normal email", () => {
     expect(email("new.user@example.com")).toBe(true);
   });
 
-  it("S1-UF2-TC-2: menerima email dengan tanda plus dan akhiran negara", () => {
+  it("S1-UF2-TC-2: plus sign and country ending", () => {
     expect(email("new.user+test@example.co.id")).toBe(true);
   });
 
-  it("S1-UF2-TC-3: menolak email tanpa @", () => {
+  it("S1-UF2-TC-3: missing @", () => {
     expect(email("new.user.example.com")).toBe("Email Must Be Valid");
   });
 
-  it("S1-UF2-TC-4: menolak email tanpa akhiran domain", () => {
+  it("S1-UF2-TC-4: missing ending", () => {
     expect(email("new.user@example")).toBe("Email Must Be Valid");
   });
 
-  it("S1-UF2-TC-5: menolak email yang mengandung spasi", () => {
+  it("S1-UF2-TC-5: contains a space", () => {
     expect(email("new user@example.com")).toBe("Email Must Be Valid");
   });
 
-  it("S1-UF2-TC-6: menolak email dengan dua tanda @", () => {
+  it("S1-UF2-TC-6: two @ signs", () => {
     expect(email("new@user@example.com")).toBe("Email Must Be Valid");
   });
 });
