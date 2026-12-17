@@ -22,9 +22,9 @@ async function checkIngredient(place: Locator | Page, index: number, amount: str
   await expect(row.locator("input[role=combobox]").nth(1)).toHaveValue(food);
 }
 
-// Logs in, and makes a recipe with three ingredients as plain text.
-test.beforeAll(async ({ browser }) => {
-  page = await browser.newPage();
+// Logs in, and makes a recipe with three ingredients as plain text. One video shows all tests.
+test.beforeAll(async ({ browser }, testInfo) => {
+  page = await browser.newPage({ recordVideo: { dir: `${testInfo.project.outputDir}/s3-plw1` } });
   await page.goto("/login");
   await page.getByLabel("Email or Username", { exact: true }).fill(process.env.MEALIE_USER!);
   await page.getByLabel("Password", { exact: true }).fill(process.env.MEALIE_PASSWORD!);
