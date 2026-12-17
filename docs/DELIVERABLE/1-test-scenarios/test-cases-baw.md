@@ -1,6 +1,6 @@
 # Test Cases: Bryan Alexander Widjaja
 
-**System under test:** Mealie `v3.32.0`, **Version:** 1.1, **Date:** 2026-12-16
+**System under test:** Mealie `v3.32.0`, **Version:** 1.2, **Date:** 2026-12-16
 
 **Status values:** Not run, Passed, Failed, Blocked. The actual result is filled in after the test is run.
 
@@ -34,12 +34,15 @@
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S1-UB4-TC-1 | Same passwords | Positive | `Nasi1234` and `Nasi1234` | Accepted. | - | Not run |
-| S1-UB4-TC-2 | Different passwords | Negative | `Nasi1234` and `Nasi12345` | Refused. | - | Not run |
-| S1-UB4-TC-3 | Different capital letters | Negative | `Nasi1234` and `nasi1234` | Refused. | - | Not run |
-| S1-UB4-TC-4 | Extra space at the end | Negative | `Nasi1234` and the same with a space after it | Refused. | - | Not run |
+| S1-UB4-TC-1 | Same passwords | Positive | `Nasi1234` and `Nasi1234` | Accepted. | Accepted: the sign-up is created with both passwords. | Passed |
+| S1-UB4-TC-2 | Different passwords | Negative | `Nasi1234` and `Nasi12345` | Refused. | Refused: `ValidationError`, "passwords do not match" on `password_confirm`. | Passed |
+| S1-UB4-TC-3 | Different capital letters | Negative | `Nasi1234` and `nasi1234` | Refused. | Refused: `ValidationError`, "passwords do not match" on `password_confirm`. | Passed |
+| S1-UB4-TC-4 | Extra space at the end | Negative | `Nasi1234` and the same with a space after it | Refused. | Refused: `ValidationError`, "passwords do not match" on `password_confirm`. | Passed |
 
----
+```bash
+npm.cmd run test:unit:backend -- -k s1_ub4
+```
+
 
 ## S2-UB4 Ingredient amount
 
@@ -57,13 +60,17 @@
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S2-UB4-TC-1 | Whole number | Positive | `2` | 2 is kept. | - | Not run |
-| S2-UB4-TC-2 | Decimal | Positive | `1.5` | 1.5 is kept. | - | Not run |
-| S2-UB4-TC-3 | More than 3 decimals | Positive | `1.2346` | Rounded to 1.235. | - | Not run |
-| S2-UB4-TC-4 | Empty | Positive | Empty | Kept as no amount, without an error. | - | Not run |
-| S2-UB4-TC-5 | Negative number | Negative | `-1` | Refused. | - | Not run |
-| S2-UB4-TC-6 | Zero | Positive | `0` | 0 is kept. | - | Not run |
-| S2-UB4-TC-7 | Exactly 3 decimals | Positive | `1.234` | 1.234 is kept. | - | Not run |
+| S2-UB4-TC-1 | Whole number | Positive | `2` | 2 is kept. | Accepted: `2` is kept. | Passed |
+| S2-UB4-TC-2 | Decimal | Positive | `1.5` | 1.5 is kept. | Accepted: `1.5` is kept. | Passed |
+| S2-UB4-TC-3 | More than 3 decimals | Positive | `1.2346` | Rounded to 1.235. | Accepted: `1.2346` is rounded to `1.235`. | Passed |
+| S2-UB4-TC-4 | Empty | Positive | Empty | Kept as no amount, without an error. | Accepted as no amount (`None`), without an error. | Passed |
+| S2-UB4-TC-5 | Negative number | Negative | `-1` | Refused. | Failed: `-1` is accepted; no `ValidationError` is raised. | Failed |
+| S2-UB4-TC-6 | Zero | Positive | `0` | 0 is kept. | Accepted: `0` is kept. | Passed |
+| S2-UB4-TC-7 | Exactly 3 decimals | Positive | `1.234` | 1.234 is kept. | Accepted: `1.234` is kept. | Passed |
+
+```bash
+npm run test:unit:backend -- -k s2_ub4
+```
 
 ---
 
@@ -83,11 +90,15 @@
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S3-UB2-TC-1 | Brackets at the end | Positive | `1 onion (chopped)` | Amount 1, food "onion", note "chopped". | - | Not run |
-| S3-UB2-TC-2 | Brackets after the unit | Positive | `2 cups (500 ml) milk` | Amount 2, unit "cups", food "milk", note "500 ml". | - | Not run |
-| S3-UB2-TC-3 | Size between unit and food | Positive | `1 can (400 g) tomatoes` | Amount 1, unit "can", food "tomatoes", note "400 g". | - | Not run |
-| S3-UB2-TC-4 | Size before the unit | Positive | `1 (400 g) can tomatoes` | Amount 1, unit "can", food "tomatoes", note "400 g". | - | Not run |
-| S3-UB2-TC-5 | Two pairs of brackets | Positive | `1 cup butter (cold) (cubed)` | Amount 1, unit "cup", food "butter"; both remarks are in the note. | - | Not run |
+| S3-UB2-TC-1 | Brackets at the end | Positive | `1 onion (chopped)` | Amount 1, food "onion", note "chopped". | Parsed as amount 1, unit empty, food "onion", note "chopped". | Passed |
+| S3-UB2-TC-2 | Brackets after the unit | Positive | `2 cups (500 ml) milk` | Amount 2, unit "cups", food "milk", note "500 ml". | Parsed as amount 2, unit "cups", food "milk", note "500 ml". | Passed |
+| S3-UB2-TC-3 | Size between unit and food | Positive | `1 can (400 g) tomatoes` | Amount 1, unit "can", food "tomatoes", note "400 g". | Parsed as amount 1, unit "can", food "(400 g) tomatoes", note empty; the brackets stay in the food. | Failed |
+| S3-UB2-TC-4 | Size before the unit | Positive | `1 (400 g) can tomatoes` | Amount 1, unit "can", food "tomatoes", note "400 g". | Parsed as amount 1, unit "(400", food "g) can tomatoes", note empty; the unit and food are split wrongly. | Failed |
+| S3-UB2-TC-5 | Two pairs of brackets | Positive | `1 cup butter (cold) (cubed)` | Amount 1, unit "cup", food "butter"; both remarks are in the note. | Parsed as amount 1, unit "cup", food "butter (cold)", note "cubed"; the first remark stays in the food. | Failed |
+
+```bash
+npm.cmd run test:unit:backend -- -k s3_ub2
+```
 
 ---
 
@@ -107,12 +118,12 @@
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S4-UF6-TC-1 | Right day and meal | Positive | Rule: Monday dinner; meal: Monday dinner | The rule applies. | - | Not run |
-| S4-UF6-TC-2 | Another day | Negative | Rule: Monday dinner; meal: Tuesday dinner | The rule does not apply. | - | Not run |
-| S4-UF6-TC-3 | Another meal | Negative | Rule: Monday dinner; meal: Monday lunch | The rule does not apply. | - | Not run |
-| S4-UF6-TC-4 | Rule for any day | Positive | Rule: any day, dinner; meal: Tuesday dinner | The rule applies. | - | Not run |
-| S4-UF6-TC-5 | Two rules together | Positive | Rules: Monday dinner, and any day; meal: Monday dinner | Both rules apply. | - | Not run |
-| S4-UF6-TC-6 | Meal for the whole week | Positive | Rules: Monday dinner, and any day; meal: dinner for the whole week | Only the rule for any day applies. | - | Not run |
+| S4-UF6-TC-1 | Right day and meal | Positive | Rule: Monday dinner; meal: Monday dinner | The rule applies. | Passed: the Monday dinner rule applies. | Passed |
+| S4-UF6-TC-2 | Another day | Negative | Rule: Monday dinner; meal: Tuesday dinner | The rule does not apply. | Passed: the rule does not apply. | Passed |
+| S4-UF6-TC-3 | Another meal | Negative | Rule: Monday dinner; meal: Monday lunch | The rule does not apply. | Passed: the rule does not apply. | Passed |
+| S4-UF6-TC-4 | Rule for any day | Positive | Rule: any day, dinner; meal: Tuesday dinner | The rule applies. | Passed: the any-day dinner rule applies. | Passed |
+| S4-UF6-TC-5 | Two rules together | Positive | Rules: Monday dinner, and any day; meal: Monday dinner | Both rules apply. | Passed: both rules apply. | Passed |
+| S4-UF6-TC-6 | Meal for the whole week | Positive | Rules: Monday dinner, and any day; meal: dinner for the whole week | Only the rule for any day applies. | Passed: only the any-day dinner rule applies. | Passed |
 
 ---
 
