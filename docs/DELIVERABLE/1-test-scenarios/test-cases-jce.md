@@ -238,6 +238,10 @@ Copy-Item tools\.env.example tools\.env
 ```bash
 npm.cmd run test:browser -- s3-plw1
 ```
+Additionally to run all Playwright test:
+```bash
+npm.cmd run test:browser -- jce
+```
 
 ---
 
