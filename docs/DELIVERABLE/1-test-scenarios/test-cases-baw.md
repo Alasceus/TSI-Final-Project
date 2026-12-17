@@ -1,6 +1,6 @@
 # Test Cases: Bryan Alexander Widjaja
 
-**System under test:** Mealie `v3.32.0`, **Version:** 1.2, **Date:** 2026-12-16
+**System under test:** Mealie `v3.32.0`, **Version:** 1.1, **Date:** 2026-12-16
 
 **Status values:** Not run, Passed, Failed, Blocked. The actual result is filled in after the test is run.
 
@@ -65,7 +65,7 @@ npm.cmd run test:unit:backend -- -k s1_ub4
 | S2-UB4-TC-2 | Decimal | Positive | `1.5` | 1.5 is kept. | Accepted: `1.5` is kept. | Passed |
 | S2-UB4-TC-3 | More than 3 decimals | Positive | `1.2346` | Rounded to 1.235. | Accepted: `1.2346` is rounded to `1.235`. | Passed |
 | S2-UB4-TC-4 | Empty | Positive | Empty | Kept as no amount, without an error. | Accepted as no amount (`None`), without an error. | Passed |
-| S2-UB4-TC-5 | Negative number | Negative | `-1` | Refused. | `-1` is accepted; no `ValidationError` is raised. | Failed |
+| S2-UB4-TC-5 | Negative number | Negative | `-1` | Refused. | `-1` is accepted by the server. Test bug: the recipe page blocks negative amounts, not the server, so the expected result was set at the wrong level. | Failed |
 | S2-UB4-TC-6 | Zero | Positive | `0` | 0 is kept. | Accepted: `0` is kept. | Passed |
 | S2-UB4-TC-7 | Exactly 3 decimals | Positive | `1.234` | 1.234 is kept. | Accepted: `1.234` is kept. | Passed |
 
