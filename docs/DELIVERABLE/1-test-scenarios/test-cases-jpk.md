@@ -34,12 +34,16 @@
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S1-UF2-TC-1 | Normal email | Positive | `new.user@example.com` | Accepted, without a message. | - | Not run |
-| S1-UF2-TC-2 | Plus sign and country ending | Positive | `new.user+test@example.co.id` | Accepted, without a message. | - | Not run |
-| S1-UF2-TC-3 | Missing @ | Negative | `new.user.example.com` | Refused, with the message "Email Must Be Valid". | - | Not run |
-| S1-UF2-TC-4 | Missing ending | Negative | `new.user@example` | Refused, with the message "Email Must Be Valid". | - | Not run |
-| S1-UF2-TC-5 | Contains a space | Negative | `new user@example.com` | Refused, with the message "Email Must Be Valid". | - | Not run |
-| S1-UF2-TC-6 | Two @ signs | Negative | `new@user@example.com` | Refused, with the message "Email Must Be Valid". | - | Not run |
+| S1-UF2-TC-1 | Normal email | Positive | `new.user@example.com` | Accepted, without a message. | Accepted, without a message. | Passed |
+| S1-UF2-TC-2 | Plus sign and country ending | Positive | `new.user+test@example.co.id` | Accepted, without a message. | Accepted, without a message. | Passed |
+| S1-UF2-TC-3 | Missing @ | Negative | `new.user.example.com` | Refused, with the message "Email Must Be Valid". | Refused, with the message "Email Must Be Valid". | Passed |
+| S1-UF2-TC-4 | Missing ending | Negative | `new.user@example` | Refused, with the message "Email Must Be Valid". | Refused, with the message "Email Must Be Valid". | Passed |
+| S1-UF2-TC-5 | Contains a space | Negative | `new user@example.com` | Refused, with the message "Email Must Be Valid". | Refused, with the message "Email Must Be Valid". | Passed |
+| S1-UF2-TC-6 | Two @ signs | Negative | `new@user@example.com` | Refused, with the message "Email Must Be Valid". | Refused, with the message "Email Must Be Valid". | Passed |
+
+```bash
+npm.cmd run test:unit -- s1-uf2
+```
 
 ---
 
@@ -59,12 +63,16 @@
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S2-UF8-TC-1 | Link with https | Positive | `https://example.com/nasi-goreng` | Accepted, without a message. | - | Not run |
-| S2-UF8-TC-2 | Link with http | Positive | `http://example.com/nasi-goreng` | Accepted, without a message. | - | Not run |
-| S2-UF8-TC-3 | Without http or https | Negative | `example.com/nasi-goreng` | Refused, with the message "Must Be A Valid URL". | - | Not run |
-| S2-UF8-TC-4 | Another kind of link | Negative | `ftp://example.com/nasi-goreng` | Refused, with the message "Must Be A Valid URL". | - | Not run |
-| S2-UF8-TC-5 | No link at all | Negative | `nasi goreng` | Refused, with the message "Must Be A Valid URL". | - | Not run |
-| S2-UF8-TC-6 | Spaces before and after the link | Positive | A valid link with a space on both sides | Accepted, without a message. | - | Not run |
+| S2-UF8-TC-1 | Link with https | Positive | `https://example.com/nasi-goreng` | Accepted, without a message. | Accepted, without a message. | Passed |
+| S2-UF8-TC-2 | Link with http | Positive | `http://example.com/nasi-goreng` | Accepted, without a message. | Accepted, without a message. | Passed |
+| S2-UF8-TC-3 | Without http or https | Negative | `example.com/nasi-goreng` | Refused, with the message "Must Be A Valid URL". | Refused, with the message "Must Be A Valid URL". | Passed |
+| S2-UF8-TC-4 | Another kind of link | Negative | `ftp://example.com/nasi-goreng` | Refused, with the message "Must Be A Valid URL". | Refused, with the message "Must Be A Valid URL". | Passed |
+| S2-UF8-TC-5 | No link at all | Negative | `nasi goreng` | Refused, with the message "Must Be A Valid URL". | Refused, with the message "Must Be A Valid URL". | Passed |
+| S2-UF8-TC-6 | Spaces before and after the link | Positive | A valid link with a space on both sides | Accepted, without a message. | Accepted, without a message. | Passed |
+
+```bash
+npm.cmd run test:unit -- s2-uf8
+```
 
 ---
 
@@ -84,11 +92,15 @@
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S3-UB10-TC-1 | Normal comment | Positive | `Enak sekali!` | Accepted. | - | Not run |
-| S3-UB10-TC-2 | Empty comment | Negative | Empty | Refused. | - | Not run |
-| S3-UB10-TC-3 | Only spaces | Negative | Three spaces | Refused. | - | Not run |
-| S3-UB10-TC-4 | Spaces around the text | Positive | `Enak!` with a space on both sides | Accepted; saved as `Enak!`. | - | Not run |
-| S3-UB10-TC-5 | Very long comment | Positive | A text of 5,000 characters | Accepted; the full text is kept. | - | Not run |
+| S3-UB10-TC-1 | Normal comment | Positive | `Enak sekali!` | Accepted. | Accepted. | Passed |
+| S3-UB10-TC-2 | Empty comment | Negative | Empty | Refused. | Refused. | Passed |
+| S3-UB10-TC-3 | Only spaces | Negative | Three spaces | Refused. | Refused. | Passed |
+| S3-UB10-TC-4 | Spaces around the text | Positive | `Enak!` with a space on both sides | Accepted; saved as `Enak!`. | Accepted; saved as `Enak!`. | Passed |
+| S3-UB10-TC-5 | Very long comment | Positive | A text of 5,000 characters | Accepted; the full text is kept. | Accepted; the full text is kept. | Passed |
+
+```bash
+npm.cmd run test:unit:backend -- -k s3_ub10
+```
 
 ---
 
@@ -108,11 +120,15 @@
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S4-UF12-TC-1 | Normal name | Positive | `Weekly groceries` | The list is created with that name. | - | Not run |
-| S4-UF12-TC-2 | Empty name | Negative | Empty | No list is created. | - | Not run |
-| S4-UF12-TC-3 | Only spaces | Negative | Three spaces | No list is created. | - | Not run |
-| S4-UF12-TC-4 | Spaces around the name | Positive | `Weekly groceries` with a space on both sides | The list is created as `Weekly groceries`. | - | Not run |
-| S4-UF12-TC-5 | Server error | Negative | `Weekly groceries`; the server gives an error | An error is shown, and the typed name is kept. | - | Not run |
+| S4-UF12-TC-1 | Normal name | Positive | `Weekly groceries` | The list is created with that name. | The list is created with that name. | Passed |
+| S4-UF12-TC-2 | Empty name | Negative | Empty | No list is created. | No list is created. | Passed |
+| S4-UF12-TC-3 | Only spaces | Negative | Three spaces | No list is created. | No list is created. | Passed |
+| S4-UF12-TC-4 | Spaces around the name | Positive | `Weekly groceries` with a space on both sides | The list is created as `Weekly groceries`. | The list is created as `Weekly groceries`. | Passed |
+| S4-UF12-TC-5 | Server error | Negative | `Weekly groceries`; the server gives an error | An error is shown, and the typed name is kept. | An error is shown, and the typed name is kept. | Passed |
+
+```bash
+npm.cmd run test:unit -- s4-uf12
+```
 
 ---
 
@@ -132,10 +148,14 @@
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S5-UB8-TC-1 | Just under the limit | Positive | 99,999 characters | The text is unchanged. | - | Not run |
-| S5-UB8-TC-2 | At the limit | Positive | 100,000 characters | The text is unchanged. | - | Not run |
-| S5-UB8-TC-3 | Just over the limit | Negative | 100,001 characters | The first 100,000 characters are kept, and the text is marked as cut. | - | Not run |
-| S5-UB8-TC-4 | Long page with a short text | Positive | A page of 150,000 characters and a pasted text of 500 | The pasted text is kept in full; only the page is cut. | - | Not run |
+| S5-UB8-TC-1 | Just under the limit | Positive | 99,999 characters | The text is unchanged. | The text is unchanged. | Passed |
+| S5-UB8-TC-2 | At the limit | Positive | 100,000 characters | The text is unchanged. | The text is unchanged. | Passed |
+| S5-UB8-TC-3 | Just over the limit | Negative | 100,001 characters | The first 100,000 characters are kept, and the text is marked as cut. | The first 100,000 characters are kept, and the text is marked as cut. | Passed |
+| S5-UB8-TC-4 | Long page with a short text | Positive | A page of 150,000 characters and a pasted text of 500 | The pasted text is kept in full; only the page is cut. | The pasted text is kept in full; only the page is cut. | Passed |
+
+```bash
+npm.cmd run test:unit:backend -- -k s5_ub8
+```
 
 ---
 
@@ -177,9 +197,13 @@
 
 | Test Case ID | Test case | Type | Test steps | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S4-PLW2-TC-1 | Double the servings | Positive | 1. Open the recipe.<br>2. Change the servings from 2 to 4. | The recipe shows 400 g rice and 4 eggs. | - | Not run |
-| S4-PLW2-TC-2 | Add to a new list | Positive | 1. With 4 servings, select "Add to List".<br>2. Create the list "Test list" and add the ingredients.<br>3. Open the list. | The list has 400 g rice and 4 eggs. | - | Not run |
-| S4-PLW2-TC-3 | One and a half times the recipe | Positive | 1. Open the recipe again.<br>2. Change the servings from 2 to 3. | The recipe shows 300 g rice and 3 eggs. | - | Not run |
+| S4-PLW2-TC-1 | Double the servings | Positive | 1. Open the recipe.<br>2. Change the servings from 2 to 4. | The recipe shows 400 g rice and 4 eggs. | The recipe shows 400 grams rice and 4 eggs. | Passed |
+| S4-PLW2-TC-2 | Add to a new list | Positive | 1. With 4 servings, select "Add to List".<br>2. Create the list "Test list" and add the ingredients.<br>3. Open the list. | The list has 400 g rice and 4 eggs. | The list has 400 grams rice and 4 eggs. | Passed |
+| S4-PLW2-TC-3 | One and a half times the recipe | Positive | 1. Open the recipe again.<br>2. Change the servings from 2 to 3. | The recipe shows 300 g rice and 3 eggs. | The recipe shows 300 grams rice and 3 eggs. | Passed |
+
+```bash
+npm.cmd run test:browser -- s4-plw2
+```
 
 ---
 

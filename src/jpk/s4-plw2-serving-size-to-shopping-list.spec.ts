@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Muat tools/.env (kalau ada), sama seperti tools/playwright.config.ts
+// Load tools/.env (if it exists), the same as tools/playwright.config.ts
 const envPath = path.resolve(__dirname, '../../tools/.env');
 if (fs.existsSync(envPath)) {
   process.loadEnvFile(envPath);
@@ -19,7 +19,7 @@ const PASSWORD = process.env.MEALIE_PASSWORD || 'MyPassword';
 const RECIPE_NAME = `TSI S4-PLW2 Serving Size Recipe ${Date.now()}`;
 const SHOPPING_LIST_NAME = `TSI Test list ${Date.now()}`;
 
-// Mealie menampilkan "200 g rice" sebagai "200 grams rice"
+// Mealie shows "200 g rice" as "200 grams rice"
 const RICE_AT = (qty: number) => new RegExp(`\\b${qty}\\s*grams?\\s*rice\\b`, 'i');
 const EGGS_AT = (qty: number) => new RegExp(`\\b${qty}\\s*eggs\\b`, 'i');
 
@@ -34,7 +34,7 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
   test.beforeAll(async ({ request }, testInfo) => {
     testInfo.setTimeout(60_000);
 
-    // 1. Ambil token API
+    // 1. Get the API token
     const tokenRes = await request.post(`${BASE_URL}/api/auth/token`, {
       form: { username: USER, password: PASSWORD },
     });
@@ -45,7 +45,7 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
       'Content-Type': 'application/json',
     };
 
-    // 2. Siapkan resep prasyarat 2 porsi: 200 g rice & 2 eggs yang sudah di-parse
+    // 2. Prepare the recipe for 2 servings: 200 g rice and 2 eggs, already parsed
     const parseRes = await request.post(`${BASE_URL}/api/parser/ingredients`, {
       headers: authHeaders,
       data: { parser: 'nlp', ingredients: ['200 g rice', '2 eggs'] },
@@ -58,7 +58,7 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
       data: { name: RECIPE_NAME },
     });
     expect(createRes.ok()).toBeTruthy();
-    recipeSlug = await createRes.json(); // Mealie membalas slug berupa string JSON
+    recipeSlug = await createRes.json(); // Mealie answers with the slug as a JSON string
 
     const patchRes = await request.patch(`${BASE_URL}/api/recipes/${recipeSlug}`, {
       headers: authHeaders,
@@ -72,9 +72,9 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
 
     recipeUrl = `${BASE_URL}/g/home/r/${recipeSlug}`;
 
-    // 3. Kalau user punya tepat 1 shopping list, dialog "Add to List" langsung
-    //    melompat ke pilih bahan sehingga tombol "New List" tidak muncul.
-    //    Tambahkan list sementara supaya tombol "New List" selalu ada.
+    // 3. With exactly 1 shopping list, the "Add to List" dialog goes straight
+    //    to choosing ingredients, so the "New List" button does not appear.
+    //    A temporary list makes sure that the "New List" button is always there.
     const listsRes = await request.get(`${BASE_URL}/api/households/shopping/lists?perPage=100`, {
       headers: authHeaders,
     });
@@ -88,8 +88,8 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
     }
   });
 
-  // Tiap test memakai fixture `page` sendiri (context baru) supaya
-  // video, screenshot, dan trace terekam. Jadi login lewat UI di sini.
+  // Every test uses its own `page` (a new context), so that the video,
+  // screenshot and trace are recorded. That is why the login is done here.
   test.beforeEach(async ({ page }) => {
     await page.goto(`${BASE_URL}/login`);
     await page.locator('#username').fill(USER);
@@ -117,7 +117,7 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
     }
   });
 
-  // Buka resep lalu ubah porsi lewat menu "Serves N"
+  // Open the recipe and change the servings in the "Serves N" menu
   async function setServings(page: Page, from: number, to: number) {
     await page.goto(recipeUrl);
 
@@ -136,13 +136,13 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
     await servingsInput.fill(String(to));
     await servingsInput.press('Enter');
 
-    // Tutup menu porsi dengan Escape (jangan klik koordinat body:
-    // pojok kiri atas adalah app bar yang bisa membawa ke /admin/setup)
+    // Close the servings menu with Escape (no click on the page itself:
+    // the top left corner is the app bar, which can lead to /admin/setup)
     await page.keyboard.press('Escape');
     await expect(page.locator('.v-overlay--active')).toHaveCount(0);
   }
 
-  // Baris bahan di halaman resep yang terlihat
+  // The visible ingredient line on the recipe page
   function recipeIngredient(page: Page, text: RegExp) {
     return page
       .locator('.ingredient-item')
@@ -151,21 +151,21 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
       .first();
   }
 
-  test('S4-PLW2-TC-1 (dua kali porsi)', async ({ page }) => {
+  test('S4-PLW2-TC-1 (double the servings)', async ({ page }) => {
     await setServings(page, 2, 4);
 
-    // Resep harus menampilkan 400 grams rice dan 4 eggs
+    // The recipe must show 400 grams rice and 4 eggs
     await expect(recipeIngredient(page, RICE_AT(400))).toBeVisible({ timeout: 10_000 });
     await expect(recipeIngredient(page, EGGS_AT(4))).toBeVisible();
   });
 
-  test('S4-PLW2-TC-2 (tambah ke list baru)', async ({ page }) => {
-    // Halaman test ini baru, jadi ubah dulu porsinya menjadi 4 seperti akhir TC-1
+  test('S4-PLW2-TC-2 (add to a new list)', async ({ page }) => {
+    // This test has a new page, so first set the servings to 4, as at the end of TC-1
     await setServings(page, 2, 4);
     await expect(recipeIngredient(page, RICE_AT(400))).toBeVisible({ timeout: 10_000 });
     await expect(recipeIngredient(page, EGGS_AT(4))).toBeVisible();
 
-    // "Add to List" ada di menu konteks resep (tombol tiga titik di toolbar)
+    // "Add to List" is in the menu of the recipe (three dots in the toolbar)
     const menuBtn = page
       .locator('.fixed-bar button[aria-haspopup="menu"]')
       .filter({ visible: true })
@@ -173,9 +173,9 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
     await expect(menuBtn).toBeVisible();
     await menuBtn.click();
 
-    // Menu konteks dimuat async dan beranimasi geser. Tunggu item terlihat
-    // dan animasinya selesai; kalau tidak, klik bisa mengenai input search
-    // di app bar ("Press '/'") atau gagal karena elemen terus bergerak.
+    // The menu loads slowly and slides in. Wait until the item is visible
+    // and has stopped moving; otherwise the click can hit the search box
+    // in the app bar ("Press '/'") or fail because the item is still moving.
     const addToListItem = page
       .getByText('Add to List', { exact: true })
       .filter({ visible: true })
@@ -184,7 +184,7 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
     await page.waitForTimeout(500);
     await addToListItem.click();
 
-    // 1. Dialog daftar shopping list -> klik "New List"
+    // 1. Dialog with the shopping lists -> click "New List"
     const newListBtn = page
       .getByRole('button', { name: /New List/i })
       .filter({ visible: true })
@@ -192,7 +192,7 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
     await expect(newListBtn).toBeVisible({ timeout: 10_000 });
     await newListBtn.click();
 
-    // 2. Isi "List Name" lalu klik "Create"
+    // 2. Fill in "List Name", then click "Create"
     const listNameInput = page
       .locator('.v-overlay--active')
       .getByLabel(/List Name/i)
@@ -209,8 +209,8 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
     await expect(createBtn).toBeEnabled();
     await createBtn.click();
 
-    // 3. Setelah list dibuat, Mealie langsung membuka dialog pilih bahan.
-    //    Tombol submit-nya bertuliskan "Add to List".
+    // 3. After the list is created, Mealie opens the dialog for choosing ingredients.
+    //    Its submit button says "Add to List".
     const addBtn = page
       .locator('.v-overlay--active')
       .getByRole('button', { name: /^Add to List$/i })
@@ -220,7 +220,7 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
     await addBtn.click();
     await expect(addBtn).toBeHidden({ timeout: 10_000 });
 
-    // 4. Cari list baru lewat API, lalu buka halamannya
+    // 4. Find the new list through the API, then open its page
     const listsRes = await page.request.get(`${BASE_URL}/api/households/shopping/lists?perPage=100`, {
       headers: authHeaders,
     });
@@ -231,7 +231,7 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
 
     await page.goto(`${BASE_URL}/shopping-lists/${shoppingListId}`);
 
-    // Shopping list harus berisi 400 grams rice dan 4 eggs
+    // The shopping list must have 400 grams rice and 4 eggs
     const listItem = (text: RegExp) =>
       page
         .locator('.shopping-list-item__text')
@@ -243,10 +243,10 @@ test.describe.serial('S4-PLW2 Serving size to shopping list', () => {
     await expect(listItem(EGGS_AT(4))).toBeVisible();
   });
 
-  test('S4-PLW2-TC-3 (satu setengah kali resep)', async ({ page }) => {
+  test('S4-PLW2-TC-3 (one and a half times the recipe)', async ({ page }) => {
     await setServings(page, 2, 3);
 
-    // Resep harus menampilkan 300 grams rice dan 3 eggs
+    // The recipe must show 300 grams rice and 3 eggs
     await expect(recipeIngredient(page, RICE_AT(300))).toBeVisible({ timeout: 10_000 });
     await expect(recipeIngredient(page, EGGS_AT(3))).toBeVisible();
   });

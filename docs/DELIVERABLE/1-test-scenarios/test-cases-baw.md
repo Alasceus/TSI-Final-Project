@@ -1,6 +1,6 @@
 # Test Cases: Bryan Alexander Widjaja
 
-**System under test:** Mealie `v3.32.0`, **Version:** 1.2, **Date:** 2026-12-16
+**System under test:** Mealie `v3.32.0`, **Version:** 1.1, **Date:** 2026-12-16
 
 **Status values:** Not run, Passed, Failed, Blocked. The actual result is filled in after the test is run.
 
@@ -43,6 +43,7 @@
 npm.cmd run test:unit:backend -- -k s1_ub4
 ```
 
+---
 
 ## S2-UB4 Ingredient amount
 
@@ -64,12 +65,12 @@ npm.cmd run test:unit:backend -- -k s1_ub4
 | S2-UB4-TC-2 | Decimal | Positive | `1.5` | 1.5 is kept. | Accepted: `1.5` is kept. | Passed |
 | S2-UB4-TC-3 | More than 3 decimals | Positive | `1.2346` | Rounded to 1.235. | Accepted: `1.2346` is rounded to `1.235`. | Passed |
 | S2-UB4-TC-4 | Empty | Positive | Empty | Kept as no amount, without an error. | Accepted as no amount (`None`), without an error. | Passed |
-| S2-UB4-TC-5 | Negative number | Negative | `-1` | Refused. | Failed: `-1` is accepted; no `ValidationError` is raised. | Failed |
+| S2-UB4-TC-5 | Negative number | Negative | `-1` | Refused. | `-1` is accepted by the server. Test bug: the recipe page blocks negative amounts, not the server, so the expected result was set at the wrong level. | Failed |
 | S2-UB4-TC-6 | Zero | Positive | `0` | 0 is kept. | Accepted: `0` is kept. | Passed |
 | S2-UB4-TC-7 | Exactly 3 decimals | Positive | `1.234` | 1.234 is kept. | Accepted: `1.234` is kept. | Passed |
 
 ```bash
-npm run test:unit:backend -- -k s2_ub4
+npm.cmd run test:unit:backend -- -k s2_ub4
 ```
 
 ---
@@ -118,12 +119,16 @@ npm.cmd run test:unit:backend -- -k s3_ub2
 
 | Test Case ID | Test case | Type | Test data | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
-| S4-UF6-TC-1 | Right day and meal | Positive | Rule: Monday dinner; meal: Monday dinner | The rule applies. | Passed: the Monday dinner rule applies. | Passed |
-| S4-UF6-TC-2 | Another day | Negative | Rule: Monday dinner; meal: Tuesday dinner | The rule does not apply. | Passed: the rule does not apply. | Passed |
-| S4-UF6-TC-3 | Another meal | Negative | Rule: Monday dinner; meal: Monday lunch | The rule does not apply. | Passed: the rule does not apply. | Passed |
-| S4-UF6-TC-4 | Rule for any day | Positive | Rule: any day, dinner; meal: Tuesday dinner | The rule applies. | Passed: the any-day dinner rule applies. | Passed |
-| S4-UF6-TC-5 | Two rules together | Positive | Rules: Monday dinner, and any day; meal: Monday dinner | Both rules apply. | Passed: both rules apply. | Passed |
-| S4-UF6-TC-6 | Meal for the whole week | Positive | Rules: Monday dinner, and any day; meal: dinner for the whole week | Only the rule for any day applies. | Passed: only the any-day dinner rule applies. | Passed |
+| S4-UF6-TC-1 | Right day and meal | Positive | Rule: Monday dinner; meal: Monday dinner | The rule applies. | The Monday dinner rule applies. | Passed |
+| S4-UF6-TC-2 | Another day | Negative | Rule: Monday dinner; meal: Tuesday dinner | The rule does not apply. | The rule does not apply. | Passed |
+| S4-UF6-TC-3 | Another meal | Negative | Rule: Monday dinner; meal: Monday lunch | The rule does not apply. | The rule does not apply. | Passed |
+| S4-UF6-TC-4 | Rule for any day | Positive | Rule: any day, dinner; meal: Tuesday dinner | The rule applies. | The any-day dinner rule applies. | Passed |
+| S4-UF6-TC-5 | Two rules together | Positive | Rules: Monday dinner, and any day; meal: Monday dinner | Both rules apply. | Both rules apply. | Passed |
+| S4-UF6-TC-6 | Meal for the whole week | Positive | Rules: Monday dinner, and any day; meal: dinner for the whole week | Only the rule for any day applies. | Only the any-day dinner rule applies. | Passed |
+
+```bash
+npm.cmd run test:unit -- s4-uf6
+```
 
 ---
 
