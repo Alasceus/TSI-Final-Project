@@ -1,0 +1,494 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "S3-API1 Parse, Save, Read Back",
+		"description": "Pengujian integrasi API Mealie untuk parsing bahan (NLP & Brute), penyimpanan ke resep, pembacaan ulang, dan validasi otorisasi.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "01 - Setup: Login Admin",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"const jsonData = pm.response.json();",
+							"pm.expect(jsonData.access_token).to.be.a('string').and.not.empty;",
+							"pm.collectionVariables.set(\"token\", jsonData.access_token);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "username",
+							"value": "{{adminUsername}}",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "{{adminPassword}}",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/auth/token",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"auth",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "02 - Setup: Get Existing Recipe Slug",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"const jsonData = pm.response.json();",
+							"pm.expect(jsonData.items).to.be.an('array').that.is.not.empty;",
+							"pm.collectionVariables.set(\"slug\", jsonData.items[0].slug);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/recipes?page=1&perPage=1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"recipes"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "perPage",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "03 - S3-API1-TC-1 (Natural Language Processor)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"const jsonData = pm.response.json();",
+							"const expectedAmounts = [2, 0.5, 2, 1, 3];",
+							"",
+							"pm.test(\"Mengembalikan 5 hasil parsing\", function () {",
+							"    pm.expect(jsonData).to.be.an('array').with.lengthOf(5);",
+							"});",
+							"",
+							"pm.test(\"Jumlah (quantity) sesuai: 2, 0.5, 2, 1, 3\", function () {",
+							"    jsonData.forEach((item, idx) => {",
+							"        pm.expect(item.ingredient.quantity).to.eql(expectedAmounts[idx]);",
+							"    });",
+							"});",
+							"",
+							"pm.test(\"Unit dan food terpisah (tidak menyatu di food)\", function () {",
+							"    // Item 0: 2 cups flour",
+							"    pm.expect(jsonData[0].ingredient.unit).to.not.be.null;",
+							"    pm.expect(jsonData[0].ingredient.food.name.toLowerCase()).to.include(\"flour\");",
+							"    pm.expect(jsonData[0].ingredient.food.name.toLowerCase()).to.not.include(\"cup\");",
+							"",
+							"    // Item 1: 1/2 cup sugar",
+							"    pm.expect(jsonData[1].ingredient.unit).to.not.be.null;",
+							"    pm.expect(jsonData[1].ingredient.food.name.toLowerCase()).to.include(\"sugar\");",
+							"    pm.expect(jsonData[1].ingredient.food.name.toLowerCase()).to.not.include(\"cup\");",
+							"",
+							"    // Item 3: 1 can (400 g) tomatoes",
+							"    pm.expect(jsonData[3].ingredient.unit).to.not.be.null;",
+							"    pm.expect(jsonData[3].ingredient.food.name.toLowerCase()).to.include(\"tomato\");",
+							"    pm.expect(jsonData[3].ingredient.food.name.toLowerCase()).to.not.include(\"can\");",
+							"",
+							"    // Item 4: 3 cloves garlic, chopped",
+							"    pm.expect(jsonData[4].ingredient.unit).to.not.be.null;",
+							"    pm.expect(jsonData[4].ingredient.food.name.toLowerCase()).to.include(\"garlic\");",
+							"    pm.expect(jsonData[4].ingredient.food.name.toLowerCase()).to.not.include(\"clove\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"parser\": \"nlp\",\n  \"ingredients\": [\n    \"2 cups flour\",\n    \"1/2 cup sugar\",\n    \"2 eggs\",\n    \"1 can (400 g) tomatoes\",\n    \"3 cloves garlic, chopped\"\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/parser/ingredients",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"parser",
+						"ingredients"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "04 - S3-API1-TC-2 (Brute Parser)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"const jsonData = pm.response.json();",
+							"const expectedAmounts = [2, 0.5, 2, 1, 3];",
+							"",
+							"pm.test(\"Mengembalikan 5 hasil parsing\", function () {",
+							"    pm.expect(jsonData).to.be.an('array').with.lengthOf(5);",
+							"});",
+							"",
+							"pm.test(\"Jumlah (quantity) sesuai: 2, 0.5, 2, 1, 3\", function () {",
+							"    jsonData.forEach((item, idx) => {",
+							"        pm.expect(item.ingredient.quantity).to.eql(expectedAmounts[idx]);",
+							"    });",
+							"});",
+							"",
+							"pm.test(\"Unit dan food terpisah (tidak menyatu di food)\", function () {",
+							"    pm.expect(jsonData[0].ingredient.unit).to.not.be.null;",
+							"    pm.expect(jsonData[0].ingredient.food.name.toLowerCase()).to.include(\"flour\");",
+							"    pm.expect(jsonData[0].ingredient.food.name.toLowerCase()).to.not.include(\"cup\");",
+							"",
+							"    pm.expect(jsonData[1].ingredient.unit).to.not.be.null;",
+							"    pm.expect(jsonData[1].ingredient.food.name.toLowerCase()).to.include(\"sugar\");",
+							"    pm.expect(jsonData[1].ingredient.food.name.toLowerCase()).to.not.include(\"cup\");",
+							"",
+							"    pm.expect(jsonData[3].ingredient.unit).to.not.be.null;",
+							"    pm.expect(jsonData[3].ingredient.food.name.toLowerCase()).to.include(\"tomato\");",
+							"    pm.expect(jsonData[3].ingredient.food.name.toLowerCase()).to.not.include(\"can\");",
+							"",
+							"    pm.expect(jsonData[4].ingredient.unit).to.not.be.null;",
+							"    pm.expect(jsonData[4].ingredient.food.name.toLowerCase()).to.include(\"garlic\");",
+							"    pm.expect(jsonData[4].ingredient.food.name.toLowerCase()).to.not.include(\"clove\");",
+							"});",
+							"",
+							"// Simpan array object ingredient untuk dipakai di TC-3",
+							"const ingredientsPayload = jsonData.map(item => item.ingredient);",
+							"pm.collectionVariables.set(\"parsedIngredients\", JSON.stringify(ingredientsPayload));"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"parser\": \"brute\",\n  \"ingredients\": [\n    \"2 cups flour\",\n    \"1/2 cup sugar\",\n    \"2 eggs\",\n    \"1 can (400 g) tomatoes\",\n    \"3 cloves garlic, chopped\"\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/parser/ingredients",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"parser",
+						"ingredients"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "05 - S3-API1-TC-3a (PATCH Simpan ke Resep)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"recipeIngredient\": {{parsedIngredients}}\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/recipes/{{slug}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"recipes",
+						"{{slug}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "06 - S3-API1-TC-3b (GET Baca Ulang Resep)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"const recipeData = pm.response.json();",
+							"const expectedIngredients = JSON.parse(pm.collectionVariables.get(\"parsedIngredients\"));",
+							"const savedIngredients = recipeData.recipeIngredient;",
+							"",
+							"pm.test(\"Jumlah bahan tersimpan sama (5 item)\", function () {",
+							"    pm.expect(savedIngredients).to.be.an('array').with.lengthOf(expectedIngredients.length);",
+							"});",
+							"",
+							"pm.test(\"Semua quantity, unit, food, dan note sama dengan sebelum disimpan\", function () {",
+							"    expectedIngredients.forEach((exp, idx) => {",
+							"        const actual = savedIngredients[idx];",
+							"        ",
+							"        // Cek amount / quantity",
+							"        pm.expect(actual.quantity).to.eql(exp.quantity);",
+							"        ",
+							"        // Cek unit",
+							"        const expUnit = exp.unit ? exp.unit.name : null;",
+							"        const actualUnit = actual.unit ? actual.unit.name : null;",
+							"        pm.expect(actualUnit).to.eql(expUnit);",
+							"        ",
+							"        // Cek food",
+							"        const expFood = exp.food ? exp.food.name : null;",
+							"        const actualFood = actual.food ? actual.food.name : null;",
+							"        pm.expect(actualFood).to.eql(expFood);",
+							"        ",
+							"        // Cek note",
+							"        pm.expect(actual.note || \"\").to.eql(exp.note || \"\");",
+							"    });",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/recipes/{{slug}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"recipes",
+						"{{slug}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "07 - S3-API1-TC-4 (Tanpa Login)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 401 Unauthorized\", function () {",
+							"    pm.response.to.have.status(401);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableCookies": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"parser\": \"nlp\",\n  \"ingredients\": [\n    \"2 cups flour\",\n    \"1/2 cup sugar\",\n    \"2 eggs\",\n    \"1 can (400 g) tomatoes\",\n    \"3 cloves garlic, chopped\"\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/parser/ingredients",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"parser",
+						"ingredients"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:9925",
+			"type": "string"
+		},
+		{
+			"key": "adminUsername",
+			"value": "changeme@example.com",
+			"type": "string"
+		},
+		{
+			"key": "adminPassword",
+			"value": "MyPassword",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "slug",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "parsedIngredients",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
